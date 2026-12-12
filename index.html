@@ -38,7 +38,10 @@
             top: 0;
             width: 100%;
             max-width: 500px;
-            background-color: #000000;
+            background-color: rgba(0, 0, 0, 0.4); /* Angka terakhir: makin kecil makin tembus */
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            backdrop-filter: blur(18px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             padding: 24px 24px 16px 24px;
             display: flex;
             justify-content: space-between;
@@ -436,21 +439,6 @@
             color: #e8e8e8;
         }
 
-        .story summary {
-            display: inline-block;
-            padding: 10px 20px;
-            margin-bottom: 20px;
-            border: 1px solid #333333;
-            border-radius: 999px;
-            font-size: 14px;
-            cursor: pointer;
-            list-style: none;
-        }
-
-        .story summary::-webkit-details-marker { display: none; }
-        .story details:not([open]) .tutup,
-        .story details[open] .buka { display: none; }
-
         /* --- PERLINDUNGAN AKUN --- */
         .secure {
             margin-top: 56px;
@@ -735,14 +723,11 @@
             <h2>Ruang Tenang untuk Berpikir, Tanpa Perlu Khawatir</h2>
             <div class="story-text">
                 <p class="story-lead">Bekki AI lahir dari satu keyakinan sederhana: kecerdasan buatan seharusnya membuat hidup lebih ringan, bukan menambah kekhawatiran. Di saat hampir setiap layanan meminta lebih banyak data daripada yang sebenarnya dibutuhkan, kami memilih arah yang berlawanan. Kami membangun Bekki AI dengan privasi sebagai fondasi, bukan sebagai fitur tambahan yang ditempel di akhir. Artinya, setiap keputusan teknis — dari cara percakapan disimpan hingga cara akun diverifikasi — diambil dengan satu pertanyaan di depan: apakah ini membuat pengguna lebih aman, atau justru lebih rentan?</p>
-                <details>
-                    <summary><span class="buka">Baca selengkapnya</span><span class="tutup">Tutup</span></summary>
                     <p>Jawabannya kami wujudkan dalam hal-hal yang mungkin tidak terlihat. Setiap percakapan dienkripsi end-to-end, sehingga isinya hanya bisa dibaca oleh Anda dan sistem, bukan oleh kami, bukan oleh pengiklan, dan bukan oleh siapa pun yang mencoba mengintip di tengah jalan. Kami tidak menyimpan data lebih lama dari yang diperlukan, tidak memakai isi percakapan untuk melatih model tanpa izin, dan tidak membagikannya ke pihak ketiga untuk kepentingan komersial. Ketika Anda memutuskan untuk berhenti, akses masuk bisa dicabut kapan saja lewat pengaturan akun yang sudah Anda percayai.</p>
                     <p>Kami juga percaya bahwa keamanan sejati tidak boleh bergantung pada satu lapisan saja. Karena itu proses masuk ke Bekki AI memanfaatkan akun yang sudah Anda miliki — Google, GitHub, atau Discord — sehingga verifikasi dua langkah yang mungkin sudah Anda aktifkan di sana ikut melindungi akses Anda di sini. Kami tidak meminta kata sandi baru, tidak menyimpan kredensial tambahan, dan tidak menciptakan celah baru yang perlu Anda jaga. Prinsipnya sederhana: semakin sedikit hal yang harus Anda percayakan kepada kami, semakin baik.</p>
                     <p>Di balik semua itu, ada satu hal yang sering terlupakan dalam pembicaraan tentang teknologi: ketenangan. Kami ingin Bekki AI menjadi tempat Anda bisa menuangkan pertanyaan tanpa rasa was-was — tanpa harus memikirkan siapa yang membaca, tanpa harus menimbang apakah pertanyaan ini &ldquo;terlalu pribadi&rdquo;, dan tanpa perlu merasa diawasi. Percakapan yang baik hanya bisa terjadi ketika kedua belah pihak merasa aman. Itulah suasana yang kami coba bangun, bukan hanya lewat enkripsi, tetapi juga lewat antarmuka yang sederhana, bahasa yang jelas, dan kebijakan yang ditulis untuk dipahami, bukan untuk disembunyikan.</p>
                     <p>Kami sadar bahwa janji seperti ini mudah diucapkan dan sulit dibuktikan. Karena itu kami berusaha membuatnya terlihat, bukan hanya terdengar. Anda bisa melihat sendiri bagaimana tampilan Bekki AI, membaca ketentuan dan kebijakan yang kami tulis dengan bahasa yang bisa dipahami, dan mencoba langsung untuk merasakan apakah standar yang kami klaim benar-benar terasa dalam pemakaian sehari-hari. Kami tidak meminta Anda percaya begitu saja; kami meminta Anda menilai sendiri, lalu memutuskan. Kepercayaan yang datang dari pemahaman selalu lebih kuat daripada kepercayaan yang datang dari kebiasaan.</p>
                     <p>Pada akhirnya, asisten yang baik bukanlah yang paling banyak tahu tentang Anda, melainkan yang paling bisa dipercaya untuk tidak menyalahgunakan apa yang diketahuinya. Bekki AI dibangun untuk menjadi ruang yang tenang untuk berpikir, bertanya, dan menyelesaikan pekerjaan — tempat Anda bisa mulai dari pertanyaan kecil hingga hal-hal yang benar-benar penting, tanpa perlu mengorbankan privasi demi kecerdasan. Yang kami minta hanyalah kepercayaan Anda, dan kami berusaha keras setiap hari untuk tetap layak mendapatkannya.</p>
-                </details>
             </div>
         </section>
 
