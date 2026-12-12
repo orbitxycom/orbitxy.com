@@ -360,6 +360,35 @@
         #beranda[hidden], #masuk[hidden], .login-list[hidden] { display: none; }
         #login-pesan { margin-top: 16px; font-size: 14px; color: #ff8a8a; }
 
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            align-self: flex-start;
+            margin-bottom: 20px;
+            padding: 8px 0;
+            background: none;
+            border: 0;
+            color: #a1a1a1;
+            font: inherit;
+            font-size: 15px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .back-btn:hover { color: #ffffff; }
+        .back-btn:active { transform: scale(0.94); }
+
+        .back-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
         /* --- MENU FULL SCREEN --- */
         .fullscreen-menu {
             position: fixed;
@@ -515,6 +544,10 @@
 
     <!-- HALAMAN MASUK (muncul saat Masuk Akses dipencet) -->
     <main class="container login" id="masuk" hidden>
+        <button type="button" class="back-btn" id="kembali">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            Kembali
+        </button>
         <h1>Masuk Akses</h1>
         <p id="login-info">Pilih akun untuk melanjutkan ke Bekki AI.</p>
         <div class="login-list" ontouchstart="">
@@ -586,6 +619,11 @@
             e.preventDefault();
             history.pushState(null, '');
             tampilkanHalaman();
+        });
+
+        // Tombol "Kembali" di halaman masuk
+        document.getElementById('kembali').addEventListener('click', function () {
+            history.back();
         });
 
         tampilkanHalaman();
