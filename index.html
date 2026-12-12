@@ -311,7 +311,7 @@
             font-size: 14px;
         }
 
-        a.navbar-brand { text-decoration: none; }
+        
 
         /* --- HALAMAN MASUK --- */
         .login {
@@ -516,7 +516,7 @@
             gap: 8px;
         }
 
-        .menu-list a {
+        .menu-list button {
             display: inline-block;
             align-self: flex-start;
             color: #e0e0e0;
@@ -528,12 +528,12 @@
             -webkit-tap-highlight-color: transparent; /* Hilangkan kotak sorot di HP */
         }
 
-        .menu-list a:hover {
+        .menu-list button:hover {
             color: #ffffff;
         }
 
         /* Animasi saat dipencet: mengecil lalu kembali */
-        .menu-list a.pressed {
+        .menu-list button.pressed {
             animation: tekan 0.3s ease;
         }
 
@@ -709,10 +709,10 @@
         /* --- MODE TERANG --- */
         :root[data-theme="light"] body, :root[data-theme="light"] .fullscreen-menu { background-color: #ffffff; color: #111111; }
         :root[data-theme="light"] .navbar { background-color: rgba(255, 255, 255, 0.55); border-bottom-color: rgba(0, 0, 0, 0.08); }
-        :root[data-theme="light"] .navbar-brand, :root[data-theme="light"] .content-area h1, :root[data-theme="light"] .footer a, :root[data-theme="light"] .menu-list a:hover, :root[data-theme="light"] .back-btn:hover { color: #111111; }
+        :root[data-theme="light"] .navbar-brand, :root[data-theme="light"] .content-area h1, :root[data-theme="light"] .footer a, :root[data-theme="light"] .menu-list button:hover, :root[data-theme="light"] .back-btn:hover { color: #111111; }
         :root[data-theme="light"] .navbar-icons svg, :root[data-theme="light"] .secure-card svg { stroke: #111111; }
         :root[data-theme="light"] .content-area p, :root[data-theme="light"] .preview p, :root[data-theme="light"] .steps li p, :root[data-theme="light"] .faq details p, :root[data-theme="light"] .faq summary::after, :root[data-theme="light"] .login p, :root[data-theme="light"] .back-btn, :root[data-theme="light"] .story p, :root[data-theme="light"] .footer h2, :root[data-theme="light"] .copyright, :root[data-theme="light"] .footer a:hover { color: #5c5c5c; }
-        :root[data-theme="light"] .story .story-lead, :root[data-theme="light"] .secure-card p, :root[data-theme="light"] .menu-list a { color: #222222; }
+        :root[data-theme="light"] .story .story-lead, :root[data-theme="light"] .secure-card p, :root[data-theme="light"] .menu-list button { color: #222222; }
         :root[data-theme="light"] .steps li, :root[data-theme="light"] .steps li::before, :root[data-theme="light"] .faq details, :root[data-theme="light"] .footer, :root[data-theme="light"] .story, :root[data-theme="light"] .secure-card, :root[data-theme="light"] .preview-box, :root[data-theme="light"] .login-btn { border-color: #e3e3e3; }
         :root[data-theme="light"] .preview-box, :root[data-theme="light"] .login-btn { background-color: #f4f4f4; }
         :root[data-theme="light"] .login-btn { color: #111111; }
@@ -720,13 +720,45 @@
         :root[data-theme="light"] .cta-masuk { background-color: #111111; color: #ffffff; }
         :root[data-theme="light"] .cta-masuk:hover { background-color: #2b2b2b; }
         :root[data-theme="light"] #login-pesan { color: #c62828; }
+
+        /* --- TANPA SOROTAN BIRU SAAT DIPENCET --- */
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        a, button, summary, .navbar, #menu-btn {
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        /* Hilangkan garis fokus saat disentuh, tetap ada untuk pengguna keyboard */
+        :focus:not(:focus-visible) {
+            outline: none;
+        }
+
+        /* Tampilan tombol disamakan dengan teks biasa */
+        button.navbar-brand, .menu-list button {
+            background: none;
+            border: 0;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        button.navbar-brand { padding: 0; }
+
+        button.cta-masuk {
+            border: 0;
+            font-family: inherit;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
 
     <!-- NAVBAR ATAS -->
     <div class="navbar">
-        <a class="navbar-brand" href="#">Bekki AI</a>
+        <button type="button" class="navbar-brand">Bekki AI</button>
         <div class="navbar-icons">
             <!-- Tombol mode gelap / terang -->
             <button type="button" class="theme-btn" id="tema-btn" aria-label="Ganti ke mode terang">
@@ -754,7 +786,7 @@
         </div>
 
         <!-- TOMBOL MASUK AKSES -->
-        <a class="cta-masuk" href="#masuk">Masuk Akses <span aria-hidden="true">&rarr;</span></a>
+        <button type="button" class="cta-masuk">Masuk Akses <span aria-hidden="true">&rarr;</span></button>
 
         <!-- RUANG TENANG -->
         <section class="story">
@@ -890,7 +922,7 @@
     <!-- MENU FULL SCREEN -->
     <div class="fullscreen-menu" id="fullscreen-menu">
         <div class="menu-list">
-            <a href="#masuk">Masuk Akses</a>
+            <button type="button">Masuk Akses</button>
         </div>
     </div>
 
@@ -906,7 +938,7 @@
         menuBtn.addEventListener('click', toggleMenu);
 
         // Mainkan animasi dulu, baru pindah halaman
-        const masukLink = document.querySelector('.menu-list a');
+        const masukLink = document.querySelector('.menu-list button');
 
         masukLink.addEventListener('click', function (e) {
             // Biarkan "buka di tab baru" berjalan normal
@@ -975,6 +1007,11 @@
         });
 
         aturLabelTema();
+        // Tahan lama tidak memunculkan menu apa pun pada tombol dan ikon
+        document.addEventListener('contextmenu', function (e) {
+            if (e.target.closest('button, .navbar')) e.preventDefault();
+        });
+
         tampilkanHalaman();
     </script>
 
