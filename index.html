@@ -357,8 +357,7 @@
             fill: currentColor;
         }
 
-        #beranda[hidden], #masuk[hidden], .login-list[hidden], #keluar[hidden] { display: none; }
-        #keluar { margin-top: 32px; }
+        #beranda[hidden], #masuk[hidden], .login-list[hidden] { display: none; }
         #login-pesan { margin-top: 16px; font-size: 14px; color: #ff8a8a; }
 
         /* --- MENU FULL SCREEN --- */
@@ -532,7 +531,6 @@
                 <span>Lanjutkan dengan Discord</span>
             </button>
         </div>
-        <button type="button" class="login-btn" id="keluar" hidden>Keluar</button>
         <p id="login-pesan" role="status"></p>
     </main>
 
@@ -597,60 +595,30 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
     <script>
         const SUPABASE_URL = 'https://adxyijyerblmosdzsbyp.supabase.co';
-        // Tempel "anon public" atau "publishable" key di sini. JANGAN pakai service_role / secret key.
-        const SUPABASE_KEY = 'TEMPEL_KEY_DI_SINI';
+        const SUPABASE_KEY = 'sb_publishable_bCG2DJjBfLAMp2ME9Pe3cQ_jbPmlnnX'; // Publishable key (aman di browser)
+        const NEXT = 'https://chat.orbitxy.com/'; // Tujuan setelah berhasil login
 
         const pesan = document.getElementById('login-pesan');
         const tombolLogin = document.querySelectorAll('[data-provider]');
-        const tombolKeluar = document.getElementById('keluar');
 
-        // Pesan kalau login dibatalkan atau gagal, lalu bersihkan alamatnya
-        const hasil = new URLSearchParams(window.location.search);
-        if (hasil.has('error')) {
-            pesan.textContent = 'Login gagal atau dibatalkan. Silakan coba lagi.';
-            history.replaceState({ halaman: 'masuk' }, '', window.location.pathname);
-            tampilkanHalaman();
-        }
-
-        const belumDiatur = SUPABASE_KEY.startsWith('TEMPEL') || !window.supabase;
-        const db = belumDiatur ? null : window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-            auth: { flowType: 'pkce' }
-        });
+        const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+            auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+        }) : null;
 
         tombolLogin.forEach(function (tombol) {
             tombol.addEventListener('click', async function () {
                 if (!db) {
-                    pesan.textContent = 'Login belum diatur.';
+                    pesan.textContent = 'Sistem login belum siap. Muat ulang halaman.';
                     return;
                 }
                 pesan.textContent = '';
                 const { error } = await db.auth.signInWithOAuth({
                     provider: tombol.dataset.provider,
-                    options: { redirectTo: window.location.origin + window.location.pathname }
+                    options: { redirectTo: NEXT }
                 });
-                if (error) pesan.textContent = 'Login gagal: ' + error.message;
+                if (error) pesan.textContent = 'Login gagal. Coba lagi ya.';
             });
         });
-
-        // Ubah tampilan sesuai status login
-        function tampilkanAkun(session) {
-            const user = session?.user;
-            document.querySelector('.login-list').hidden = !!user;
-            tombolKeluar.hidden = !user;
-            masukLink.textContent = user ? 'Akun Saya' : 'Masuk Akses';
-            document.getElementById('login-info').textContent = user
-                ? 'Anda sudah masuk sebagai ' + (user.email || user.user_metadata?.full_name || 'pengguna') + '.'
-                : 'Pilih akun untuk melanjutkan ke Bekki AI.';
-        }
-
-        if (db) {
-            db.auth.onAuthStateChange(function (event, session) {
-                tampilkanAkun(session);
-            });
-            tombolKeluar.addEventListener('click', function () {
-                db.auth.signOut();
-            });
-        }
     </script>
 
 </body>
