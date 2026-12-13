@@ -949,6 +949,36 @@
             #beranda.mode-ulasan > .reviews { margin-top: 0; padding-top: 120px; }
             #beranda.mode-ulasan > .review-write { margin-top: 40px; }
         }
+
+        /* --- ULASAN DIGESER KE SAMPING --- */
+        .reviews { min-width: 0; }
+
+        .daftar-ulasan {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            overscroll-behavior-x: contain;
+            scrollbar-width: none;
+        }
+
+        .daftar-ulasan::-webkit-scrollbar { display: none; }
+
+        /* Kartu berikutnya terlihat sedikit, tanda bisa digeser */
+        .daftar-ulasan .ulasan-kartu {
+            flex: 0 0 85%;
+            min-width: 0;
+            scroll-snap-align: start;
+        }
+
+        .daftar-ulasan .ulasan-kartu:only-child,
+        .daftar-ulasan .ulasan-kosong { flex: 1 0 100%; }
+
+        @media (min-width: 900px) {
+            .daftar-ulasan { scrollbar-width: thin; padding-bottom: 8px; }
+            .daftar-ulasan .ulasan-kartu,
+            .daftar-ulasan .ulasan-kartu:only-child { flex: 0 0 31%; }
+        }
     </style>
 </head>
 <body>
@@ -1375,7 +1405,7 @@
             }
 
             // Tampilkan ulasan yang sudah disetujui
-            fetch(ALAMAT + '?select=nama,bintang,isi&disetujui=eq.true&order=dibuat.desc&limit=6', {
+            fetch(ALAMAT + '?select=nama,bintang,isi&disetujui=eq.true&order=dibuat.desc&limit=30', {
                 headers: { apikey: KUNCI }
             })
                 .then(function (r) { return r.ok ? r.json() : []; })
