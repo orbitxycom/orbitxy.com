@@ -817,6 +817,53 @@
 
         :root[data-theme="light"] button.cta-masuk { box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.08); }
         :root[data-theme="light"] .cta-ikon { background: #ffffff; color: #000000; }
+
+        /* --- PLUGIN --- */
+        .plugin {
+            margin-top: 56px;
+            padding-top: 40px;
+            border-top: 1px solid #222222;
+        }
+
+        .plugin h2 { font-size: 26px; font-weight: 600; letter-spacing: -0.6px; margin-bottom: 20px; }
+        .plugin h3 { font-size: 19px; font-weight: 600; line-height: 1.35; letter-spacing: -0.3px; margin: 36px 0 14px; }
+        .plugin p { font-size: 16px; line-height: 1.8; color: #a1a1a1; margin-bottom: 18px; }
+        .plugin ul { list-style: none; display: grid; gap: 12px; }
+
+        .plugin li {
+            border: 1px solid #262626;
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .plugin li strong { display: block; font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+        .plugin li span { display: block; font-size: 14px; line-height: 1.6; color: #a1a1a1; }
+        .plugin .plugin-tutup { margin: 28px 0 0; color: #ffffff; font-weight: 500; }
+
+        :root[data-theme="light"] .plugin, :root[data-theme="light"] .plugin li { border-color: #e3e3e3; }
+        :root[data-theme="light"] .plugin p, :root[data-theme="light"] .plugin li span { color: #5c5c5c; }
+        :root[data-theme="light"] .plugin .plugin-tutup { color: #111111; }
+
+        @media (min-width: 900px) {
+            #beranda > .plugin { margin-top: 110px; padding-top: 72px; }
+            .plugin h2 { font-size: 36px; }
+            .plugin > p { max-width: 760px; }
+            .plugin ul { grid-template-columns: repeat(3, 1fr); }
+        }
+    
+        /* --- TANPA GARIS PEMISAH --- */
+        .navbar, .story, .plugin, .footer, .footer-bottom { border-top: 0; border-bottom: 0; }
+        @media (min-width: 900px) { #beranda > .story, #beranda > .plugin { border-top: 0; } }
+
+        /* Pertanyaan umum jadi kotak lembut, tanpa garis */
+        .faq details, .faq details:last-child {
+            border: 0;
+            border-radius: 16px;
+            background-color: #111111;
+            padding: 0 18px;
+            margin-bottom: 10px;
+        }
+        :root[data-theme="light"] .faq details { background-color: #f4f4f4; }
     </style>
 </head>
 <body>
@@ -860,15 +907,48 @@
 
         <!-- RUANG TENANG -->
         <section class="story">
-            <h2>Ruang Tenang untuk Berpikir, Tanpa Perlu Khawatir</h2>
+            <h2 class="acak">Kecerdasan yang Membantu, Privasi yang Dihargai</h2>
             <div class="story-text">
-                <p class="story-lead">Bekki AI lahir dari satu keyakinan sederhana: kecerdasan buatan seharusnya membuat hidup lebih ringan, bukan menambah kekhawatiran. Di saat hampir setiap layanan meminta lebih banyak data daripada yang sebenarnya dibutuhkan, kami memilih arah yang berlawanan. Kami membangun Bekki AI dengan privasi sebagai fondasi, bukan sebagai fitur tambahan yang ditempel di akhir. Artinya, setiap keputusan teknis — dari cara percakapan disimpan hingga cara akun diverifikasi — diambil dengan satu pertanyaan di depan: apakah ini membuat pengguna lebih aman, atau justru lebih rentan?</p>
-                    <p>Jawabannya kami wujudkan dalam hal-hal yang mungkin tidak terlihat. Koneksi antara perangkat Anda dan Bekki AI dilindungi enkripsi HTTPS, sehingga percakapan terlindung dari pihak yang mencoba mengintip di tengah jalan. Ini bukan enkripsi end-to-end: isi percakapan tetap diproses oleh sistem kami agar Bekki AI dapat menjawab. Kami tidak menyimpan data lebih lama dari yang diperlukan, tidak memakai isi percakapan untuk melatih model tanpa izin, dan tidak membagikannya ke pihak ketiga untuk kepentingan komersial. Ketika Anda memutuskan untuk berhenti, akses masuk bisa dicabut kapan saja lewat pengaturan akun yang sudah Anda percayai.</p>
-                    <p>Kami juga percaya bahwa keamanan sejati tidak boleh bergantung pada satu lapisan saja. Karena itu proses masuk ke Bekki AI memanfaatkan akun yang sudah Anda miliki — Google, GitHub, atau Discord — sehingga verifikasi dua langkah yang mungkin sudah Anda aktifkan di sana ikut melindungi akses Anda di sini. Kami tidak meminta kata sandi baru, tidak menyimpan kredensial tambahan, dan tidak menciptakan celah baru yang perlu Anda jaga. Prinsipnya sederhana: semakin sedikit hal yang harus Anda percayakan kepada kami, semakin baik.</p>
-                    <p>Di balik semua itu, ada satu hal yang sering terlupakan dalam pembicaraan tentang teknologi: ketenangan. Kami ingin Bekki AI menjadi tempat Anda bisa menuangkan pertanyaan tanpa rasa was-was — tanpa harus memikirkan siapa yang membaca, tanpa harus menimbang apakah pertanyaan ini &ldquo;terlalu pribadi&rdquo;, dan tanpa perlu merasa diawasi. Percakapan yang baik hanya bisa terjadi ketika kedua belah pihak merasa aman. Itulah suasana yang kami coba bangun, bukan hanya lewat enkripsi, tetapi juga lewat antarmuka yang sederhana, bahasa yang jelas, dan kebijakan yang ditulis untuk dipahami, bukan untuk disembunyikan.</p>
-                    <p>Kami sadar bahwa janji seperti ini mudah diucapkan dan sulit dibuktikan. Karena itu kami berusaha membuatnya terlihat, bukan hanya terdengar. Anda bisa melihat sendiri bagaimana tampilan Bekki AI, membaca ketentuan dan kebijakan yang kami tulis dengan bahasa yang bisa dipahami, dan mencoba langsung untuk merasakan apakah standar yang kami klaim benar-benar terasa dalam pemakaian sehari-hari. Kami tidak meminta Anda percaya begitu saja; kami meminta Anda menilai sendiri, lalu memutuskan. Kepercayaan yang datang dari pemahaman selalu lebih kuat daripada kepercayaan yang datang dari kebiasaan.</p>
-                    <p>Pada akhirnya, asisten yang baik bukanlah yang paling banyak tahu tentang Anda, melainkan yang paling bisa dipercaya untuk tidak menyalahgunakan apa yang diketahuinya. Bekki AI dibangun untuk menjadi ruang yang tenang untuk berpikir, bertanya, dan menyelesaikan pekerjaan — tempat Anda bisa mulai dari pertanyaan kecil hingga hal-hal yang benar-benar penting, tanpa perlu mengorbankan privasi demi kecerdasan. Yang kami minta hanyalah kepercayaan Anda, dan kami berusaha keras setiap hari untuk tetap layak mendapatkannya.</p>
+                <p class="story-lead">Bekki AI dibangun dari sebuah keyakinan sederhana: teknologi kecerdasan buatan seharusnya membuat hidup lebih mudah, bukan menambah kekhawatiran. Kami ingin menghadirkan ruang digital tempat setiap orang dapat bertanya, berpikir, belajar, dan menyelesaikan pekerjaan dengan lebih nyaman, tanpa harus mengabaikan privasi demi mendapatkan bantuan dari teknologi.</p>
+                <p>Di tengah dunia digital yang semakin bergantung pada data pribadi, Bekki AI berupaya menerapkan prinsip privasi sejak awal pengembangan. Setiap keputusan mengenai akses akun, pemrosesan percakapan, dan pengelolaan data perlu mempertimbangkan satu hal utama: bagaimana teknologi dapat memberikan manfaat tanpa mengorbankan kepercayaan pengguna.</p>
+                <h3>Keamanan sebagai Fondasi</h3>
+                <p>Kami memahami bahwa rasa aman merupakan bagian penting dari pengalaman menggunakan asisten AI. Karena itu, Bekki AI dirancang untuk memanfaatkan perlindungan koneksi HTTPS guna membantu menjaga data selama proses transmisi antara perangkat pengguna dan layanan.</p>
+                <p>HTTPS melindungi data saat dikirimkan, tetapi bukan berarti percakapan menggunakan enkripsi end-to-end. Isi percakapan tetap dapat diproses oleh sistem yang menjalankan layanan dan penyedia AI terkait sesuai dengan konfigurasi serta kebijakan yang berlaku.</p>
+                <p>Kami berkomitmen untuk mengutamakan pengumpulan data seperlunya, membatasi akses sesuai kebutuhan operasional, dan menerapkan pengelolaan data yang bertanggung jawab. Penggunaan data, masa penyimpanan, serta keterlibatan penyedia layanan pihak ketiga perlu dijelaskan secara transparan agar pengguna memahami bagaimana informasi mereka diproses.</p>
+                <h3>Akses Akun yang Lebih Praktis</h3>
+                <p>Bekki AI mengutamakan pengalaman masuk yang sederhana dan aman. Dengan dukungan metode autentikasi yang tersedia, pengguna dapat mengakses layanan tanpa harus menambah kerumitan pengelolaan akun.</p>
+                <p>Apabila menggunakan layanan masuk melalui Google, GitHub, atau Discord, autentikasi dilakukan melalui penyedia akun tersebut sesuai dengan izin yang diberikan. Perlindungan tambahan seperti verifikasi dua langkah dapat membantu mengamankan akun apabila didukung dan diaktifkan oleh pengguna.</p>
+                <p>Kami berupaya mengurangi kebutuhan akan kredensial tambahan dan menjaga agar proses akses tetap mudah dipahami. Pengguna juga perlu memiliki informasi yang jelas mengenai cara mencabut akses, mengelola akun, dan menghubungi pengelola layanan apabila membutuhkan bantuan.</p>
+                <h3>AI yang Mengutamakan Kenyamanan</h3>
+                <p>Bagi kami, asisten AI yang baik bukan sekadar mampu menghasilkan jawaban, tetapi juga membantu pengguna merasa nyaman saat menggunakannya.</p>
+                <p>Bekki AI dirancang untuk mendukung berbagai kebutuhan, mulai dari menjawab pertanyaan sehari-hari, membantu mencari ide, menyusun tulisan, merangkum informasi, hingga mendukung penyelesaian pekerjaan. Kami ingin menghadirkan pengalaman yang sederhana, responsif, dan mudah digunakan tanpa membuat teknologi terasa rumit.</p>
+                <p>Kami juga percaya bahwa jawaban yang baik harus disertai keterbukaan mengenai keterbatasan. AI dapat melakukan kesalahan, sehingga informasi penting tetap perlu diperiksa dan diverifikasi melalui sumber yang relevan.</p>
             </div>
+        </section>
+
+        <!-- PLUGIN -->
+        <section class="plugin">
+            <h2>Plugin Bekki AI</h2>
+            <p>Bekki AI menghadirkan pengalaman menggunakan berbagai model kecerdasan buatan dalam satu platform. Melalui sistem plugin, pengguna dapat mengakses pilihan AI dengan karakteristik dan keunggulan yang berbeda sesuai kebutuhan.</p>
+            <p>Kami percaya bahwa tidak ada satu model AI yang selalu menjadi pilihan terbaik untuk setiap tugas. Ada yang cocok untuk penalaran, ada yang membantu menghasilkan tulisan, dan ada pula yang dapat digunakan untuk eksplorasi ide serta berbagai kebutuhan sehari-hari.</p>
+
+            <h3>Pilihan AI yang Tersedia</h3>
+            <ul>
+                <li><strong>ChatGPT</strong><span>Membantu menjawab pertanyaan, menyusun tulisan, mengembangkan ide, dan mendukung berbagai pekerjaan.</span></li>
+                <li><strong>Google Gemini</strong><span>Mendukung beragam kebutuhan, mulai dari pemahaman informasi hingga pemecahan masalah.</span></li>
+                <li><strong>Claude</strong><span>Dapat dimanfaatkan untuk mengolah teks, menganalisis informasi, dan membantu pekerjaan yang membutuhkan penalaran.</span></li>
+                <li><strong>DeepSeek</strong><span>Menjadi pilihan untuk eksplorasi ide, pemecahan masalah, dan tugas yang membutuhkan kemampuan penalaran.</span></li>
+                <li><strong>Grok</strong><span>Menawarkan alternatif AI untuk menjawab pertanyaan, mengeksplorasi topik, dan mengembangkan ide.</span></li>
+            </ul>
+
+            <h3>Satu Tempat, Banyak Pilihan</h3>
+            <p>Dengan menghadirkan berbagai pilihan AI, Bekki AI memberikan keleluasaan kepada pengguna untuk memilih model yang sesuai dengan kebutuhan mereka tanpa harus terpaku pada satu layanan saja.</p>
+            <p>Setiap model memiliki karakteristik, kemampuan, keterbatasan, dan ketentuan penggunaan yang berbeda. Hasil jawaban juga dapat bervariasi bergantung pada model yang digunakan, konfigurasi plugin, serta informasi yang diberikan oleh pengguna.</p>
+
+            <h3>Teknologi yang Fleksibel dan Terus Berkembang</h3>
+            <p>Plugin menjadi salah satu bagian penting dalam pengembangan Bekki AI. Melalui pendekatan ini, kemampuan platform dapat diperluas secara modular, sehingga pengalaman penggunaan dapat berkembang seiring tersedianya integrasi dan layanan baru.</p>
+            <p>Kami berupaya menghadirkan pengalaman yang praktis, mudah dipahami, dan transparan, dengan tetap memperhatikan keamanan akses serta ketentuan dari setiap penyedia AI.</p>
+            <p class="plugin-tutup">Bekki AI — pilihan kecerdasan buatan dalam satu ruang, untuk membantu Anda berpikir, berkarya, dan menyelesaikan pekerjaan dengan lebih fleksibel.</p>
         </section>
 
         <!-- PERLINDUNGAN AKUN -->
@@ -1100,7 +1180,7 @@
                 });
             }, { rootMargin: '0px 0px -30px 0px' });
 
-            document.querySelectorAll('.content-area > *, .cta-masuk, .story h2, .story-text > p, .secure h2, .secure-card, .preview > *, .faq h2, .faq details, .footer-top, .footer-bottom, #masuk > h1, #masuk > p, .login-btn').forEach(function (el) {
+            document.querySelectorAll('.content-area > *, .cta-masuk, .story-text > *, .secure h2, .secure-card, .preview > *, .faq h2, .faq details, .plugin > h2, .plugin > h3, .plugin > p, .plugin li, .footer-top, .footer-bottom, #masuk > h1, #masuk > p, .login-btn').forEach(function (el) {
                 el.classList.add('reveal');
                 pengamat.observe(el);
             });
@@ -1160,6 +1240,88 @@
         document.addEventListener('touchmove', function (e) {
             if (e.touches.length > 1) e.preventDefault();
         }, { passive: false });
+    </script>
+    <!-- ANIMASI TEKS ACAK PADA JUDUL -->
+    <style>
+        .story h3 {
+            font-size: 19px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            margin: 36px 0 14px;
+        }
+
+        .acak .kata { display: inline-block; }
+        .acak .huruf { position: relative; }
+        .acak .huruf.acakan { color: transparent; }
+        .acak .huruf.acakan::after {
+            content: attr(data-r);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #777777;
+        }
+    </style>
+    <script>
+        (function () {
+            if (!('IntersectionObserver' in window)) return;
+
+            // Semua judul yang memakai animasi teks acak
+            document.querySelectorAll('h2.acak, .story h3, .secure h2, .preview h2, .faq h2, .plugin h2, .plugin h3').forEach(pasang);
+
+            function pasang(judul) {
+            judul.classList.add('acak');
+
+            const teks = judul.textContent;
+            const simbol = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdeghkmnopqrsuvxyz0123456789#%&*?';
+            const LAMA = Math.min(1800, 500 + teks.length * 30); // Lama animasi (milidetik)
+            const huruf = [];
+
+            // Huruf asli tetap memegang tempat, jadi judul tidak loncat-loncat
+            judul.setAttribute('aria-label', teks);
+            judul.textContent = '';
+            teks.split(' ').forEach(function (kata, i) {
+                if (i) judul.append(' ');
+                const bungkus = document.createElement('span');
+                bungkus.className = 'kata';
+                bungkus.setAttribute('aria-hidden', 'true');
+                Array.from(kata).forEach(function (h) {
+                    const span = document.createElement('span');
+                    span.className = 'huruf acakan';
+                    span.textContent = h;
+                    bungkus.append(span);
+                    huruf.push(span);
+                });
+                judul.append(bungkus);
+            });
+
+            function acakHuruf() {
+                return simbol[Math.floor(Math.random() * simbol.length)];
+            }
+            huruf.forEach(function (h) { h.dataset.r = acakHuruf(); });
+
+            const pengamat = new IntersectionObserver(function (daftar) {
+                if (!daftar[0].isIntersecting) return;
+                pengamat.disconnect();
+                const mulai = performance.now();
+                let ganti = 0;
+
+                requestAnimationFrame(function jalan(sekarang) {
+                    const selesai = Math.floor(Math.max(0, sekarang - mulai) / LAMA * huruf.length);
+                    const perluGanti = sekarang - ganti > 60;
+                    if (perluGanti) ganti = sekarang;
+
+                    huruf.forEach(function (h, i) {
+                        if (i < selesai) h.classList.remove('acakan');
+                        else if (perluGanti) h.dataset.r = acakHuruf();
+                    });
+
+                    if (selesai < huruf.length) requestAnimationFrame(jalan);
+                });
+            }, { rootMargin: '0px 0px -60px 0px' });
+
+            pengamat.observe(judul);
+            }
+        })();
     </script>
 </body>
 </html>
