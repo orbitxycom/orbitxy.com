@@ -868,7 +868,8 @@
         /* --- HALAMAN PLUGIN (dibuka dari menu) --- */
         #kembali-plugin { display: none; }
         #beranda.mode-plugin > :not(.plugin) { display: none; }
-        #beranda.mode-plugin > .plugin { margin-top: 0; padding-top: 96px; padding-bottom: 56px; }
+        #beranda.mode-plugin > .plugin { padding-bottom: 56px; }
+        #beranda.mode-plugin > .plugin { margin-top: 0; padding-top: 96px; }
         #beranda.mode-plugin #kembali-plugin { display: flex; margin-bottom: 20px; }
         @media (min-width: 900px) {
             #beranda.mode-plugin > .plugin { margin-top: 0; padding-top: 120px; }
@@ -888,6 +889,66 @@
         .copyright { letter-spacing: 0.02em; }
         .copyright strong { margin-left: 4px; font-size: 15px; font-weight: 700; letter-spacing: -0.3px; color: #ffffff; }
         :root[data-theme="light"] .copyright strong { color: #111111; }
+
+        /* --- ULASAN PENGGUNA --- */
+        .reviews, .review-write { margin-top: 56px; }
+        .reviews h2, .review-write h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.4px; margin-bottom: 20px; }
+        .daftar-ulasan { display: grid; gap: 12px; }
+        .ulasan-kartu, .ulasan-kosong, #form-ulasan { background: #111111; border-radius: 20px; padding: 22px; }
+        .ulasan-kosong { text-align: center; font-size: 15px; color: #a1a1a1; }
+        .ulasan-kartu .nilai { color: #f5b301; letter-spacing: 2px; margin-bottom: 10px; }
+        .ulasan-kartu .isi { font-size: 15px; line-height: 1.7; margin-bottom: 14px; overflow-wrap: anywhere; }
+        .ulasan-kartu .nama { font-size: 14px; font-weight: 600; color: #a1a1a1; }
+
+        #form-ulasan { display: flex; flex-direction: column; gap: 12px; }
+        .bintang { display: flex; gap: 6px; }
+        .bintang button { background: none; border: 0; padding: 2px; font-size: 32px; line-height: 1; color: #444444; cursor: pointer; }
+        .bintang button.aktif { color: #f5b301; }
+
+        #form-ulasan input, #form-ulasan textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #2a2a2a;
+            border-radius: 14px;
+            background: #000000;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 16px;
+            resize: vertical;
+        }
+
+        #form-ulasan .jebakan { position: absolute; left: -9999px; width: 1px; }
+        .kirim { padding: 14px; border: 0; border-radius: 999px; background: #ffffff; color: #000000; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+        .kirim:active { transform: scale(0.96); }
+        .kirim:disabled { opacity: 0.5; }
+        .ulasan-catatan { font-size: 13px; line-height: 1.5; color: #888888; }
+        #ulasan-pesan { font-size: 14px; }
+
+        :root[data-theme="light"] .ulasan-kartu, :root[data-theme="light"] .ulasan-kosong, :root[data-theme="light"] #form-ulasan { background: #f4f4f4; }
+        :root[data-theme="light"] #form-ulasan input, :root[data-theme="light"] #form-ulasan textarea { background: #ffffff; color: #111111; border-color: #dddddd; }
+        :root[data-theme="light"] .kirim { background: #111111; color: #ffffff; }
+        :root[data-theme="light"] .bintang button { color: #cccccc; }
+        :root[data-theme="light"] .bintang button.aktif { color: #f5b301; }
+        :root[data-theme="light"] .ulasan-kosong, :root[data-theme="light"] .ulasan-kartu .nama { color: #5c5c5c; }
+
+        @media (min-width: 900px) {
+            #beranda > .reviews, #beranda > .review-write { margin-top: 110px; }
+            .reviews h2, .review-write h2 { font-size: 30px; }
+            .daftar-ulasan { grid-template-columns: repeat(3, 1fr); }
+            .ulasan-kosong { grid-column: 1 / -1; }
+            #beranda > .review-write { width: 100%; max-width: 640px; justify-self: center; }
+        }
+
+        /* --- HALAMAN ULASAN (dibuka dari menu) --- */
+        #kembali-ulasan { display: none; }
+        #beranda.mode-ulasan > :not(.reviews):not(.review-write) { display: none; }
+        #beranda.mode-ulasan > .reviews { margin-top: 0; padding-top: 96px; }
+        #beranda.mode-ulasan > .review-write { margin-top: 32px; padding-bottom: 56px; }
+        #beranda.mode-ulasan #kembali-ulasan { display: flex; margin-bottom: 20px; }
+        @media (min-width: 900px) {
+            #beranda.mode-ulasan > .reviews { margin-top: 0; padding-top: 120px; }
+            #beranda.mode-ulasan > .review-write { margin-top: 40px; }
+        }
     </style>
 </head>
 <body>
@@ -930,6 +991,17 @@
         </button>
 
         <!-- RUANG TENANG -->
+        <section class="reviews">
+            <button type="button" class="back-btn" id="kembali-ulasan">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                Kembali
+            </button>
+            <h2>Ulasan Pengguna</h2>
+            <div id="daftar-ulasan" class="daftar-ulasan">
+                <p class="ulasan-kosong">Belum ada ulasan. Jadilah yang pertama.</p>
+            </div>
+        </section>
+
         <section class="story">
             <h2 class="acak">Kecerdasan yang Membantu, Privasi yang Dihargai</h2>
             <div class="story-text">
@@ -977,6 +1049,26 @@
             <p>Plugin menjadi salah satu bagian penting dalam pengembangan Bekki AI. Melalui pendekatan ini, kemampuan platform dapat diperluas secara modular, sehingga pengalaman penggunaan dapat berkembang seiring tersedianya integrasi dan layanan baru.</p>
             <p>Kami berupaya menghadirkan pengalaman yang praktis, mudah dipahami, dan transparan, dengan tetap memperhatikan keamanan akses serta ketentuan dari setiap penyedia AI.</p>
             <p class="plugin-tutup">Bekki AI — pilihan kecerdasan buatan dalam satu ruang, untuk membantu Anda berpikir, berkarya, dan menyelesaikan pekerjaan dengan lebih fleksibel.</p>
+        </section>
+
+        <!-- TULIS ULASAN -->
+        <section class="review-write">
+            <h2>Tulis Ulasan</h2>
+            <form id="form-ulasan">
+                <div class="bintang" role="group" aria-label="Pilih jumlah bintang">
+                    <button type="button" data-nilai="1" aria-label="1 bintang" aria-pressed="false">&#9733;</button>
+                    <button type="button" data-nilai="2" aria-label="2 bintang" aria-pressed="false">&#9733;</button>
+                    <button type="button" data-nilai="3" aria-label="3 bintang" aria-pressed="false">&#9733;</button>
+                    <button type="button" data-nilai="4" aria-label="4 bintang" aria-pressed="false">&#9733;</button>
+                    <button type="button" data-nilai="5" aria-label="5 bintang" aria-pressed="false">&#9733;</button>
+                </div>
+                <input id="ulasan-nama" type="text" maxlength="40" placeholder="Nama Anda" autocomplete="name" required>
+                <textarea id="ulasan-isi" rows="4" maxlength="500" placeholder="Ceritakan pengalaman Anda" required></textarea>
+                <input id="ulasan-situs" class="jebakan" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <button type="submit" class="kirim">Kirim Ulasan</button>
+                <p class="ulasan-catatan">Nama dan ulasan Anda dapat ditampilkan di situs ini setelah ditinjau.</p>
+                <p id="ulasan-pesan" role="status"></p>
+            </form>
         </section>
 
         <!-- PERLINDUNGAN AKUN -->
@@ -1086,6 +1178,7 @@
         <div class="menu-list">
             <button type="button">Masuk Akses</button>
             <button type="button" id="menu-plugin">Plugin</button>
+            <button type="button" id="menu-ulasan">Ulasan</button>
         </div>
     </div>
 
@@ -1124,6 +1217,7 @@
             document.getElementById('beranda').hidden = diMasuk;
             // Halaman Plugin: hanya bagian plugin yang ditampilkan
             document.getElementById('beranda').classList.toggle('mode-plugin', history.state?.halaman === 'plugin');
+            document.getElementById('beranda').classList.toggle('mode-ulasan', history.state?.halaman === 'ulasan');
             fullscreenMenu.classList.remove('active');
             window.scrollTo(0, 0);
         }
@@ -1169,6 +1263,20 @@
             tampilkanHalaman();
         });
         document.getElementById('kembali-plugin').addEventListener('click', function () {
+            history.back();
+        });
+
+        // Menu "Ulasan": animasi mengecil dulu, baru buka halaman
+        const ulasanLink = document.getElementById('menu-ulasan');
+        ulasanLink.addEventListener('click', function () {
+            ulasanLink.classList.add('pressed');
+        });
+        ulasanLink.addEventListener('animationend', function () {
+            ulasanLink.classList.remove('pressed');
+            history.pushState({ halaman: 'ulasan' }, '');
+            tampilkanHalaman();
+        });
+        document.getElementById('kembali-ulasan').addEventListener('click', function () {
             history.back();
         });
 
@@ -1227,9 +1335,91 @@
                 });
             }, { rootMargin: '0px 0px -30px 0px' });
 
-            document.querySelectorAll('.content-area > *, .cta-masuk, .story-text > *, .secure h2, .secure-card, .preview > *, .faq h2, .faq details, .plugin > h2, .plugin > h3, .plugin > p, .plugin li, .footer-top, .footer-bottom, #masuk > h1, #masuk > p, .login-btn').forEach(function (el) {
+            document.querySelectorAll('.content-area > *, .cta-masuk, .story-text > *, .secure h2, .secure-card, .preview > *, .faq h2, .faq details, .plugin > h2, .plugin > h3, .plugin > p, .plugin li, .reviews > h2, .review-write > h2, .daftar-ulasan, #form-ulasan, .footer-top, .footer-bottom, #masuk > h1, #masuk > p, .login-btn').forEach(function (el) {
                 el.classList.add('reveal');
                 pengamat.observe(el);
+            });
+        })();
+    </script>
+
+    <!-- ULASAN PENGGUNA (disimpan di Supabase, tampil setelah disetujui) -->
+    <script>
+        (function () {
+            const ALAMAT = 'https://adxyijyerblmosdzsbyp.supabase.co/rest/v1/ulasan';
+            const KUNCI = 'sb_publishable_bCG2DJjBfLAMp2ME9Pe3cQ_jbPmlnnX';
+
+            const daftar = document.getElementById('daftar-ulasan');
+            const form = document.getElementById('form-ulasan');
+            const pesan = document.getElementById('ulasan-pesan');
+            const tombolBintang = form.querySelectorAll('[data-nilai]');
+            let nilai = 0;
+
+            function aturBintang(n) {
+                nilai = n;
+                tombolBintang.forEach(function (t) {
+                    const aktif = Number(t.dataset.nilai) <= n;
+                    t.classList.toggle('aktif', aktif);
+                    t.setAttribute('aria-pressed', String(Number(t.dataset.nilai) === n));
+                });
+            }
+
+            tombolBintang.forEach(function (t) {
+                t.addEventListener('click', function () { aturBintang(Number(t.dataset.nilai)); });
+            });
+
+            function elemen(tag, kelas, teks) {
+                const el = document.createElement(tag);
+                el.className = kelas;
+                el.textContent = teks; // textContent: isi ulasan tidak dijalankan sebagai HTML
+                return el;
+            }
+
+            // Tampilkan ulasan yang sudah disetujui
+            fetch(ALAMAT + '?select=nama,bintang,isi&disetujui=eq.true&order=dibuat.desc&limit=6', {
+                headers: { apikey: KUNCI }
+            })
+                .then(function (r) { return r.ok ? r.json() : []; })
+                .then(function (data) {
+                    if (!data.length) return;
+                    daftar.textContent = '';
+                    data.forEach(function (u) {
+                        const kartu = elemen('article', 'ulasan-kartu', '');
+                        const bintang = elemen('div', 'nilai', '\u2605'.repeat(u.bintang) + '\u2606'.repeat(5 - u.bintang));
+                        bintang.setAttribute('aria-label', u.bintang + ' dari 5 bintang');
+                        kartu.append(bintang, elemen('p', 'isi', u.isi), elemen('div', 'nama', u.nama));
+                        daftar.append(kartu);
+                    });
+                })
+                .catch(function () {});
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                if (document.getElementById('ulasan-situs').value) return; // Jebakan untuk bot
+
+                const nama = document.getElementById('ulasan-nama').value.trim();
+                const isi = document.getElementById('ulasan-isi').value.trim();
+                if (!nilai || !nama || !isi) {
+                    pesan.textContent = 'Pilih bintang, lalu isi nama dan ulasan.';
+                    return;
+                }
+
+                const kirim = form.querySelector('.kirim');
+                kirim.disabled = true;
+                pesan.textContent = 'Mengirim...';
+                try {
+                    const r = await fetch(ALAMAT, {
+                        method: 'POST',
+                        headers: { apikey: KUNCI, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+                        body: JSON.stringify({ nama: nama, bintang: nilai, isi: isi })
+                    });
+                    if (!r.ok) throw new Error();
+                    form.reset();
+                    aturBintang(0);
+                    pesan.textContent = 'Terima kasih. Ulasan Anda akan tampil setelah ditinjau.';
+                } catch (err) {
+                    pesan.textContent = 'Ulasan belum terkirim. Coba lagi nanti.';
+                }
+                kirim.disabled = false;
             });
         })();
     </script>
@@ -1313,7 +1503,7 @@
             if (!('IntersectionObserver' in window)) return;
 
             // Semua judul yang memakai animasi teks acak
-            document.querySelectorAll('h2.acak, .story h3, .secure h2, .preview h2, .faq h2, .plugin h2, .plugin h3').forEach(pasang);
+            document.querySelectorAll('h2.acak, .story h3, .secure h2, .preview h2, .faq h2, .plugin h2, .plugin h3, .reviews h2, .review-write h2').forEach(pasang);
 
             function pasang(judul) {
             judul.classList.add('acak');
