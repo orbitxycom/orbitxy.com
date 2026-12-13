@@ -767,6 +767,21 @@
 
         :root[data-theme="light"] .footer-bottom, :root[data-theme="light"] .social a { border-color: #e3e3e3; }
         :root[data-theme="light"] .footer-tagline { color: #5c5c5c; }
+
+        .footer nav button {
+            background: none;
+            border: 0;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 15px;
+            cursor: pointer;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .footer nav button { text-align: left; }
+        :root[data-theme="light"] .footer nav button { color: #111111; }
+        .footer nav button { padding: 10px 0; }
     </style>
 </head>
 <body>
@@ -877,9 +892,8 @@
                 <div>
                     <h2>Ketentuan &amp; Kebijakan</h2>
                     <nav>
-                        <a href="/syarat-ketentuan/">Syarat dan Ketentuan</a>
-                        <a href="https://orbitxy.com/kebijakan-privasi/">Kebijakan Privasi</a>
-                        <a href="kebijakan.html">Kebijakan Lainnya</a>
+                        <button type="button" data-go="/syarat-ketentuan/">Syarat dan Ketentuan</button>
+                        <button type="button" data-go="/kebijakan-privasi/">Kebijakan Privasi</button>
                     </nav>
                 </div>
             </div>
@@ -1045,5 +1059,16 @@
         });
     </script>
 
+    <script>
+        // Tombol pindah halaman (tanpa menu saat ditekan lama)
+        document.querySelectorAll('[data-go]').forEach(function (tombol) {
+            tombol.addEventListener('click', function () {
+                window.location.href = tombol.dataset.go;
+            });
+        });
+        document.addEventListener('contextmenu', function (e) {
+            if (e.target.closest('button')) e.preventDefault();
+        });
+    </script>
 </body>
 </html>
