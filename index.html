@@ -864,6 +864,15 @@
             margin-bottom: 10px;
         }
         :root[data-theme="light"] .faq details { background-color: #f4f4f4; }
+
+        /* --- HALAMAN PLUGIN (dibuka dari menu) --- */
+        #kembali-plugin { display: none; }
+        #beranda.mode-plugin > :not(.plugin) { display: none; }
+        #beranda.mode-plugin > .plugin { margin-top: 0; padding-top: 96px; padding-bottom: 56px; }
+        #beranda.mode-plugin #kembali-plugin { display: flex; margin-bottom: 20px; }
+        @media (min-width: 900px) {
+            #beranda.mode-plugin > .plugin { margin-top: 0; padding-top: 120px; }
+        }
     </style>
 </head>
 <body>
@@ -928,6 +937,10 @@
 
         <!-- PLUGIN -->
         <section class="plugin">
+            <button type="button" class="back-btn" id="kembali-plugin">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                Kembali
+            </button>
             <h2>Plugin Bekki AI</h2>
             <p>Bekki AI menghadirkan pengalaman menggunakan berbagai model kecerdasan buatan dalam satu platform. Melalui sistem plugin, pengguna dapat mengakses pilihan AI dengan karakteristik dan keunggulan yang berbeda sesuai kebutuhan.</p>
             <p>Kami percaya bahwa tidak ada satu model AI yang selalu menjadi pilihan terbaik untuk setiap tugas. Ada yang cocok untuk penalaran, ada yang membantu menghasilkan tulisan, dan ada pula yang dapat digunakan untuk eksplorasi ide serta berbagai kebutuhan sehari-hari.</p>
@@ -1057,6 +1070,7 @@
     <div class="fullscreen-menu" id="fullscreen-menu">
         <div class="menu-list">
             <button type="button">Masuk Akses</button>
+            <button type="button" id="menu-plugin">Plugin</button>
         </div>
     </div>
 
@@ -1093,6 +1107,8 @@
             const diMasuk = history.state?.halaman === 'masuk';
             document.getElementById('masuk').hidden = !diMasuk;
             document.getElementById('beranda').hidden = diMasuk;
+            // Halaman Plugin: hanya bagian plugin yang ditampilkan
+            document.getElementById('beranda').classList.toggle('mode-plugin', history.state?.halaman === 'plugin');
             fullscreenMenu.classList.remove('active');
             window.scrollTo(0, 0);
         }
@@ -1123,6 +1139,15 @@
                 history.pushState({ halaman: 'masuk' }, '');
                 tampilkanHalaman();
             }, 180);
+        });
+
+        // Menu "Plugin" dan tombol kembalinya
+        document.getElementById('menu-plugin').addEventListener('click', function () {
+            history.pushState({ halaman: 'plugin' }, ''); // Alamat di browser tidak berubah
+            tampilkanHalaman();
+        });
+        document.getElementById('kembali-plugin').addEventListener('click', function () {
+            history.back();
         });
 
         // Tombol mode gelap / terang
