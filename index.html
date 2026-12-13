@@ -942,12 +942,12 @@
         /* --- HALAMAN ULASAN (dibuka dari menu) --- */
         #kembali-ulasan { display: none; }
         #beranda.mode-ulasan > :not(.reviews):not(.review-write) { display: none; }
-        #beranda.mode-ulasan > .reviews { margin-top: 0; padding-top: 96px; }
-        #beranda.mode-ulasan > .review-write { margin-top: 32px; padding-bottom: 56px; }
+        #beranda.mode-ulasan > .review-write { order: 1; margin-top: 0; padding-top: 96px; }
+        #beranda.mode-ulasan > .reviews { order: 2; margin-top: 40px; padding-bottom: 56px; }
+        #beranda.mode-ulasan .buat-ulasan { display: none; }
         #beranda.mode-ulasan #kembali-ulasan { display: flex; margin-bottom: 20px; }
         @media (min-width: 900px) {
-            #beranda.mode-ulasan > .reviews { margin-top: 0; padding-top: 120px; }
-            #beranda.mode-ulasan > .review-write { margin-top: 40px; }
+            #beranda.mode-ulasan > .review-write { margin-top: 0; padding-top: 120px; }
         }
 
         /* --- ULASAN DIGESER KE SAMPING --- */
@@ -979,6 +979,28 @@
             .daftar-ulasan .ulasan-kartu,
             .daftar-ulasan .ulasan-kartu:only-child { flex: 0 0 31%; }
         }
+
+        /* --- JUDUL TOTAL DAN TOMBOL BUAT ULASAN --- */
+        .ulasan-judul { display: flex; align-items: baseline; gap: 10px; margin-bottom: 20px; }
+        .reviews .ulasan-judul h2 { margin-bottom: 0; }
+        #total-ulasan { font-size: 18px; color: #888888; }
+
+        .buat-ulasan {
+            align-self: flex-start;
+            margin-top: 16px;
+            padding: 13px 26px;
+            border: 0;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #000000;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .buat-ulasan.pressed { animation: tekan 0.3s ease; }
+        :root[data-theme="light"] .buat-ulasan { background: #111111; color: #ffffff; }
     </style>
 </head>
 <body>
@@ -1022,14 +1044,14 @@
 
         <!-- RUANG TENANG -->
         <section class="reviews">
-            <button type="button" class="back-btn" id="kembali-ulasan">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-                Kembali
-            </button>
-            <h2>Ulasan Pengguna</h2>
+            <div class="ulasan-judul">
+                <h2>Ulasan Pengguna</h2>
+                <span id="total-ulasan" aria-label="Total ulasan">(0)</span>
+            </div>
             <div id="daftar-ulasan" class="daftar-ulasan">
                 <p class="ulasan-kosong">Belum ada ulasan. Jadilah yang pertama.</p>
             </div>
+            <button type="button" class="buat-ulasan" id="buat-ulasan">Buat Ulasan</button>
         </section>
 
         <section class="story">
@@ -1083,6 +1105,10 @@
 
         <!-- TULIS ULASAN -->
         <section class="review-write">
+            <button type="button" class="back-btn" id="kembali-ulasan">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                Kembali
+            </button>
             <h2>Tulis Ulasan</h2>
             <form id="form-ulasan">
                 <div class="bintang" role="group" aria-label="Pilih jumlah bintang">
@@ -1306,6 +1332,15 @@
             history.pushState({ halaman: 'ulasan' }, '');
             tampilkanHalaman();
         });
+        const buatUlasan = document.getElementById('buat-ulasan');
+        buatUlasan.addEventListener('click', function () {
+            buatUlasan.classList.add('pressed');
+        });
+        buatUlasan.addEventListener('animationend', function () {
+            buatUlasan.classList.remove('pressed');
+            history.pushState({ halaman: 'ulasan' }, '');
+            tampilkanHalaman();
+        });
         document.getElementById('kembali-ulasan').addEventListener('click', function () {
             history.back();
         });
@@ -1365,7 +1400,7 @@
                 });
             }, { rootMargin: '0px 0px -30px 0px' });
 
-            document.querySelectorAll('.content-area > *, .cta-masuk, .story-text > *, .secure h2, .secure-card, .preview > *, .faq h2, .faq details, .plugin > h2, .plugin > h3, .plugin > p, .plugin li, .reviews > h2, .review-write > h2, .daftar-ulasan, #form-ulasan, .footer-top, .footer-bottom, #masuk > h1, #masuk > p, .login-btn').forEach(function (el) {
+            document.querySelectorAll('.content-area > *, .cta-masuk, .story-text > *, .secure h2, .secure-card, .preview > *, .faq h2, .faq details, .plugin > h2, .plugin > h3, .plugin > p, .plugin li, .ulasan-judul, .buat-ulasan, .review-write > h2, .daftar-ulasan, #form-ulasan, .footer-top, .footer-bottom, #masuk > h1, #masuk > p, .login-btn').forEach(function (el) {
                 el.classList.add('reveal');
                 pengamat.observe(el);
             });
@@ -1406,9 +1441,18 @@
 
             // Tampilkan ulasan yang sudah disetujui
             fetch(ALAMAT + '?select=nama,bintang,isi&disetujui=eq.true&order=dibuat.desc&limit=30', {
-                headers: { apikey: KUNCI }
+                headers: { apikey: KUNCI, Prefer: 'count=exact' }
             })
-                .then(function (r) { return r.ok ? r.json() : []; })
+                .then(function (r) {
+                    if (!r.ok) return [];
+                    // Header berbentuk "0-29/45": angka terakhir adalah total
+                    const total = (r.headers.get('content-range') || '').split('/')[1];
+                    return r.json().then(function (data) {
+                        document.getElementById('total-ulasan').textContent =
+                            '(' + (/^\d+$/.test(total) ? total : data.length) + ')';
+                        return data;
+                    });
+                })
                 .then(function (data) {
                     if (!data.length) return;
                     daftar.textContent = '';
