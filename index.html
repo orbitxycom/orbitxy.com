@@ -1047,6 +1047,38 @@
         @media (min-width: 900px) {
             .plugin ul { --lebar: 280px; display: flex; }
         }
+
+        /* --- LOGO AI TERPISAH DARI TEKS --- */
+        .plugin ul { --lebar: 112px; gap: 14px; padding-top: 38px; padding-bottom: 12px; }
+
+        .plugin li, :root[data-theme="light"] .plugin li {
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: pointer;
+        }
+
+        .plugin li .ai-logo { width: 112px; height: 112px; margin: 0; border-radius: 30px; }
+        .plugin li .ai-logo img { width: 68px; height: 68px; }
+        /* Jika foto gagal dimuat, tampilkan namanya di kotak */
+        .plugin li > strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        .plugin li > strong + span { display: none; }
+        .plugin li:has(.ai-logo[hidden]) > strong { position: static; width: auto; height: 112px; clip-path: none; display: flex; align-items: center; justify-content: center; border-radius: 30px; background: #111111; margin: 0; }
+        :root[data-theme="light"] .plugin li:has(.ai-logo[hidden]) > strong { background: #f4f4f4; }
+
+        .ai-info { text-align: center; min-height: 132px; max-width: 420px; margin: 14px auto 0; }
+        .ai-info strong { display: block; font-size: 22px; font-weight: 600; letter-spacing: -0.4px; margin-bottom: 8px; }
+        .plugin .ai-info p { font-size: 15px; line-height: 1.65; margin: 0; }
+
+        .ai-titik { display: flex; justify-content: center; gap: 7px; margin-top: 8px; }
+        .ai-titik i { width: 7px; height: 7px; border-radius: 4px; background: #444444; transition: width 0.25s ease; }
+        .ai-titik i.aktif { width: 22px; background: #ffffff; }
+        :root[data-theme="light"] .ai-titik i { background: #cccccc; }
+        :root[data-theme="light"] .ai-titik i.aktif { background: #111111; }
+
+        @media (min-width: 900px) {
+            .plugin ul { --lebar: 112px; gap: 34px; }
+        }
     </style>
 </head>
 <body>
@@ -1680,25 +1712,57 @@
             }
         })();
     </script>
-    <!-- PLUGIN: kartu di tengah sejajar, yang di samping agak naik -->
+    <!-- PLUGIN: logo digeser, keterangan di bawah mengikuti logo tengah -->
     <script>
         (function () {
             const jalur = document.querySelector('.plugin ul');
             if (!jalur) return;
-            const NAIK = 28; // Seberapa tinggi kartu samping naik (px)
-            const kartu = jalur.querySelectorAll('li');
+            const NAIK = 26; // Seberapa tinggi logo samping naik (px)
+            const kartu = Array.from(jalur.querySelectorAll('li'));
+
+            const info = document.createElement('div');
+            info.className = 'ai-info';
+            info.setAttribute('aria-live', 'polite');
+            const nama = document.createElement('strong');
+            const ket = document.createElement('p');
+            info.append(nama, ket);
+
+            const titik = document.createElement('div');
+            titik.className = 'ai-titik';
+            titik.setAttribute('aria-hidden', 'true');
+            kartu.forEach(function () { titik.append(document.createElement('i')); });
+            jalur.after(info, titik);
+
+            let aktif = -1;
             let menunggu = false;
+
+            function pilih(i) {
+                if (i === aktif) return;
+                aktif = i;
+                nama.textContent = kartu[i].querySelector('strong').textContent;
+                ket.textContent = kartu[i].querySelector('strong + span').textContent;
+                Array.from(titik.children).forEach(function (t, n) { t.classList.toggle('aktif', n === i); });
+                if (info.animate) {
+                    info.animate([{ opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 350 });
+                }
+            }
 
             function atur() {
                 menunggu = false;
                 const kotak = jalur.getBoundingClientRect();
                 if (!kotak.width) return; // Sedang disembunyikan
                 const tengah = kotak.left + kotak.width / 2;
-                kartu.forEach(function (li) {
+                let dekat = 0;
+                let jarakDekat = Infinity;
+                kartu.forEach(function (li, i) {
                     const r = li.getBoundingClientRect();
-                    const jauh = Math.min(Math.abs(r.left + r.width / 2 - tengah) / r.width, 1);
-                    li.style.transform = 'translateY(' + (-NAIK * jauh) + 'px)';
+                    const px = Math.abs(r.left + r.width / 2 - tengah);
+                    const jauh = Math.min(px / r.width, 1);
+                    li.style.transform = 'translateY(' + (-NAIK * jauh) + 'px) scale(' + (1 - 0.22 * jauh) + ')';
+                    li.style.opacity = 1 - 0.55 * jauh;
+                    if (px < jarakDekat) { jarakDekat = px; dekat = i; }
                 });
+                pilih(dekat);
             }
 
             function jadwal() {
@@ -1707,11 +1771,18 @@
                 requestAnimationFrame(atur);
             }
 
+            // Ketuk logo untuk membawanya ke tengah
+            kartu.forEach(function (li) {
+                li.addEventListener('click', function () {
+                    li.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                });
+            });
+
             jalur.addEventListener('scroll', jadwal, { passive: true });
-            // Hitung ulang saat ukuran berubah atau halaman Plugin dibuka
             if ('ResizeObserver' in window) new ResizeObserver(jadwal).observe(jalur);
             window.addEventListener('resize', jadwal);
-            jadwal();
+            pilih(0);
+            atur();
         })();
     </script>
 </body>
