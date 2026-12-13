@@ -258,7 +258,7 @@
             <p class="lead">Cara kami mengelola data Anda, dan hak Anda atas data tersebut.</p>
             <div class="meta">
                 <span class="chip">Berlaku sejak: <b>24 November 2026</b></span>
-                <span class="chip">Pembaruan terakhir: <b>13 Desember 2026</b></span>
+                <span class="chip">Pembaruan terakhir: <b>14 Desember 2026</b></span>
                 <span class="chip">Waktu baca: <b>&plusmn; 9 menit</b></span>
             </div>
         </div>
@@ -292,6 +292,9 @@
                     <li><strong>Nama dan foto profil</strong> jika Anda masuk melalui Google, GitHub, atau Discord dan penyedia tersebut membagikannya kepada kami.</li>
                     <li><strong>Pengenal akun</strong> unik, waktu pendaftaran, dan waktu login terakhir.</li>
                     <li><strong>Kode verifikasi sekali pakai</strong> (6 digit) untuk login email. Kode ini berlaku singkat dan tidak kami simpan setelah kedaluwarsa atau dipakai.</li>
+                    <li><strong>API key</strong> penyedia AI yang Anda masukkan.</li>
+                    <li><strong>Chat dan foto</strong> yang Anda kirim untuk diproses.</li>
+                    <li><strong>Nama dan ulasan</strong> yang Anda kirim lewat form ulasan. Keduanya dapat ditampilkan untuk umum di situs.</li>
                 </ul>
 
                 <h3>b. Konten yang Anda kirim</h3>
@@ -331,8 +334,20 @@
                 <div class="callout"><p>Penyedia login memiliki kebijakan privasinya sendiri. Kami menyarankan Anda membacanya, dan Anda dapat mencabut izin akses Bekki AI kapan saja lewat pengaturan akun di penyedia tersebut.</p></div>
             </section>
 
+            <section class="section" id="ai-dan-api-key">
+                <h2><span class="num">05</span>AI pilihan dan API key</h2>
+                <p>Bekki AI memungkinkan Anda memakai ChatGPT, Google Gemini, Claude, DeepSeek, atau Grok dengan API key milik Anda sendiri.</p>
+                <h3>API key</h3>
+                <p>API key yang Anda masukkan disimpan terenkripsi di server dan dipakai untuk meneruskan permintaan Anda ke penyedia AI terkait. Untuk meminta penghapusannya, hubungi kami. Anda juga dapat mencabut atau mengganti key kapan saja di akun Anda pada penyedia tersebut, sehingga key lama tidak bisa dipakai lagi.</p>
+                <h3>Chat dan foto</h3>
+                <p>Pesan yang Anda kirim, dan foto yang Anda lampirkan pada model yang mendukungnya, dikirim ke penyedia AI yang Anda pilih agar dapat diproses: OpenAI (ChatGPT), Google (Gemini), Anthropic (Claude), DeepSeek, atau xAI (Grok). Server penyedia tersebut dapat berada di luar Indonesia, dan data diproses sesuai kebijakan privasi masing-masing.</p>
+                <div class="callout"><p>Hindari mengirim foto identitas, data kesehatan, data keuangan, atau foto orang lain tanpa izin.</p></div>
+                <h3>Biaya</h3>
+                <p>Biaya pemakaian model ditagih langsung oleh penyedia AI ke akun Anda sendiri. Periksa tarif dan batas pemakaian di akun penyedia.</p>
+            </section>
+
             <section class="section" id="berbagi-data">
-                <h2><span class="num">05</span>Berbagi data dengan pihak lain</h2>
+                <h2><span class="num">06</span>Berbagi data dengan pihak lain</h2>
                 <p><strong>Kami tidak menjual data pribadi Anda.</strong> Kami hanya membagikan data seperlunya kepada pihak berikut, yang membantu kami menjalankan layanan:</p>
                 <ul>
                     <li><strong>Penyedia infrastruktur dan autentikasi</strong>, yaitu Supabase, untuk mengelola akun, login, dan penyimpanan data.</li>
@@ -341,23 +356,24 @@
                     <li><strong>Penyedia aset tampilan</strong> seperti font, ikon, dan gambar yang dimuat dari jaringan pengantar konten (CDN). Saat halaman dibuka, peramban Anda terhubung ke server mereka dan alamat IP Anda dapat terlihat oleh mereka.</li>
                     <li><strong>Pihak berwenang</strong>, bila diwajibkan oleh hukum, perintah pengadilan, atau untuk melindungi hak, keselamatan, dan keamanan pengguna maupun kami.</li>
                     <li><strong>Penerus usaha</strong>, bila terjadi penggabungan atau pengalihan usaha. Anda akan kami beri tahu bila hal itu memengaruhi data Anda.</li>
+                    <li><strong>Penyedia model AI</strong> yang Anda pilih (OpenAI, Google, Anthropic, DeepSeek, atau xAI), untuk memproses chat dan foto Anda.</li>
                 </ul>
                 <p>Semua pihak yang memproses data atas nama kami wajib menjaga kerahasiaan dan keamanan data tersebut.</p>
             </section>
 
             <section class="section" id="penyimpanan-lokal">
-                <h2><span class="num">06</span>Cookie dan penyimpanan lokal</h2>
+                <h2><span class="num">07</span>Cookie dan penyimpanan lokal</h2>
                 <p>Kami memakai penyimpanan lokal pada peramban Anda (<em>local storage</em>) untuk menyimpan sesi login supaya Anda tidak perlu masuk berulang kali. Data ini tersimpan di perangkat Anda dan berisi token sesi yang dibutuhkan agar akun Anda tetap masuk.</p>
                 <p>Saat ini kami tidak memakai cookie periklanan atau pelacak lintas situs. Anda dapat menghapus data penyimpanan lokal kapan saja lewat pengaturan peramban, dan sebagai akibatnya Anda akan keluar dari akun.</p>
             </section>
 
             <section class="section" id="transfer-data">
-                <h2><span class="num">07</span>Penyimpanan dan transfer data lintas negara</h2>
+                <h2><span class="num">08</span>Penyimpanan dan transfer data lintas negara</h2>
                 <p>Penyedia layanan kami dapat menyimpan dan memproses data di server yang berada di luar Indonesia. Bila itu terjadi, kami berupaya memastikan data Anda tetap dilindungi dengan tingkat pelindungan yang setara dengan yang dipersyaratkan hukum Indonesia, antara lain melalui perjanjian pemrosesan data dan standar keamanan penyedia.</p>
             </section>
 
             <section class="section" id="retensi">
-                <h2><span class="num">08</span>Berapa lama data disimpan</h2>
+                <h2><span class="num">09</span>Berapa lama data disimpan</h2>
                 <ul>
                     <li><strong>Data akun</strong> disimpan selama akun Anda aktif.</li>
                     <li><strong>Kode verifikasi</strong> hanya berlaku singkat dan tidak disimpan setelah kedaluwarsa atau dipakai.</li>
@@ -367,14 +383,14 @@
             </section>
 
             <section class="section" id="keamanan">
-                <h2><span class="num">09</span>Keamanan data</h2>
+                <h2><span class="num">10</span>Keamanan data</h2>
                 <p>Kami menerapkan langkah teknis dan organisasi yang wajar untuk melindungi data Anda, antara lain koneksi terenkripsi (HTTPS), autentikasi tanpa kata sandi, pembatasan akses internal, dan pemantauan terhadap aktivitas mencurigakan.</p>
                 <div class="callout"><p><strong>Tentang enkripsi.</strong> HTTPS melindungi data saat dikirim antara perangkat Anda dan server. Ini bukan enkripsi <em>end-to-end</em>: isi percakapan diproses di sisi server agar Bekki AI dapat memberikan jawaban.</p></div>
                 <p>Meski demikian, tidak ada sistem yang aman sepenuhnya. Jaga keamanan perangkat dan email Anda, jangan membagikan kode login, dan segera hubungi kami bila Anda menduga akun disalahgunakan. Bila terjadi kegagalan pelindungan data yang berdampak pada Anda, kami akan memberi tahu Anda dan pihak berwenang sesuai ketentuan hukum yang berlaku.</p>
             </section>
 
             <section class="section" id="hak-anda">
-                <h2><span class="num">10</span>Hak Anda atas data pribadi</h2>
+                <h2><span class="num">11</span>Hak Anda atas data pribadi</h2>
                 <p>Sesuai UU PDP, Anda memiliki hak berikut:</p>
                 <ul>
                     <li><strong>Akses</strong>: meminta informasi tentang data pribadi Anda yang kami proses dan salinannya.</li>
@@ -389,28 +405,28 @@
             </section>
 
             <section class="section" id="anak-anak">
-                <h2><span class="num">11</span>Anak di bawah umur</h2>
+                <h2><span class="num">12</span>Anak di bawah umur</h2>
                 <p>Bekki AI ditujukan bagi pengguna berusia <strong>18 tahun ke atas</strong>. Pengguna di bawah 18 tahun hanya boleh memakai layanan ini dengan izin dan pengawasan orang tua atau wali yang sah. Kami tidak sengaja mengumpulkan data pribadi anak tanpa persetujuan tersebut. Bila Anda mengetahui ada anak yang mendaftar tanpa izin, hubungi kami agar kami dapat menghapus datanya.</p>
             </section>
 
             <section class="section" id="konten-ai">
-                <h2><span class="num">12</span>Konten AI dan informasi yang Anda masukkan</h2>
+                <h2><span class="num">13</span>Konten AI dan informasi yang Anda masukkan</h2>
                 <p>Jawaban dari Bekki AI dihasilkan oleh sistem kecerdasan buatan dan dapat keliru. Jangan menjadikannya satu-satunya dasar untuk keputusan penting di bidang kesehatan, hukum, atau keuangan.</p>
                 <div class="callout"><p>Jangan memasukkan data yang sangat sensitif ke dalam percakapan, seperti kata sandi, nomor kartu atau rekening, nomor identitas, atau rahasia pribadi dan bisnis yang tidak ingin Anda bagikan. Anda bertanggung jawab atas isi yang Anda kirim.</p></div>
             </section>
 
             <section class="section" id="tautan-pihak-ketiga">
-                <h2><span class="num">13</span>Tautan ke situs lain</h2>
+                <h2><span class="num">14</span>Tautan ke situs lain</h2>
                 <p>Layanan kami dapat memuat tautan ke situs pihak lain, misalnya akun media sosial kami di Instagram dan TikTok. Kami tidak mengendalikan dan tidak bertanggung jawab atas praktik privasi situs tersebut. Silakan baca kebijakan privasi mereka sebelum membagikan data apa pun.</p>
             </section>
 
             <section class="section" id="perubahan">
-                <h2><span class="num">14</span>Perubahan kebijakan ini</h2>
+                <h2><span class="num">15</span>Perubahan kebijakan ini</h2>
                 <p>Kami dapat memperbarui kebijakan ini dari waktu ke waktu, misalnya karena perubahan layanan atau peraturan. Tanggal &ldquo;Pembaruan terakhir&rdquo; di bagian atas halaman akan kami sesuaikan. Untuk perubahan yang berdampak besar, kami akan memberi tahu Anda lewat email atau pemberitahuan di layanan sebelum perubahan itu berlaku. Dengan tetap memakai layanan setelah perubahan berlaku, Anda dianggap menerima kebijakan yang baru.</p>
             </section>
 
             <section class="section" id="hubungi-kami">
-                <h2><span class="num">15</span>Hubungi kami</h2>
+                <h2><span class="num">16</span>Hubungi kami</h2>
                 <p>Punya pertanyaan, permintaan terkait data pribadi, atau keluhan soal privasi? Hubungi kami:</p>
                 <div class="contact-card">
                     <div class="k">Email</div>
