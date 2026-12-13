@@ -1029,6 +1029,44 @@
         tampilkanHalaman();
     </script>
 
+    <!-- ANIMASI SAAT DIGULIR: buram lalu jelas -->
+    <style>
+        .reveal { opacity: 0; }
+        @media print { .reveal { opacity: 1; } }
+    </style>
+    <script>
+        (function () {
+            if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
+
+            // Kalau HP meminta gerak dikurangi: tetap ada efek buram, tanpa bergeser
+            const kurangiGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            const pengamat = new IntersectionObserver(function (daftar) {
+                let urutan = 0;
+                daftar.forEach(function (item) {
+                    if (!item.isIntersecting) return;
+                    const el = item.target;
+                    pengamat.unobserve(el);
+                    el.classList.remove('reveal');
+                    el.animate([
+                        { opacity: 0, filter: 'blur(10px)', transform: kurangiGerak ? 'none' : 'translateY(26px)' },
+                        { opacity: 1, filter: 'blur(0)', transform: 'none' }
+                    ], {
+                        duration: 800, // Lama animasi (milidetik)
+                        delay: Math.min(urutan++, 5) * 90, // Muncul bergantian
+                        easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+                        fill: 'backwards'
+                    });
+                });
+            }, { rootMargin: '0px 0px -30px 0px' });
+
+            document.querySelectorAll('.content-area > *, .cta-masuk, .story h2, .story-text > p, .secure h2, .secure-card, .preview > *, .faq h2, .faq details, .footer-top, .footer-bottom, #masuk > h1, #masuk > p, .login-btn').forEach(function (el) {
+                el.classList.add('reveal');
+                pengamat.observe(el);
+            });
+        })();
+    </script>
+
     <!-- LOGIN SUPABASE -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
     <script>
