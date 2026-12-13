@@ -1153,7 +1153,14 @@
         });
 
         // Menu "Plugin" dan tombol kembalinya
-        document.getElementById('menu-plugin').addEventListener('click', function () {
+        const pluginLink = document.getElementById('menu-plugin');
+
+        // Mainkan animasi mengecil dulu, baru buka halaman
+        pluginLink.addEventListener('click', function () {
+            pluginLink.classList.add('pressed');
+        });
+        pluginLink.addEventListener('animationend', function () {
+            pluginLink.classList.remove('pressed');
             history.pushState({ halaman: 'plugin' }, ''); // Alamat di browser tidak berubah
             tampilkanHalaman();
         });
