@@ -1001,6 +1001,52 @@
 
         .buat-ulasan.pressed { animation: tekan 0.3s ease; }
         :root[data-theme="light"] .buat-ulasan { background: #111111; color: #ffffff; }
+
+        /* Form Tulis Ulasan hanya tampil di halaman Ulasan */
+        #beranda:not(.mode-ulasan) > .review-write { display: none; }
+
+        /* --- PLUGIN DIGESER, KARTU TENGAH SEJAJAR --- */
+        .plugin { min-width: 0; }
+
+        .plugin ul {
+            --lebar: 240px;
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            overscroll-behavior-x: contain;
+            scrollbar-width: none;
+            padding: 36px calc(50% - var(--lebar) / 2) 8px; /* Kartu pertama dan terakhir bisa ke tengah */
+        }
+
+        .plugin ul::-webkit-scrollbar { display: none; }
+
+        .plugin li {
+            flex: 0 0 var(--lebar);
+            scroll-snap-align: center;
+            text-align: center;
+            padding: 26px 18px;
+            will-change: transform;
+        }
+
+        .ai-logo {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 16px;
+            border-radius: 18px;
+            background: #ffffff;
+        }
+
+        .ai-logo[hidden] { display: none !important; }
+        .ai-logo img { width: 44px; height: 44px; object-fit: contain; pointer-events: none; }
+        :root[data-theme="light"] .ai-logo { border: 1px solid #e3e3e3; }
+
+        @media (min-width: 900px) {
+            .plugin ul { --lebar: 280px; display: flex; }
+        }
     </style>
 </head>
 <body>
@@ -1086,11 +1132,11 @@
 
             <h3>Pilihan AI yang Tersedia</h3>
             <ul>
-                <li><strong>ChatGPT</strong><span>Membantu menjawab pertanyaan, menyusun tulisan, mengembangkan ide, dan mendukung berbagai pekerjaan.</span></li>
-                <li><strong>Google Gemini</strong><span>Mendukung beragam kebutuhan, mulai dari pemahaman informasi hingga pemecahan masalah.</span></li>
-                <li><strong>Claude</strong><span>Dapat dimanfaatkan untuk mengolah teks, menganalisis informasi, dan membantu pekerjaan yang membutuhkan penalaran.</span></li>
-                <li><strong>DeepSeek</strong><span>Menjadi pilihan untuk eksplorasi ide, pemecahan masalah, dan tugas yang membutuhkan kemampuan penalaran.</span></li>
-                <li><strong>Grok</strong><span>Menawarkan alternatif AI untuk menjawab pertanyaan, mengeksplorasi topik, dan mengembangkan ide.</span></li>
+                <li><span class="ai-logo"><img src="/chatgpt.png" alt="Logo ChatGPT" width="44" height="44" onerror="this.parentNode.hidden = true"></span><strong>ChatGPT</strong><span>Membantu menjawab pertanyaan, menyusun tulisan, mengembangkan ide, dan mendukung berbagai pekerjaan.</span></li>
+                <li><span class="ai-logo"><img src="/gemini.png" alt="Logo Google Gemini" width="44" height="44" onerror="this.parentNode.hidden = true"></span><strong>Google Gemini</strong><span>Mendukung beragam kebutuhan, mulai dari pemahaman informasi hingga pemecahan masalah.</span></li>
+                <li><span class="ai-logo"><img src="/claude.png" alt="Logo Claude" width="44" height="44" onerror="this.parentNode.hidden = true"></span><strong>Claude</strong><span>Dapat dimanfaatkan untuk mengolah teks, menganalisis informasi, dan membantu pekerjaan yang membutuhkan penalaran.</span></li>
+                <li><span class="ai-logo"><img src="/deepseek.png" alt="Logo DeepSeek" width="44" height="44" onerror="this.parentNode.hidden = true"></span><strong>DeepSeek</strong><span>Menjadi pilihan untuk eksplorasi ide, pemecahan masalah, dan tugas yang membutuhkan kemampuan penalaran.</span></li>
+                <li><span class="ai-logo"><img src="/grok.png" alt="Logo Grok" width="44" height="44" onerror="this.parentNode.hidden = true"></span><strong>Grok</strong><span>Menawarkan alternatif AI untuk menjawab pertanyaan, mengeksplorasi topik, dan mengembangkan ide.</span></li>
             </ul>
 
             <h3>Satu Tempat, Banyak Pilihan</h3>
@@ -1400,7 +1446,7 @@
                 });
             }, { rootMargin: '0px 0px -30px 0px' });
 
-            document.querySelectorAll('.content-area > *, .cta-masuk, .story-text > *, .secure h2, .secure-card, .preview > *, .faq h2, .faq details, .plugin > h2, .plugin > h3, .plugin > p, .plugin li, .ulasan-judul, .buat-ulasan, .review-write > h2, .daftar-ulasan, #form-ulasan, .footer-top, .footer-bottom, #masuk > h1, #masuk > p, .login-btn').forEach(function (el) {
+            document.querySelectorAll('.content-area > *, .cta-masuk, .story-text > *, .secure h2, .secure-card, .preview > *, .faq h2, .faq details, .plugin > h2, .plugin > h3, .plugin > p, .plugin ul, .ulasan-judul, .buat-ulasan, .review-write > h2, .daftar-ulasan, #form-ulasan, .footer-top, .footer-bottom, #masuk > h1, #masuk > p, .login-btn').forEach(function (el) {
                 el.classList.add('reveal');
                 pengamat.observe(el);
             });
@@ -1632,6 +1678,40 @@
 
             pengamat.observe(judul);
             }
+        })();
+    </script>
+    <!-- PLUGIN: kartu di tengah sejajar, yang di samping agak naik -->
+    <script>
+        (function () {
+            const jalur = document.querySelector('.plugin ul');
+            if (!jalur) return;
+            const NAIK = 28; // Seberapa tinggi kartu samping naik (px)
+            const kartu = jalur.querySelectorAll('li');
+            let menunggu = false;
+
+            function atur() {
+                menunggu = false;
+                const kotak = jalur.getBoundingClientRect();
+                if (!kotak.width) return; // Sedang disembunyikan
+                const tengah = kotak.left + kotak.width / 2;
+                kartu.forEach(function (li) {
+                    const r = li.getBoundingClientRect();
+                    const jauh = Math.min(Math.abs(r.left + r.width / 2 - tengah) / r.width, 1);
+                    li.style.transform = 'translateY(' + (-NAIK * jauh) + 'px)';
+                });
+            }
+
+            function jadwal() {
+                if (menunggu) return;
+                menunggu = true;
+                requestAnimationFrame(atur);
+            }
+
+            jalur.addEventListener('scroll', jadwal, { passive: true });
+            // Hitung ulang saat ukuran berubah atau halaman Plugin dibuka
+            if ('ResizeObserver' in window) new ResizeObserver(jadwal).observe(jalur);
+            window.addEventListener('resize', jadwal);
+            jadwal();
         })();
     </script>
 </body>
