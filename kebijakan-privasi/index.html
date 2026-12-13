@@ -200,6 +200,8 @@
             :root[data-theme="light"] .toc a.active { border-left-color: #111111; }
             :root[data-theme="light"] ::selection { background: rgba(0, 0, 0, 0.15); color: #111111; }
         }
+        .nav-back { justify-content: center; width: 40px; height: 40px; padding: 0; }
+        .nav-back svg { width: 18px; height: 18px; }
     </style>
 <script>try { if (localStorage.getItem('tema') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
 </head>
@@ -220,7 +222,7 @@
                     <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
                 </svg>
             </button>
-            <a class="nav-back" href="/" aria-label="Kembali ke beranda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Beranda</span></a>
+            <a class="nav-back" href="/" aria-label="Kembali ke beranda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
         </div>
     </header>
 
