@@ -782,6 +782,41 @@
         .footer nav button { text-align: left; }
         :root[data-theme="light"] .footer nav button { color: #111111; }
         .footer nav button { padding: 10px 0; }
+
+        /* --- TOMBOL MASUK AKSES --- */
+        button.cta-masuk {
+            gap: 16px;
+            padding: 6px 6px 6px 24px;
+            box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-ikon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #000000;
+            color: #ffffff;
+        }
+
+        .cta-ikon svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform 0.25s ease;
+        }
+
+        .cta-masuk:hover .cta-ikon svg,
+        .cta-masuk.pressed .cta-ikon svg { transform: translateX(3px); }
+
+        :root[data-theme="light"] button.cta-masuk { box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.08); }
+        :root[data-theme="light"] .cta-ikon { background: #ffffff; color: #000000; }
     </style>
 </head>
 <body>
@@ -816,7 +851,12 @@
         </div>
 
         <!-- TOMBOL MASUK AKSES -->
-        <button type="button" class="cta-masuk">Masuk Akses <span aria-hidden="true">&rarr;</span></button>
+        <button type="button" class="cta-masuk">
+            <span>Masuk Akses</span>
+            <span class="cta-ikon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+        </button>
 
         <!-- RUANG TENANG -->
         <section class="story">
