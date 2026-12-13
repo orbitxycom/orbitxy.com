@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Bekki AI</title>
     <script>
         // Bawaan gelap. Terang hanya jika pengunjung pernah memilihnya.
@@ -1147,6 +1147,19 @@
         document.addEventListener('contextmenu', function (e) {
             if (e.target.closest('button')) e.preventDefault();
         });
+    </script>
+    <!-- MATIKAN ZOOM / CUBIT -->
+    <style>
+        html, body, body * { touch-action: pan-x pan-y; }
+    </style>
+    <script>
+        // iPhone mengabaikan pengaturan viewport, jadi cubitan dicegah di sini
+        ['gesturestart', 'gesturechange'].forEach(function (nama) {
+            document.addEventListener(nama, function (e) { e.preventDefault(); }, { passive: false });
+        });
+        document.addEventListener('touchmove', function (e) {
+            if (e.touches.length > 1) e.preventDefault();
+        }, { passive: false });
     </script>
 </body>
 </html>
