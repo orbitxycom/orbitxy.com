@@ -252,6 +252,25 @@
         [dir="rtl"] .toc a.active { border-right-color: currentColor; }
         [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] .brand { letter-spacing: 0 !important; }
     </style>
+    <style>
+        /* Ikon menu garis tiga, berubah jadi X saat menu terbuka */
+        #menu-btn { fill: none; stroke-width: 2.4; stroke-linecap: round; }
+        #menu-btn .silang, #menu-btn.buka .garis { display: none; }
+        #menu-btn.buka .silang { display: inline; }
+        #menu-btn { width: 24px; height: 24px; stroke: currentColor; }
+        .menu-tombol { display: flex; background: none; border: 0; padding: 6px; color: #ffffff; cursor: pointer; }
+        .menu-penuh { position: fixed; inset: 0; z-index: 99; display: none; flex-direction: column; align-items: flex-start; gap: 6px; padding: 100px 28px 28px; background: #000000; overflow-y: auto; }
+        .menu-penuh.active { display: flex; }
+        .menu-penuh button { background: none; border: 0; padding: 8px 0; font: inherit; font-size: 32px; font-weight: 500; color: #e0e0e0; cursor: pointer; transition: transform .2s ease; }
+        .menu-penuh button.pressed { transform: scale(0.93); }
+        body.menu-buka { overflow: hidden; }
+        body.menu-buka .navbar { background: #000000; }
+        body.menu-buka .to-top { display: none; }
+        :root[data-theme="light"] .menu-tombol { color: #111111; }
+        :root[data-theme="light"] .menu-penuh, :root[data-theme="light"] body.menu-buka .navbar { background: #ffffff; }
+        :root[data-theme="light"] .menu-penuh button { color: #222222; }
+        @media print { .menu-penuh { display: none !important; } }
+    </style>
 </head>
 <body>
 
@@ -267,6 +286,12 @@
                 </svg>
                 <svg class="ikon-bulan" viewBox="0 0 24 24" stroke-linejoin="round">
                     <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
+                </svg>
+            </button>
+            <button type="button" class="menu-tombol" aria-label="Menu" aria-expanded="false">
+                <svg id="menu-btn" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="garis" d="M3.5 6h17M3.5 12h17M3.5 18h8.5"></path>
+                <path class="silang" d="M5.5 5.5l13 13M18.5 5.5l-13 13"></path>
                 </svg>
             </button>
         </div>
@@ -291,6 +316,45 @@
             <div class="toc-title">Daftar isi</div>
             <ol id="toc-list"></ol>
         </nav>
+
+    <!-- MENU FULL SCREEN -->
+    <nav class="menu-penuh" aria-label="Menu">
+        <button type="button" data-buka="masuk">Masuk Akses</button>
+        <button type="button" data-buka="plugin">Plugin</button>
+        <button type="button" data-buka="ulasan">Ulasan</button>
+    </nav>
+    <script>
+        (function () {
+            var NAMA = { en: ['Sign In', 'Plugin', 'Reviews'], zh: ['登录', '插件', '评价'], ar: ['تسجيل الدخول', 'الإضافات', 'الآراء'], ru: ['Войти', 'Плагины', 'Отзывы'], de: ['Anmelden', 'Plugin', 'Bewertungen'] };
+            var bahasa = 'id';
+            try { bahasa = localStorage.getItem('bahasa') || 'id'; } catch (e) {}
+
+            var tombol = document.querySelector('.menu-tombol');
+            var menu = document.querySelector('.menu-penuh');
+            var ikon = document.getElementById('menu-btn');
+
+            function atur(buka) {
+                menu.classList.toggle('active', buka);
+                ikon.classList.toggle('buka', buka);
+                document.body.classList.toggle('menu-buka', buka);
+                tombol.setAttribute('aria-expanded', String(buka));
+            }
+            tombol.addEventListener('click', function () { atur(!menu.classList.contains('active')); });
+            window.addEventListener('pageshow', function () { atur(false); });
+
+            menu.querySelectorAll('button').forEach(function (b, i) {
+                if (NAMA[bahasa]) b.textContent = NAMA[bahasa][i];
+                b.addEventListener('click', function () {
+                    b.classList.add('pressed');
+                    setTimeout(function () {
+                        b.classList.remove('pressed');
+                        try { sessionStorage.setItem('buka', b.dataset.buka); } catch (e) {}
+                        window.location.href = '/';
+                    }, 220);
+                });
+            });
+        })();
+    </script>
 
         <article class="content">
             <details class="toc-mobile">
