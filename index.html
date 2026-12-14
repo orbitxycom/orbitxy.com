@@ -1162,6 +1162,15 @@
         #menu-btn .silang, #menu-btn.buka .garis { display: none; }
         #menu-btn.buka .silang { display: inline; }
     </style>
+    <style>
+        /* Tautan kebijakan di bagian bawah menu */
+        .menu-bawah { margin-top: auto; padding-top: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex-shrink: 0; }
+        #fullscreen-menu .menu-bawah button, .menu-penuh .menu-bawah button { background: none; border: 0; padding: 11px 0; font: inherit; font-size: 16px; font-weight: 500; color: #8f8f96; cursor: pointer; text-align: start; }
+        #fullscreen-menu .menu-bawah button:active, .menu-penuh .menu-bawah button:active { color: #ffffff; }
+        :root[data-theme="light"] #fullscreen-menu .menu-bawah button, :root[data-theme="light"] .menu-penuh .menu-bawah button { color: #6b6b6b; }
+        :root[data-theme="light"] #fullscreen-menu .menu-bawah button:active, :root[data-theme="light"] .menu-penuh .menu-bawah button:active { color: #111111; }
+        #fullscreen-menu { bottom: 0; height: auto; overflow-y: auto; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+    </style>
 </head>
 <body>
 
@@ -1409,6 +1418,10 @@
             <button type="button">Masuk Akses</button>
             <button type="button" id="menu-plugin">Plugin</button>
             <button type="button" id="menu-ulasan">Ulasan</button>
+        </div>
+        <div class="menu-bawah">
+            <button type="button" data-go="/kebijakan-privasi/">Kebijakan Privasi</button>
+            <button type="button" data-go="/syarat-ketentuan/">Syarat dan Ketentuan</button>
         </div>
     </div>
 
