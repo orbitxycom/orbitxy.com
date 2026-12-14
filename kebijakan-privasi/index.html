@@ -271,6 +271,15 @@
         :root[data-theme="light"] .menu-penuh button { color: #222222; }
         @media print { .menu-penuh { display: none !important; } }
     </style>
+    <style>
+        /* Tautan kebijakan di bagian bawah menu */
+        .menu-bawah { margin-top: auto; padding-top: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; flex-shrink: 0; }
+        #fullscreen-menu .menu-bawah button, .menu-penuh .menu-bawah button { background: none; border: 0; padding: 11px 0; font: inherit; font-size: 16px; font-weight: 500; color: #8f8f96; cursor: pointer; text-align: start; }
+        #fullscreen-menu .menu-bawah button:active, .menu-penuh .menu-bawah button:active { color: #ffffff; }
+        :root[data-theme="light"] #fullscreen-menu .menu-bawah button, :root[data-theme="light"] .menu-penuh .menu-bawah button { color: #6b6b6b; }
+        :root[data-theme="light"] #fullscreen-menu .menu-bawah button:active, :root[data-theme="light"] .menu-penuh .menu-bawah button:active { color: #111111; }
+        .menu-penuh { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+    </style>
 </head>
 <body>
 
@@ -322,6 +331,10 @@
         <button type="button" data-buka="masuk">Masuk Akses</button>
         <button type="button" data-buka="plugin">Plugin</button>
         <button type="button" data-buka="ulasan">Ulasan</button>
+        <div class="menu-bawah">
+            <button type="button" data-go="/kebijakan-privasi/">Kebijakan Privasi</button>
+            <button type="button" data-go="/syarat-ketentuan/">Syarat dan Ketentuan</button>
+        </div>
     </nav>
     <script>
         (function () {
@@ -342,7 +355,10 @@
             tombol.addEventListener('click', function () { atur(!menu.classList.contains('active')); });
             window.addEventListener('pageshow', function () { atur(false); });
 
-            menu.querySelectorAll('button').forEach(function (b, i) {
+            var HUKUM = { en: ['Privacy Policy', 'Terms and Conditions'], zh: ['隐私政策', '条款与条件'], ar: ['سياسة الخصوصية', 'الشروط والأحكام'], ru: ['Политика конфиденциальности', 'Условия использования'], de: ['Datenschutzerklärung', 'Nutzungsbedingungen'] };
+            if (HUKUM[bahasa]) menu.querySelectorAll('.menu-bawah button').forEach(function (b, i) { b.textContent = HUKUM[bahasa][i]; });
+
+            menu.querySelectorAll('[data-buka]').forEach(function (b, i) {
                 if (NAMA[bahasa]) b.textContent = NAMA[bahasa][i];
                 b.addEventListener('click', function () {
                     b.classList.add('pressed');
