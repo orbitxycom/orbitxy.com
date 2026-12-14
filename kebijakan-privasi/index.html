@@ -782,5 +782,33 @@
 })();
 </script>
 
+<!-- KUNCI GULIR SELAMA MENU TERBUKA -->
+<style>
+    html.menu-terkunci, html.menu-terkunci body { overflow: hidden !important; overscroll-behavior: none; }
+    #fullscreen-menu, .menu-penuh { overscroll-behavior: contain; }
+</style>
+<script>
+(function () {
+    var menu = document.querySelector('#fullscreen-menu, .menu-penuh');
+    if (!menu) return;
+
+    function terbuka() { return menu.classList.contains('active'); }
+
+    new MutationObserver(function () {
+        document.documentElement.classList.toggle('menu-terkunci', terbuka());
+    }).observe(menu, { attributes: true, attributeFilter: ['class'] });
+
+    // Sebagian HP (terutama iPhone) tetap bisa digeser, jadi gerakannya juga ditahan.
+    // Kalau isi menu lebih tinggi dari layar, menunya sendiri masih bisa digulir.
+    function tahan(e) {
+        if (!terbuka() || !e.cancelable) return;
+        if (menu.contains(e.target) && menu.scrollHeight > menu.clientHeight) return;
+        e.preventDefault();
+    }
+    document.addEventListener('touchmove', tahan, { passive: false });
+    document.addEventListener('wheel', tahan, { passive: false });
+})();
+</script>
+
 </body>
 </html>
