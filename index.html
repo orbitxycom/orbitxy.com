@@ -1951,5 +1951,47 @@
             atur();
         })();
     </script>
+<!-- ANIMASI PERCIKAN SAAT LAYAR DISENTUH -->
+<script>
+(function () {
+    var SUDUT = [-150, -115, -80, -45];
+    var awal = {};
+
+    function percik(x, y) {
+        var wadah = document.createElement('div');
+        wadah.className = 'percikan';
+        wadah.setAttribute('aria-hidden', 'true');
+        wadah.style.cssText = 'position:fixed;left:' + x + 'px;top:' + y + 'px;width:0;height:0;direction:ltr;pointer-events:none;z-index:2147483647;mix-blend-mode:difference';
+
+        SUDUT.forEach(function (sudut) {
+            var garis = document.createElement('i');
+            garis.style.cssText = 'position:absolute;left:0;top:-1px;width:12px;height:2px;transform-origin:0 50%;background:#fff';
+            wadah.appendChild(garis);
+            var putar = 'rotate(' + sudut + 'deg) ';
+            garis.animate([
+                { transform: putar + 'translateX(7px) scaleX(1)', opacity: 1, offset: 0 },
+                { transform: putar + 'translateX(8px) scaleX(1)', opacity: 1, offset: 0.15 },
+                { transform: putar + 'translateX(25px) scaleX(0.3)', opacity: 1, offset: 0.7 },
+                { transform: putar + 'translateX(28px) scaleX(0.17)', opacity: 0, offset: 1 }
+            ], { duration: 420, easing: 'ease-out', fill: 'forwards' });
+        });
+
+        document.body.appendChild(wadah);
+        setTimeout(function () { wadah.remove(); }, 450);
+    }
+
+    // hanya untuk sentuhan/klik, bukan saat menggulir
+    document.addEventListener('pointerdown', function (e) {
+        awal[e.pointerId] = { x: e.clientX, y: e.clientY };
+    }, true);
+    document.addEventListener('pointerup', function (e) {
+        var a = awal[e.pointerId];
+        delete awal[e.pointerId];
+        if (a && Math.abs(e.clientX - a.x) < 10 && Math.abs(e.clientY - a.y) < 10) percik(e.clientX, e.clientY);
+    }, true);
+    document.addEventListener('pointercancel', function (e) { delete awal[e.pointerId]; }, true);
+})();
+</script>
+
 </body>
 </html>
