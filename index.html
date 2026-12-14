@@ -1372,7 +1372,7 @@
             </div>
         
             <!-- PILIHAN BAHASA -->
-            <label class="bahasa">
+            <div class="bahasa">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
                 <select id="pilih-bahasa" aria-label="Bahasa / Language">
                     <option value="id">Indonesia</option>
@@ -1383,7 +1383,7 @@
                     <option value="de">Deutsch (German)</option>
                 </select>
                 <span aria-hidden="true">&#9662;</span>
-            </label>
+            </div>
         </footer>
     </div>
 
@@ -2046,6 +2046,72 @@
     }
     document.addEventListener('touchmove', tahan, { passive: false });
     document.addEventListener('wheel', tahan, { passive: false });
+})();
+</script>
+
+<!-- DAFTAR BAHASA: tampilan HP sama seperti di laptop -->
+<style>
+    .bahasa { position: relative; }
+    .bahasa select { display: none; }
+    .bahasa-tombol { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 4px 0; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
+    .bahasa-daftar { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); z-index: 200; min-width: 200px; padding: 0; margin: 0; list-style: none; direction: ltr; text-align: left; background: #1c1c1c; border: 1px solid #555555; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+    .bahasa-daftar[hidden] { display: none; }
+    .bahasa-daftar button { display: block; width: 100%; white-space: nowrap; background: none; border: 0; padding: 9px 12px; font: inherit; font-size: 16px; text-align: left; color: #ffffff; cursor: pointer; }
+    .bahasa-daftar button:hover, .bahasa-daftar button[aria-selected="true"] { background: #1967d2; color: #ffffff; }
+    :root[data-theme="light"] .bahasa-daftar { background: #ffffff; border-color: #767676; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); }
+    :root[data-theme="light"] .bahasa-daftar button { color: #111111; }
+    :root[data-theme="light"] .bahasa-daftar button:hover, :root[data-theme="light"] .bahasa-daftar button[aria-selected="true"] { color: #ffffff; }
+</style>
+<script>
+(function () {
+    var pilihan = document.getElementById('pilih-bahasa');
+    if (!pilihan) return;
+    var kotak = pilihan.parentNode;
+    var panah = kotak.querySelector('span');
+
+    var tombol = document.createElement('button');
+    tombol.type = 'button';
+    tombol.className = 'bahasa-tombol';
+    tombol.setAttribute('aria-haspopup', 'listbox');
+    tombol.setAttribute('aria-expanded', 'false');
+    tombol.textContent = pilihan.options[pilihan.selectedIndex].text;
+
+    var daftar = document.createElement('div');
+    daftar.className = 'bahasa-daftar';
+    daftar.setAttribute('role', 'listbox');
+    daftar.hidden = true;
+
+    function atur(buka) {
+        daftar.hidden = !buka;
+        tombol.setAttribute('aria-expanded', String(buka));
+    }
+
+    Array.prototype.forEach.call(pilihan.options, function (o) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('role', 'option');
+        b.setAttribute('aria-selected', String(o.value === pilihan.value));
+        b.textContent = o.text;
+        b.addEventListener('click', function () {
+            atur(false);
+            if (o.value === pilihan.value) return;
+            pilihan.value = o.value;
+            pilihan.dispatchEvent(new Event('change'));
+        });
+        daftar.appendChild(b);
+    });
+
+    kotak.insertBefore(tombol, panah);
+    kotak.appendChild(daftar);
+
+    // Ketuk di mana saja pada kotak untuk membuka, ketuk di luar untuk menutup
+    document.addEventListener('click', function (e) {
+        if (daftar.contains(e.target)) return;
+        atur(kotak.contains(e.target) ? daftar.hidden : false);
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') atur(false);
+    });
 })();
 </script>
 
