@@ -354,8 +354,8 @@
         <button type="button" data-buka="plugin">Plugin</button>
         <button type="button" data-buka="ulasan">Ulasan</button>
         <div class="menu-bawah">
-            <button type="button" data-go="/kebijakan-privasi/">Kebijakan Privasi</button>
-            <button type="button" data-go="/syarat-ketentuan/">Syarat dan Ketentuan</button>
+            <button type="button" data-go="/Privacy-Policy/">Kebijakan Privasi</button>
+            <button type="button" data-go="/Terms-of-Service/">Syarat dan Ketentuan</button>
         </div>
     </nav>
     <script>
@@ -568,8 +568,8 @@
         <div class="footer-inner">
             <nav class="footer-links" aria-label="Tautan footer">
                 <button type="button" data-go="/">Beranda</button>
-                <button type="button" data-go="/syarat-ketentuan/">Syarat dan Ketentuan</button>
-                <button type="button" data-go="/kebijakan-privasi/">Kebijakan Privasi</button>
+                <button type="button" data-go="/Terms-of-Service/">Syarat dan Ketentuan</button>
+                <button type="button" data-go="/Privacy-Policy/">Kebijakan Privasi</button>
                 <a href="#hubungi-kami">Hubungi kami</a>
             </nav>
             <div class="footer-bottom">
@@ -636,7 +636,7 @@
             catatan.innerHTML = '<p>' + T.note + '</p>';
             document.querySelector('.hero-inner').appendChild(catatan);
 
-            var tautan = { '/': T.home, '/kebijakan-privasi/': T.nama[0], '/syarat-ketentuan/': T.nama[1] };
+            var tautan = { '/': T.home, '/Privacy-Policy/': T.nama[0], '/Terms-of-Service/': T.nama[1] };
             document.querySelectorAll('.footer-links [data-go], .footer-links a').forEach(function (el) {
                 var alamat = el.getAttribute('data-go') || el.getAttribute('href');
                 if (alamat === '#hubungi-kami') el.textContent = T.contact;
