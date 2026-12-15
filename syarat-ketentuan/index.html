@@ -291,6 +291,17 @@
         [dir="rtl"] .tanda { letter-spacing: 0; }
         :root[data-theme="light"] .tanda { color: #55555c; }
     </style>
+    <style>
+        /* Jejak halaman: Beranda / Plugin */
+        .jejak { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; font-size: 18px; line-height: 1.3; color: #a1a1a1; }
+        .jejak button { background: none; border: 0; padding: 8px 0; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .jejak button:hover { color: #ffffff; }
+        .jejak button:active { transform: scale(0.94); }
+        .jejak .pisah { color: #6b6b6b; }
+        .jejak b { font-weight: 500; color: #f2f2f2; }
+        :root[data-theme="light"] .jejak { color: #6b6b6b; }
+        :root[data-theme="light"] .jejak button:hover, :root[data-theme="light"] .jejak b { color: #111111; }
+    </style>
 </head>
 <body>
 
@@ -319,7 +330,7 @@
 
     <section class="hero">
         <div class="hero-inner">
-            <button type="button" class="back-btn" data-go="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Kembali</span></button>
+            <nav class="jejak" aria-label="Jejak halaman"><button type="button" data-go="/"><span>Beranda</span></button><span class="pisah" aria-hidden="true">/</span><b class="halaman-ini">Syarat dan Ketentuan</b></nav>
             <div class="eyebrow">Legal</div>
             <h1>Syarat dan Ketentuan</h1>
             <p class="lead">Aturan yang berlaku saat Anda memakai Bekki AI.</p>
@@ -527,7 +538,8 @@
             document.title = T.title;
             function isi(sel, teks) { var el = document.querySelector(sel); if (el) el.textContent = teks; }
 
-            isi('.back-btn span', T.back);
+            isi('.jejak button span', T.home);
+            isi('.halaman-ini', T.nama[1]);
             isi('.eyebrow', T.eyebrow);
             isi('.hero h1', T.h1);
             isi('.hero .lead', T.lead);
