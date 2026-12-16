@@ -153,7 +153,6 @@
             .section p, .section ul li, td, .summary li, .hero p.lead { color: #222; }
             .layout { display: block; padding: 0 24px; }
         }
-        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero h1 { animation: none; } }
 
         /* ========== Disamakan dengan beranda ========== */
         * { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -169,11 +168,16 @@
         .nav-back:hover { border-color: rgba(255, 255, 255, 0.35); box-shadow: none; }
         :focus-visible { outline-color: #a1a1a1; }
 
-        .theme-btn { display: flex; background: none; border: 0; padding: 6px; color: #ffffff; cursor: pointer; }
+        .theme-btn { background: none; border: 0; padding: 6px; color: #ffffff; cursor: pointer; }
         .theme-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
-        .theme-btn .ikon-bulan { display: none; }
-        :root[data-theme="light"] .theme-btn .ikon-bulan { display: block; }
-        :root[data-theme="light"] .theme-btn .ikon-matahari { display: none; }
+        .theme-btn { display: grid; place-items: center; }
+        .theme-btn svg { grid-area: 1 / 1; transition: transform .55s cubic-bezier(.34,1.56,.64,1), opacity .3s ease; }
+        .theme-btn:active svg { transform: scale(.8) !important; }
+        .theme-btn .ikon-matahari { opacity: 1; transform: rotate(0) scale(1); }
+        .theme-btn .ikon-bulan { opacity: 0; transform: rotate(-90deg) scale(.3); }
+        :root[data-theme="light"] .theme-btn .ikon-bulan { opacity: 1; transform: rotate(0) scale(1); }
+        :root[data-theme="light"] .theme-btn .ikon-matahari { opacity: 0; transform: rotate(90deg) scale(.3); }
+        html.tema-ganti *:not(.theme-btn):not(.theme-btn *) { transition: background-color .4s ease, color .4s ease, border-color .4s ease, fill .4s ease, stroke .4s ease !important; }
 
         .site-footer { background: #000000; border-top-color: #222222; }
         .footer-inner { display: block; }
@@ -595,6 +599,7 @@
     </script>
     <script>
         document.getElementById('tema-btn').addEventListener('click', function () {
+            document.documentElement.classList.add('tema-ganti'); setTimeout(function () { document.documentElement.classList.remove('tema-ganti'); }, 450);
             var tema = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
             document.documentElement.dataset.theme = tema;
             try { localStorage.setItem('tema', tema); } catch (e) {}
@@ -621,7 +626,7 @@
             if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
 
             // Kalau HP meminta gerak dikurangi: tetap ada efek buram, tanpa bergeser
-            const kurangiGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const kurangiGerak = false; // animasi tetap jalan walau perangkat mengaktifkan kurangi gerakan
 
             const pengamat = new IntersectionObserver(function (daftar) {
                 let urutan = 0;
