@@ -472,6 +472,7 @@
                         <button type="button" data-go="/Service-Status/">Status Layanan</button>
                         <button type="button" data-go="/FAQ/">Pertanyaan Umum</button>
                         <button type="button" data-go="/Partners/">Kemitraan</button>
+                        <button type="button" data-go="/Careers/">Karier</button>
                     </nav>
                 </div>
             </div>
@@ -539,13 +540,13 @@
 </script>
 <script>
 (function () {
-    var FT = { en: ['Terms & Policies', 'Terms and Conditions', 'Privacy Policy', 'Cookie Policy', 'Service', 'Service Status', 'FAQ', 'Partnerships'], zh: ['条款与政策', '条款与条件', '隐私政策', 'Cookie 政策', '服务', '服务状态', '常见问题', '合作伙伴'], ar: ['الشروط والسياسات', 'الشروط والأحكام', 'سياسة الخصوصية', 'سياسة ملفات الارتباط', 'الخدمة', 'حالة الخدمة', 'الأسئلة الشائعة', 'الشراكات'], ru: ['Условия и политики', 'Условия использования', 'Политика конфиденциальности', 'Политика cookie', 'Сервис', 'Статус сервиса', 'Частые вопросы', 'Партнёрство'], de: ['Bedingungen & Richtlinien', 'Nutzungsbedingungen', 'Datenschutzerklärung', 'Cookie-Richtlinie', 'Dienst', 'Dienststatus', 'Häufige Fragen', 'Partnerschaften'] };
+    var FT = { en: ['Terms & Policies', 'Terms and Conditions', 'Privacy Policy', 'Cookie Policy', 'Service', 'Service Status', 'FAQ', 'Partnerships', 'Careers'], zh: ['条款与政策', '条款与条件', '隐私政策', 'Cookie 政策', '服务', '服务状态', '常见问题', '合作伙伴', '加入我们'], ar: ['الشروط والسياسات', 'الشروط والأحكام', 'سياسة الخصوصية', 'سياسة ملفات الارتباط', 'الخدمة', 'حالة الخدمة', 'الأسئلة الشائعة', 'الشراكات', 'الوظائف'], ru: ['Условия и политики', 'Условия использования', 'Политика конфиденциальности', 'Политика cookie', 'Сервис', 'Статус сервиса', 'Частые вопросы', 'Партнёрство', 'Карьера'], de: ['Bedingungen & Richtlinien', 'Nutzungsbedingungen', 'Datenschutzerklärung', 'Cookie-Richtlinie', 'Dienst', 'Dienststatus', 'Häufige Fragen', 'Partnerschaften', 'Karriere'] };
     var b = 'id';
     try { b = localStorage.getItem('bahasa') || 'id'; } catch (e) {}
     var T = FT[b]; if (!T) return;
     var hs = document.querySelectorAll('.footer h2'), bs = document.querySelectorAll('.footer nav button');
     hs[0].textContent = T[0]; hs[1].textContent = T[4];
-    [1, 2, 3, 5, 6, 7].forEach(function (k, i) { if (bs[i]) bs[i].textContent = T[k]; });
+    [1, 2, 3, 5, 6, 7, 8].forEach(function (k, i) { if (bs[i]) bs[i].textContent = T[k]; });
 })();
 </script>
 
