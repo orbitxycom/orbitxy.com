@@ -334,17 +334,29 @@
         :root[dir="rtl"] .posisi .lamar svg { transform: scaleX(-1); }
         .form-lamar .kirim { background: #ffffff; color: #111111; border: 0; border-radius: 999px; padding: 10px 20px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; flex-shrink: 0; -webkit-tap-highlight-color: transparent; }
         .form-lamar .kirim:active { transform: scale(0.95); }
-        .form-lamar { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 20px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
-        .form-lamar label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #a1a1aa; }
-        .form-lamar input[type=text], .form-lamar input[type=email], .form-lamar input[type=url], .form-lamar select, .form-lamar textarea { width: 100%; background: #0d0d0d; color: #ffffff; border: 1px solid #2a2a2a; border-radius: 12px; padding: 13px 14px; font: inherit; font-size: 16px; }
-        .form-lamar textarea { min-height: 150px; resize: vertical; }
-        .form-lamar input:focus, .form-lamar select:focus, .form-lamar textarea:focus { outline: 2px solid #38bdf8; outline-offset: 1px; }
-        .form-lamar .setuju { flex-direction: row; align-items: flex-start; gap: 10px; line-height: 1.5; }
-        .form-lamar .setuju input { margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; }
-        .form-lamar .kirim { padding: 14px 24px; font-size: 16px; }
+        .form-lamar { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; padding: 26px; border-radius: 24px; background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.1); }
+        .form-lamar > * { grid-column: 1 / -1; }
+        .form-lamar > .setengah { grid-column: span 1; }
+        .form-lamar .kepala { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .form-lamar .kepala .ikon { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: rgba(56,189,248,0.12); color: #38bdf8; flex-shrink: 0; }
+        .form-lamar .kepala .ikon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .form-lamar .kepala small { display: block; font-size: 12px; color: #a1a1aa; margin-bottom: 2px; }
+        .form-lamar .kepala strong { font-size: 17px; font-weight: 600; }
+        .form-lamar label { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #d4d4d8; }
+        .form-lamar label .opsi { color: #71717a; font-weight: 400; }
+        .form-lamar input[type=text], .form-lamar input[type=email], .form-lamar input[type=url], .form-lamar textarea { width: 100%; background: rgba(0,0,0,0.35); color: #ffffff; border: 1px solid #2f2f33; border-radius: 14px; padding: 14px 16px; font: inherit; font-size: 16px; transition: border-color .2s, box-shadow .2s; }
+        .form-lamar textarea { min-height: 190px; resize: vertical; line-height: 1.6; }
+        .form-lamar input::placeholder, .form-lamar textarea::placeholder { color: #5b5b62; }
+        .form-lamar input:focus, .form-lamar textarea:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,0.2); }
+        .form-lamar .hitung { align-self: flex-end; font-size: 12px; color: #71717a; font-weight: 400; }
+        .form-lamar .setuju { flex-direction: row; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,0.04); font-weight: 400; line-height: 1.5; cursor: pointer; }
+        .form-lamar .setuju input { margin-top: 2px; width: 20px; height: 20px; flex-shrink: 0; accent-color: #38bdf8; }
+        .form-lamar .kirim { width: 100%; background: #ffffff; color: #111111; border: 0; border-radius: 999px; padding: 16px 24px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .15s; }
+        .form-lamar .kirim:active { transform: scale(0.97); }
         .form-lamar .kirim:disabled { opacity: .5; }
         .form-lamar .jebakan { position: absolute; width: 1px; height: 1px; opacity: 0; clip-path: inset(50%); pointer-events: none; }
-        #lamar-pesan { min-height: 1.4em; margin: 0; font-size: 14px; color: #e5484d; }
+        #lamar-pesan { min-height: 1.4em; margin: 0; font-size: 14px; color: #e5484d; text-align: center; }
+        @media (max-width: 600px) { .form-lamar { grid-template-columns: 1fr; padding: 20px; } .form-lamar > .setengah { grid-column: 1 / -1; } }
         .terima { text-align: center; padding: 48px 24px; border-radius: 20px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
         .terima .centang { width: 56px; height: 56px; margin: 0 auto 18px; border-radius: 50%; background: #30a46c; display: flex; align-items: center; justify-content: center; }
         .terima .centang svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
@@ -353,7 +365,13 @@
         :root[data-theme="light"] .posisi { background: #f6f6f6; border-color: #e3e3e3; }
         :root[data-theme="light"] .posisi .ikon { background: rgba(2,132,199,0.1); color: #0284c7; }
         :root[data-theme="light"] .posisi .lamar { background: #111111; color: #ffffff; }
-        :root[data-theme="light"] .form-lamar, :root[data-theme="light"] .form-lamar, :root[data-theme="light"] .terima { background: #f4f4f4; border-color: #e3e3e3; }
+        :root[data-theme="light"] .form-lamar { background: #f6f6f6; border-color: #e3e3e3; }
+        :root[data-theme="light"] .form-lamar .kepala { border-color: #e3e3e3; }
+        :root[data-theme="light"] .form-lamar .kepala .ikon { background: rgba(2,132,199,0.1); color: #0284c7; }
+        :root[data-theme="light"] .form-lamar .setuju { background: #ececec; }
+        :root[data-theme="light"] .form-lamar label { color: #333338; }
+        :root[data-theme="light"] .form-lamar .kirim { background: #111111; color: #ffffff; }
+        :root[data-theme="light"] .terima { background: #f4f4f4; border-color: #e3e3e3; }
         :root[data-theme="light"] .posisi p, :root[data-theme="light"] .terima p, :root[data-theme="light"] .form-lamar label { color: #55555c; }
         :root[data-theme="light"] .posisi button, :root[data-theme="light"] .form-lamar .kirim { background: #111111; color: #ffffff; }
         :root[data-theme="light"] .form-lamar input[type=text], :root[data-theme="light"] .form-lamar input[type=email], :root[data-theme="light"] .form-lamar input[type=url], :root[data-theme="light"] .form-lamar select, :root[data-theme="light"] .form-lamar textarea { background: #ffffff; color: #111111; border-color: #dddddd; }
@@ -616,16 +634,19 @@
     // Formulir
     var F = T.f;
     var form = el('form', 'form-lamar'); form.id = 'form-lamar'; form.noValidate = false;
-    function isian(label, tipe, id, maks, wajib) {
+    var kp = el('div', 'kepala'), kik = el('div', 'ikon'), kt = el('div'); kik.innerHTML = IKON[idx % IKON.length];
+    kt.append(el('small', '', F.posisi), el('strong', '', T.roles[idx][0])); kp.append(kik, kt); form.appendChild(kp);
+    function isian(label, tipe, id, maks, wajib, setengah) {
         var l = el('label'); l.append(el('span', '', label));
         var i = el(tipe === 'textarea' ? 'textarea' : 'input'); if (tipe !== 'textarea') i.type = tipe; i.id = id; i.maxLength = maks; if (wajib) i.required = true;
-        l.appendChild(i); form.appendChild(l); return i;
+        l.appendChild(i); if (setengah) l.className = 'setengah'; form.appendChild(l); return i;
     }
-    var nama = isian(F.nama, 'text', 'lamar-nama', 80, true); nama.autocomplete = 'name';
-    var email = isian(F.email, 'email', 'lamar-email', 120, true); email.autocomplete = 'email';
+    var nama = isian(F.nama, 'text', 'lamar-nama', 80, true, true); nama.autocomplete = 'name';
+    var email = isian(F.email, 'email', 'lamar-email', 120, true, true); email.autocomplete = 'email'; email.placeholder = 'nama@email.com';
     var wa = isian(F.wa, 'text', 'lamar-wa', 30, false); wa.inputMode = 'tel'; wa.autocomplete = 'tel';
     var cv = isian(F.cv, 'textarea', 'lamar-cv', 3000, true);
-    var tautan = isian(F.link, 'url', 'lamar-link', 300, false);
+    var tautan = isian(F.link, 'url', 'lamar-link', 300, false); tautan.placeholder = 'https://';
+    var hit = el('span', 'hitung', '0 / 3000'); cv.parentNode.appendChild(hit); cv.addEventListener('input', function () { hit.textContent = cv.value.length + ' / 3000'; });
     var jebak = el('input', 'jebakan'); jebak.type = 'text'; jebak.tabIndex = -1; jebak.autocomplete = 'off'; jebak.setAttribute('aria-hidden', 'true'); form.appendChild(jebak);
     var ls = el('label', 'setuju'); var cb = el('input'); cb.type = 'checkbox'; cb.required = true; ls.append(cb, el('span', '', F.setuju)); form.appendChild(ls);
     var kirim = el('button', 'kirim', F.kirim); kirim.type = 'submit'; form.appendChild(kirim);
