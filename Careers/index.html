@@ -549,20 +549,54 @@
     function bagian(judul, anak) { isi.appendChild(el('h2', 'faq-h', judul)); isi.appendChild(anak); }
     function grid(kartu) { var g = el('div', 'kartu-grid'); kartu.forEach(function (c) { var k = el('div', 'kartu'); k.append(el('h3', '', c[0]), el('p', '', c[1])); g.appendChild(k); }); return g; }
 
-    // Nilai
-    bagian(T.h_values, grid(T.values));
+    var slug = function (i) { return DATA.id.roles[i][0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+    var kunci = {}; DATA.id.roles.forEach(function (r, i) { kunci[slug(i)] = i; });
+    var jejak = document.querySelector('.jejak');
+    var hero = {}; ['eyebrow', 'h1', 'lead'].forEach(function (k) { hero[k] = document.querySelector('[data-k="' + k + '"]'); });
+    var teksHero = { eyebrow: hero.eyebrow.textContent, h1: hero.h1.textContent, lead: hero.lead.textContent };
 
-    // Posisi
-    var daftar = el('div');
-    T.roles.forEach(function (r, i) {
-        var kotak = el('div', 'posisi'), teks = el('div');
-        teks.append(el('h3', '', r[0]), el('p', '', r[1]), el('span', 'sisa', T.slots.replace('{n}', r[2])));
-        var tombol = el('button', '', T.apply); tombol.type = 'button';
-        tombol.addEventListener('click', function () { pilih.value = String(i); document.getElementById('form-lamar').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-        kotak.append(teks, tombol); daftar.appendChild(kotak);
-    });
-    bagian(T.h_roles, daftar);
+    function bikinJejak(idx) {
+        jejak.textContent = '';
+        function tb(teks, tujuan) { var t = el('button', '', teks); t.type = 'button'; t.addEventListener('click', tujuan); return t; }
+        function pisah() { var p = el('span', 'pisah', '/'); p.setAttribute('aria-hidden', 'true'); return p; }
+        var beranda = tb(T.home, function () { location.href = '/'; });
+        if (idx == null) { jejak.append(beranda, pisah(), el('b', '', T.title)); return; }
+        jejak.append(beranda, pisah(), tb(T.title, function () { buka(null, true); }), pisah(), el('b', '', T.roles[idx][0]));
+    }
 
+    function buka(idx, dorong) {
+        if (dorong) { try { history.pushState(null, '', idx == null ? '/Careers/' : '/Careers/?posisi=' + slug(idx)); } catch (e) {} }
+        window.scrollTo(0, 0);
+        isi.textContent = '';
+        bikinJejak(idx);
+        if (idx == null) {
+            hero.eyebrow.textContent = teksHero.eyebrow; hero.h1.textContent = teksHero.h1; hero.lead.textContent = teksHero.lead;
+            document.title = T.title + ' - Bekki AI';
+            bagian(T.h_values, grid(T.values));
+            var daftar = el('div');
+            T.roles.forEach(function (r, i) {
+                var kotak = el('div', 'posisi'), teks = el('div');
+                teks.append(el('h3', '', r[0]), el('p', '', r[1]), el('span', 'sisa', T.slots.replace('{n}', r[2])));
+                var tombol = el('button', '', T.apply); tombol.type = 'button';
+                tombol.addEventListener('click', function () { buka(i, true); });
+                kotak.append(teks, tombol); daftar.appendChild(kotak);
+            });
+            bagian(T.h_roles, daftar);
+            bagian(T.h_know, grid(T.know));
+        } else {
+            hero.eyebrow.textContent = T.title; hero.h1.textContent = T.roles[idx][0]; hero.lead.textContent = T.roles[idx][1];
+            document.title = T.roles[idx][0] + ' - ' + T.title + ' - Bekki AI';
+            formulir(idx);
+            bagian(T.h_know, grid(T.know));
+        }
+    }
+    window.addEventListener('popstate', mulai);
+    function mulai() {
+        var q = /[?&]posisi=([^&]+)/.exec(location.search);
+        buka(q && kunci[q[1]] != null ? kunci[q[1]] : null, false);
+    }
+
+    function formulir(idx) {
     // Formulir
     var F = T.f;
     var form = el('form', 'form-lamar'); form.id = 'form-lamar'; form.noValidate = false;
@@ -574,11 +608,6 @@
     var nama = isian(F.nama, 'text', 'lamar-nama', 80, true); nama.autocomplete = 'name';
     var email = isian(F.email, 'email', 'lamar-email', 120, true); email.autocomplete = 'email';
     var wa = isian(F.wa, 'text', 'lamar-wa', 30, false); wa.inputMode = 'tel'; wa.autocomplete = 'tel';
-    var lp = el('label'); lp.append(el('span', '', F.posisi));
-    var pilih = el('select'); pilih.required = true;
-    var o0 = el('option', '', F.pilih); o0.value = ''; pilih.appendChild(o0);
-    T.roles.forEach(function (r, i) { var o = el('option', '', r[0]); o.value = String(i); pilih.appendChild(o); });
-    lp.appendChild(pilih); form.appendChild(lp);
     var cv = isian(F.cv, 'textarea', 'lamar-cv', 3000, true);
     var tautan = isian(F.link, 'url', 'lamar-link', 300, false);
     var jebak = el('input', 'jebakan'); jebak.type = 'text'; jebak.tabIndex = -1; jebak.autocomplete = 'off'; jebak.setAttribute('aria-hidden', 'true'); form.appendChild(jebak);
@@ -591,24 +620,24 @@
         e.preventDefault();
         if (jebak.value) return;
         var n = nama.value.trim(), em = email.value.trim(), c = cv.value.trim(), lk = tautan.value.trim();
-        if (!n || !em || !c || pilih.value === '' || !cb.checked) { pesan.textContent = T.err_isi; return; }
+        if (!n || !em || !c || !cb.checked) { pesan.textContent = T.err_isi; return; }
         kirim.disabled = true; pesan.textContent = T.kirim_msg;
         fetch(ALAMAT, {
             method: 'POST',
             headers: { apikey: KUNCI, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-            body: JSON.stringify({ nama: n, email: em, whatsapp: wa.value.trim() || null, posisi: DATA.id.roles[Number(pilih.value)][0], cv: c, tautan: lk || null, bahasa: bahasa })
+            body: JSON.stringify({ nama: n, email: em, whatsapp: wa.value.trim() || null, posisi: DATA.id.roles[idx][0], cv: c, tautan: lk || null, bahasa: bahasa })
         }).then(function (r) {
             if (!r.ok) throw new Error();
             var t = el('div', 'terima');
             var ic = el('div', 'centang'); ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.500"/></svg>';
             t.append(ic, el('h2', '', T.thanks_h), el('p', '', T.thanks_p));
             t.setAttribute('role', 'status');
-            form.replaceWith(t); t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            form.replaceWith(t); window.scrollTo(0, 0);
         }).catch(function () { pesan.textContent = T.err_kirim; kirim.disabled = false; });
     });
 
-    // Perlu diketahui
-    bagian(T.h_know, grid(T.know));
+    }
+    mulai();
 })();
 </script>
 
