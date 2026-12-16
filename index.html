@@ -1706,7 +1706,7 @@
             if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
 
             // Kalau HP meminta gerak dikurangi: tetap ada efek buram, tanpa bergeser
-            const kurangiGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const kurangiGerak = false; // animasi tetap jalan walau perangkat mengaktifkan kurangi gerakan
 
             const pengamat = new IntersectionObserver(function (daftar) {
                 let urutan = 0;
