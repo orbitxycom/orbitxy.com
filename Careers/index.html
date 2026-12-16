@@ -319,9 +319,34 @@
         .kartu { padding: 20px; border-radius: 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
         .kartu h3 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
         .kartu p { margin: 0; color: #a1a1aa; line-height: 1.7; font-size: 15px; }
-        .cta-baris { margin-top: 40px; }
-        .cta-mail { display: inline-block; background: #ffffff; color: #111111; border-radius: 999px; padding: 14px 28px; font-size: 16px; font-weight: 600; text-decoration: none; transition: transform .15s ease; }
-        .cta-mail:active { transform: scale(0.95); }
+        .posisi { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); margin-bottom: 10px; }
+        .posisi > div { flex: 1; min-width: 0; }
+        .posisi h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+        .posisi p { margin: 0; color: #a1a1aa; font-size: 14px; line-height: 1.6; }
+        .posisi .sisa { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(48,164,108,.18); color: #30a46c; }
+        .posisi button, .form-lamar .kirim { background: #ffffff; color: #111111; border: 0; border-radius: 999px; padding: 10px 20px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; flex-shrink: 0; -webkit-tap-highlight-color: transparent; }
+        .posisi button:active, .form-lamar .kirim:active { transform: scale(0.95); }
+        .form-lamar { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 20px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+        .form-lamar label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #a1a1aa; }
+        .form-lamar input[type=text], .form-lamar input[type=email], .form-lamar input[type=url], .form-lamar select, .form-lamar textarea { width: 100%; background: #0d0d0d; color: #ffffff; border: 1px solid #2a2a2a; border-radius: 12px; padding: 13px 14px; font: inherit; font-size: 16px; }
+        .form-lamar textarea { min-height: 150px; resize: vertical; }
+        .form-lamar input:focus, .form-lamar select:focus, .form-lamar textarea:focus { outline: 2px solid #38bdf8; outline-offset: 1px; }
+        .form-lamar .setuju { flex-direction: row; align-items: flex-start; gap: 10px; line-height: 1.5; }
+        .form-lamar .setuju input { margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; }
+        .form-lamar .kirim { padding: 14px 24px; font-size: 16px; }
+        .form-lamar .kirim:disabled { opacity: .5; }
+        .form-lamar .jebakan { position: absolute; width: 1px; height: 1px; opacity: 0; clip-path: inset(50%); pointer-events: none; }
+        #lamar-pesan { min-height: 1.4em; margin: 0; font-size: 14px; color: #e5484d; }
+        .terima { text-align: center; padding: 48px 24px; border-radius: 20px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+        .terima .centang { width: 56px; height: 56px; margin: 0 auto 18px; border-radius: 50%; background: #30a46c; display: flex; align-items: center; justify-content: center; }
+        .terima .centang svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+        .terima h2 { margin: 0 0 8px; font-size: 22px; }
+        .terima p { margin: 0; color: #a1a1aa; }
+        :root[data-theme="light"] .posisi, :root[data-theme="light"] .form-lamar, :root[data-theme="light"] .terima { background: #f4f4f4; border-color: #e3e3e3; }
+        :root[data-theme="light"] .posisi p, :root[data-theme="light"] .terima p, :root[data-theme="light"] .form-lamar label { color: #55555c; }
+        :root[data-theme="light"] .posisi button, :root[data-theme="light"] .form-lamar .kirim { background: #111111; color: #ffffff; }
+        :root[data-theme="light"] .form-lamar input[type=text], :root[data-theme="light"] .form-lamar input[type=email], :root[data-theme="light"] .form-lamar input[type=url], :root[data-theme="light"] .form-lamar select, :root[data-theme="light"] .form-lamar textarea { background: #ffffff; color: #111111; border-color: #dddddd; }
+        @media (max-width: 520px) { .posisi { flex-wrap: wrap; } .posisi button { width: 100%; } }
         :root[data-theme="light"] .kartu { background: #f4f4f4; border-color: #e3e3e3; }
         :root[data-theme="light"] .kartu p { color: #55555c; }
         :root[data-theme="light"] .cta-mail { background: #111111; color: #ffffff; }
@@ -442,31 +467,8 @@
     </script>
 
     <main class="faq-wrap">
-        <div id="faq-isi">
-        <h2 class="faq-h">Hal yang kami pegang</h2>
-        <div class="kartu-grid">
-            <div class="kartu"><h3>Privasi dan kepercayaan</h3><p>Kami membangun dengan mengutamakan keamanan dan kejelasan soal data pengguna.</p></div>
-            <div class="kartu"><h3>Sederhana</h3><p>Produk yang mudah dipakai lebih baik daripada produk yang rumit.</p></div>
-            <div class="kartu"><h3>AI yang bertanggung jawab</h3><p>Kami jujur tentang apa yang bisa dan tidak bisa dilakukan AI.</p></div>
-            <div class="kartu"><h3>Terus belajar</h3><p>Kami menghargai rasa ingin tahu, masukan, dan perbaikan yang berkelanjutan.</p></div>
-        </div>
-        <h2 class="faq-h">Posisi terbuka</h2>
-        <div class="kartu-grid">
-            <div class="kartu"><h3>Belum ada posisi yang dibuka</h3><p>Saat ini kami belum membuka lowongan. Anda tetap boleh memperkenalkan diri, dan kami akan menyimpannya untuk kesempatan berikutnya.</p></div>
-        </div>
-        <h2 class="faq-h">Cara memperkenalkan diri</h2>
-        <div class="kartu-grid">
-            <div class="kartu"><h3>1. Kirim email</h3><p>Ceritakan siapa Anda, bidang yang Anda minati, dan lampirkan tautan portofolio, GitHub, atau CV.</p></div>
-            <div class="kartu"><h3>2. Kami tinjau</h3><p>Kami membaca setiap pesan yang masuk dan membalas jika ada kecocokan.</p></div>
-            <div class="kartu"><h3>3. Berbincang</h3><p>Jika cocok, kami mengatur obrolan untuk saling mengenal lebih jauh.</p></div>
-        </div>
-        <h2 class="faq-h">Perlu Anda ketahui</h2>
-        <div class="kartu-grid">
-            <div class="kartu"><h3>Tanpa biaya</h3><p>Kami tidak pernah meminta pembayaran dalam proses rekrutmen.</p></div>
-            <div class="kartu"><h3>Satu jalur resmi</h3><p>Hubungi kami hanya lewat email yang tertera di situs ini, dan waspadai pesan yang mengatasnamakan Bekkilabs dari jalur lain.</p></div>
-        </div>
-        </div>
-        <p class="cta-baris"><a class="cta-mail" id="cta-mail" href="mailto:orbitxy.com@gmail.com?subject=Lamaran%20Bekkilabs">Kirim email lamaran</a></p>
+        <div id="faq-isi"></div>
+        <noscript><p>JavaScript diperlukan untuk menampilkan halaman ini.</p></noscript>
     </main>
 
 
@@ -528,32 +530,88 @@
 <!-- KARIER -->
 <script>
 (function () {
-    var DATA = {"id": {"title": "Karier", "eyebrow": "Bergabung", "lead": "Kami senang berkenalan dengan orang yang peduli pada privasi, kesederhanaan, dan AI yang bertanggung jawab.", "home": "Beranda", "cta": "Kirim email lamaran", "subject": "Lamaran Bekkilabs", "sections": [["Hal yang kami pegang", [["Privasi dan kepercayaan", "Kami membangun dengan mengutamakan keamanan dan kejelasan soal data pengguna."], ["Sederhana", "Produk yang mudah dipakai lebih baik daripada produk yang rumit."], ["AI yang bertanggung jawab", "Kami jujur tentang apa yang bisa dan tidak bisa dilakukan AI."], ["Terus belajar", "Kami menghargai rasa ingin tahu, masukan, dan perbaikan yang berkelanjutan."]]], ["Posisi terbuka", [["Belum ada posisi yang dibuka", "Saat ini kami belum membuka lowongan. Anda tetap boleh memperkenalkan diri, dan kami akan menyimpannya untuk kesempatan berikutnya."]]], ["Cara memperkenalkan diri", [["1. Kirim email", "Ceritakan siapa Anda, bidang yang Anda minati, dan lampirkan tautan portofolio, GitHub, atau CV."], ["2. Kami tinjau", "Kami membaca setiap pesan yang masuk dan membalas jika ada kecocokan."], ["3. Berbincang", "Jika cocok, kami mengatur obrolan untuk saling mengenal lebih jauh."]]], ["Perlu Anda ketahui", [["Tanpa biaya", "Kami tidak pernah meminta pembayaran dalam proses rekrutmen."], ["Satu jalur resmi", "Hubungi kami hanya lewat email yang tertera di situs ini, dan waspadai pesan yang mengatasnamakan Bekkilabs dari jalur lain."]]]], "mail": "mailto:orbitxy.com@gmail.com?subject=Lamaran%20Bekkilabs"}, "en": {"title": "Careers", "eyebrow": "Join us", "lead": "We enjoy meeting people who care about privacy, simplicity, and responsible AI.", "home": "Home", "cta": "Send application email", "subject": "Bekkilabs Application", "sections": [["What we stand for", [["Privacy and trust", "We build with security and clarity about user data first."], ["Simplicity", "A product that is easy to use beats one that is complicated."], ["Responsible AI", "We are honest about what AI can and cannot do."], ["Always learning", "We value curiosity, feedback, and continuous improvement."]]], ["Open positions", [["No open positions right now", "We are not hiring at the moment. You are still welcome to introduce yourself, and we will keep it for the next opportunity."]]], ["How to introduce yourself", [["1. Send an email", "Tell us who you are, the areas you are interested in, and attach a link to your portfolio, GitHub, or CV."], ["2. We review", "We read every message and reply if there is a fit."], ["3. Have a conversation", "If it fits, we arrange a chat to get to know each other better."]]], ["Good to know", [["No fees", "We never ask for payment during recruitment."], ["One official channel", "Contact us only through the email shown on this site, and be wary of messages using the Bekkilabs name from other channels."]]]], "mail": "mailto:orbitxy.com@gmail.com?subject=Bekkilabs%20Application"}, "zh": {"title": "加入我们", "eyebrow": "职业机会", "lead": "我们乐于结识关心隐私、简洁和负责任 AI 的人。", "home": "首页", "cta": "发送申请邮件", "subject": "Bekkilabs 申请", "sections": [["我们的信念", [["隐私与信任", "我们以安全以及对用户数据的清晰说明为先来构建产品。"], ["简洁", "易用的产品胜过复杂的产品。"], ["负责任的 AI", "我们坦诚说明 AI 能做什么、不能做什么。"], ["持续学习", "我们重视好奇心、反馈和持续改进。"]]], ["开放职位", [["目前暂无开放职位", "我们目前没有招聘。欢迎您自我介绍，我们会留存以备后续机会。"]]], ["如何自我介绍", [["1. 发送邮件", "介绍您是谁、感兴趣的领域，并附上作品集、GitHub 或简历链接。"], ["2. 我们审阅", "我们会阅读每一封来信，如有合适之处会回复。"], ["3. 交流", "如果合适，我们会安排一次交流，进一步了解彼此。"]]], ["请注意", [["不收取任何费用", "我们在招聘过程中从不要求付款。"], ["唯一官方渠道", "请仅通过本站显示的邮箱联系我们，并警惕通过其他渠道冒用 Bekkilabs 名义的信息。"]]]], "mail": "mailto:orbitxy.com@gmail.com?subject=Bekkilabs%20%E7%94%B3%E8%AF%B7"}, "ar": {"title": "الوظائف", "eyebrow": "انضم إلينا", "lead": "يسعدنا التعرف على من يهتمون بالخصوصية والبساطة والذكاء الاصطناعي المسؤول.", "home": "الرئيسية", "cta": "أرسل بريد التقديم", "subject": "طلب انضمام إلى Bekkilabs", "sections": [["ما نؤمن به", [["الخصوصية والثقة", "نبني منتجنا مع إعطاء الأولوية للأمان والوضوح بشأن بيانات المستخدمين."], ["البساطة", "منتج سهل الاستخدام أفضل من منتج معقد."], ["ذكاء اصطناعي مسؤول", "نحن صادقون بشأن ما يستطيع الذكاء الاصطناعي فعله وما لا يستطيعه."], ["التعلم المستمر", "نقدّر الفضول والملاحظات والتحسين المستمر."]]], ["الوظائف المتاحة", [["لا توجد وظائف متاحة حاليًا", "لا نوظف في الوقت الحالي. يمكنك مع ذلك التعريف بنفسك، وسنحتفظ بذلك لفرصة قادمة."]]], ["كيف تعرّف بنفسك", [["1. أرسل بريدًا", "أخبرنا من أنت ومجالات اهتمامك، وأرفق رابط أعمالك أو GitHub أو سيرتك الذاتية."], ["2. نراجع", "نقرأ كل رسالة ونرد إذا وُجد توافق."], ["3. نتحاور", "إذا كان مناسبًا ننظم محادثة للتعارف أكثر."]]], ["معلومات مهمة", [["بلا رسوم", "لا نطلب أي مبلغ أبدًا أثناء التوظيف."], ["قناة رسمية واحدة", "تواصل معنا فقط عبر البريد المعروض في هذا الموقع، واحذر الرسائل التي تنتحل اسم Bekkilabs من قنوات أخرى."]]]], "mail": "mailto:orbitxy.com@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D8%A5%D9%84%D9%89%20Bekkilabs"}, "ru": {"title": "Карьера", "eyebrow": "Присоединяйтесь", "lead": "Мы рады знакомству с теми, кому важны конфиденциальность, простота и ответственный ИИ.", "home": "Главная", "cta": "Отправить письмо с откликом", "subject": "Отклик в Bekkilabs", "sections": [["Наши ценности", [["Конфиденциальность и доверие", "Мы создаём продукт, ставя на первое место безопасность и ясность в отношении данных пользователей."], ["Простота", "Простой в использовании продукт лучше сложного."], ["Ответственный ИИ", "Мы честно говорим о том, что ИИ может и чего не может."], ["Постоянное обучение", "Мы ценим любопытство, обратную связь и постоянное совершенствование."]]], ["Открытые позиции", [["Сейчас открытых позиций нет", "Сейчас мы никого не нанимаем. Вы всё равно можете представиться, и мы сохраним ваше письмо для будущих возможностей."]]], ["Как представиться", [["1. Напишите письмо", "Расскажите, кто вы и что вас интересует, и приложите ссылку на портфолио, GitHub или резюме."], ["2. Мы изучаем", "Мы читаем каждое письмо и отвечаем, если есть совпадение."], ["3. Беседа", "Если подходит, мы организуем разговор, чтобы лучше узнать друг друга."]]], ["Важно знать", [["Без оплаты", "Мы никогда не просим платить в процессе найма."], ["Один официальный канал", "Связывайтесь с нами только по почте, указанной на этом сайте, и остерегайтесь сообщений от имени Bekkilabs из других источников."]]]], "mail": "mailto:orbitxy.com@gmail.com?subject=%D0%9E%D1%82%D0%BA%D0%BB%D0%B8%D0%BA%20%D0%B2%20Bekkilabs"}, "de": {"title": "Karriere", "eyebrow": "Mitmachen", "lead": "Wir lernen gern Menschen kennen, denen Datenschutz, Einfachheit und verantwortungsvolle KI am Herzen liegen.", "home": "Startseite", "cta": "Bewerbungs-E-Mail senden", "subject": "Bewerbung bei Bekkilabs", "sections": [["Wofür wir stehen", [["Datenschutz und Vertrauen", "Wir bauen mit Vorrang für Sicherheit und Klarheit im Umgang mit Nutzerdaten."], ["Einfachheit", "Ein leicht nutzbares Produkt ist besser als ein kompliziertes."], ["Verantwortungsvolle KI", "Wir sind ehrlich darüber, was KI kann und was nicht."], ["Ständig lernen", "Wir schätzen Neugier, Feedback und stetige Verbesserung."]]], ["Offene Stellen", [["Derzeit keine offenen Stellen", "Wir stellen im Moment nicht ein. Sie können sich trotzdem vorstellen, wir heben es für künftige Gelegenheiten auf."]]], ["So stellen Sie sich vor", [["1. E-Mail senden", "Erzählen Sie, wer Sie sind und was Sie interessiert, und fügen Sie einen Link zu Portfolio, GitHub oder Lebenslauf bei."], ["2. Wir prüfen", "Wir lesen jede Nachricht und antworten, wenn es passt."], ["3. Gespräch", "Wenn es passt, vereinbaren wir ein Gespräch, um uns besser kennenzulernen."]]], ["Gut zu wissen", [["Keine Gebühren", "Wir verlangen im Bewerbungsprozess niemals Geld."], ["Ein offizieller Kanal", "Kontaktieren Sie uns nur über die auf dieser Website angegebene E-Mail und seien Sie vorsichtig bei Nachrichten unter dem Namen Bekkilabs aus anderen Quellen."]]]], "mail": "mailto:orbitxy.com@gmail.com?subject=Bewerbung%20bei%20Bekkilabs"}};
+    var ALAMAT = 'https://adxyijyerblmosdzsbyp.supabase.co/rest/v1/lamaran';
+    var KUNCI = 'sb_publishable_bCG2DJjBfLAMp2ME9Pe3cQ_jbPmlnnX';
+    var DATA = {"id": {"title": "Karier", "eyebrow": "Bergabung", "lead": "Kami senang berkenalan dengan orang yang peduli pada privasi, kesederhanaan, dan AI yang bertanggung jawab.", "home": "Beranda", "h_values": "Hal yang kami pegang", "values": [["Privasi dan kepercayaan", "Kami membangun dengan mengutamakan keamanan dan kejelasan soal data pengguna."], ["Sederhana", "Produk yang mudah dipakai lebih baik daripada produk yang rumit."], ["AI yang bertanggung jawab", "Kami jujur tentang apa yang bisa dan tidak bisa dilakukan AI."], ["Terus belajar", "Kami menghargai rasa ingin tahu, masukan, dan perbaikan yang berkelanjutan."]], "h_roles": "Posisi terbuka", "slots": "{n} posisi", "apply": "Lamar", "roles": [["Desainer UI/UX", "Merancang tampilan Bekki AI yang sederhana dan nyaman dipakai.", 2], ["Pengembang Frontend", "Membangun antarmuka web yang cepat dan mudah diakses.", 1], ["Pengembang Backend", "Mengelola sistem, keamanan, dan integrasi penyedia AI.", 1], ["Community Manager", "Menjaga hubungan dengan pengguna dan komunitas.", 1]], "h_form": "Isi lamaran", "f": {"nama": "Nama lengkap", "email": "Email", "wa": "Nomor WhatsApp (opsional)", "posisi": "Posisi yang dilamar", "pilih": "Pilih posisi", "cv": "Isi CV: pendidikan, pengalaman, dan keahlian", "link": "Tautan portofolio atau CV (opsional)", "setuju": "Saya setuju data ini dipakai untuk proses rekrutmen sesuai Kebijakan Privasi.", "kirim": "Kirim Lamaran"}, "err_isi": "Lengkapi data yang wajib diisi.", "err_kirim": "Lamaran belum terkirim. Coba lagi nanti.", "kirim_msg": "Mengirim...", "thanks_h": "Terima kasih!", "thanks_p": "Lamaran Anda sudah kami terima. Kami akan menghubungi Anda.", "know": [["Tanpa biaya", "Kami tidak pernah meminta pembayaran dalam proses rekrutmen."], ["Satu jalur resmi", "Lamar hanya lewat formulir di halaman ini, dan waspadai pesan yang mengatasnamakan Bekkilabs dari jalur lain."]], "h_know": "Perlu Anda ketahui"}, "en": {"title": "Careers", "eyebrow": "Join us", "lead": "We enjoy meeting people who care about privacy, simplicity, and responsible AI.", "home": "Home", "h_values": "What we stand for", "values": [["Privacy and trust", "We build with security and clarity about user data first."], ["Simplicity", "A product that is easy to use beats one that is complicated."], ["Responsible AI", "We are honest about what AI can and cannot do."], ["Always learning", "We value curiosity, feedback, and continuous improvement."]], "h_roles": "Open positions", "slots": "{n} open", "apply": "Apply", "roles": [["UI/UX Designer", "Design a Bekki AI interface that is simple and comfortable to use.", 2], ["Frontend Developer", "Build fast, accessible web interfaces.", 1], ["Backend Developer", "Manage systems, security, and AI provider integrations.", 1], ["Community Manager", "Keep in touch with users and the community.", 1]], "h_form": "Application form", "f": {"nama": "Full name", "email": "Email", "wa": "WhatsApp number (optional)", "posisi": "Position applied for", "pilih": "Choose a position", "cv": "CV: education, experience, and skills", "link": "Portfolio or CV link (optional)", "setuju": "I agree that this data is used for the recruitment process according to the Privacy Policy.", "kirim": "Submit Application"}, "err_isi": "Please fill in the required fields.", "err_kirim": "Your application was not sent. Please try again later.", "kirim_msg": "Sending...", "thanks_h": "Thank you!", "thanks_p": "We have received your application. We will contact you.", "know": [["No fees", "We never ask for payment during recruitment."], ["One official channel", "Apply only through the form on this page, and be wary of messages using the Bekkilabs name from other channels."]], "h_know": "Good to know"}, "zh": {"title": "加入我们", "eyebrow": "职业机会", "lead": "我们乐于结识关心隐私、简洁和负责任 AI 的人。", "home": "首页", "h_values": "我们的信念", "values": [["隐私与信任", "我们以安全以及对用户数据的清晰说明为先来构建产品。"], ["简洁", "易用的产品胜过复杂的产品。"], ["负责任的 AI", "我们坦诚说明 AI 能做什么、不能做什么。"], ["持续学习", "我们重视好奇心、反馈和持续改进。"]], "h_roles": "开放职位", "slots": "{n} 个名额", "apply": "申请", "roles": [["UI/UX 设计师", "设计简洁、好用的 Bekki AI 界面。", 2], ["前端开发工程师", "构建快速、易访问的网页界面。", 1], ["后端开发工程师", "管理系统、安全以及 AI 服务商集成。", 1], ["社区经理", "与用户和社区保持联系。", 1]], "h_form": "申请表", "f": {"nama": "姓名", "email": "电子邮箱", "wa": "WhatsApp 号码（选填）", "posisi": "申请职位", "pilih": "选择职位", "cv": "简历：教育、经历和技能", "link": "作品集或简历链接（选填）", "setuju": "我同意按照隐私政策将这些数据用于招聘流程。", "kirim": "提交申请"}, "err_isi": "请填写必填项。", "err_kirim": "申请未能发送，请稍后再试。", "kirim_msg": "正在发送...", "thanks_h": "谢谢！", "thanks_p": "我们已收到您的申请，会与您联系。", "know": [["不收取任何费用", "我们在招聘过程中从不要求付款。"], ["唯一官方渠道", "请仅通过本页的表单申请，并警惕通过其他渠道冒用 Bekkilabs 名义的信息。"]], "h_know": "请注意"}, "ar": {"title": "الوظائف", "eyebrow": "انضم إلينا", "lead": "يسعدنا التعرف على من يهتمون بالخصوصية والبساطة والذكاء الاصطناعي المسؤول.", "home": "الرئيسية", "h_values": "ما نؤمن به", "values": [["الخصوصية والثقة", "نبني منتجنا مع إعطاء الأولوية للأمان والوضوح بشأن بيانات المستخدمين."], ["البساطة", "منتج سهل الاستخدام أفضل من منتج معقد."], ["ذكاء اصطناعي مسؤول", "نحن صادقون بشأن ما يستطيع الذكاء الاصطناعي فعله وما لا يستطيعه."], ["التعلم المستمر", "نقدّر الفضول والملاحظات والتحسين المستمر."]], "h_roles": "الوظائف المتاحة", "slots": "{n} مقعد", "apply": "قدّم", "roles": [["مصمم واجهات وتجربة المستخدم", "تصميم واجهة Bekki AI بسيطة ومريحة في الاستخدام.", 2], ["مطوّر واجهات أمامية", "بناء واجهات ويب سريعة وسهلة الوصول.", 1], ["مطوّر خلفي", "إدارة الأنظمة والأمان وتكامل مزودي الذكاء الاصطناعي.", 1], ["مدير مجتمع", "التواصل مع المستخدمين والمجتمع.", 1]], "h_form": "نموذج التقديم", "f": {"nama": "الاسم الكامل", "email": "البريد الإلكتروني", "wa": "رقم واتساب (اختياري)", "posisi": "الوظيفة المتقدَّم لها", "pilih": "اختر وظيفة", "cv": "السيرة الذاتية: التعليم والخبرة والمهارات", "link": "رابط الأعمال أو السيرة الذاتية (اختياري)", "setuju": "أوافق على استخدام هذه البيانات في عملية التوظيف وفق سياسة الخصوصية.", "kirim": "إرسال الطلب"}, "err_isi": "يرجى ملء الحقول المطلوبة.", "err_kirim": "لم يُرسل طلبك. حاول مرة أخرى لاحقًا.", "kirim_msg": "جارٍ الإرسال...", "thanks_h": "شكرًا لك!", "thanks_p": "استلمنا طلبك. سنتواصل معك.", "know": [["بلا رسوم", "لا نطلب أي مبلغ أبدًا أثناء التوظيف."], ["قناة رسمية واحدة", "قدّم فقط عبر النموذج في هذه الصفحة، واحذر الرسائل التي تنتحل اسم Bekkilabs من قنوات أخرى."]], "h_know": "معلومات مهمة"}, "ru": {"title": "Карьера", "eyebrow": "Присоединяйтесь", "lead": "Мы рады знакомству с теми, кому важны конфиденциальность, простота и ответственный ИИ.", "home": "Главная", "h_values": "Наши ценности", "values": [["Конфиденциальность и доверие", "Мы создаём продукт, ставя на первое место безопасность и ясность в отношении данных пользователей."], ["Простота", "Простой в использовании продукт лучше сложного."], ["Ответственный ИИ", "Мы честно говорим о том, что ИИ может и чего не может."], ["Постоянное обучение", "Мы ценим любопытство, обратную связь и постоянное совершенствование."]], "h_roles": "Открытые позиции", "slots": "мест: {n}", "apply": "Откликнуться", "roles": [["UI/UX-дизайнер", "Создавать простой и удобный интерфейс Bekki AI.", 2], ["Frontend-разработчик", "Создавать быстрые и доступные веб-интерфейсы.", 1], ["Backend-разработчик", "Управлять системами, безопасностью и интеграциями с провайдерами ИИ.", 1], ["Комьюнити-менеджер", "Поддерживать связь с пользователями и сообществом.", 1]], "h_form": "Анкета", "f": {"nama": "Полное имя", "email": "Эл. почта", "wa": "Номер WhatsApp (необязательно)", "posisi": "Желаемая позиция", "pilih": "Выберите позицию", "cv": "Резюме: образование, опыт и навыки", "link": "Ссылка на портфолио или резюме (необязательно)", "setuju": "Я согласен(на) на использование этих данных в процессе найма в соответствии с Политикой конфиденциальности.", "kirim": "Отправить отклик"}, "err_isi": "Заполните обязательные поля.", "err_kirim": "Отклик не отправлен. Попробуйте позже.", "kirim_msg": "Отправка...", "thanks_h": "Спасибо!", "thanks_p": "Мы получили ваш отклик. Мы свяжемся с вами.", "know": [["Без оплаты", "Мы никогда не просим платить в процессе найма."], ["Один официальный канал", "Откликайтесь только через форму на этой странице и остерегайтесь сообщений от имени Bekkilabs из других источников."]], "h_know": "Важно знать"}, "de": {"title": "Karriere", "eyebrow": "Mitmachen", "lead": "Wir lernen gern Menschen kennen, denen Datenschutz, Einfachheit und verantwortungsvolle KI am Herzen liegen.", "home": "Startseite", "h_values": "Wofür wir stehen", "values": [["Datenschutz und Vertrauen", "Wir bauen mit Vorrang für Sicherheit und Klarheit im Umgang mit Nutzerdaten."], ["Einfachheit", "Ein leicht nutzbares Produkt ist besser als ein kompliziertes."], ["Verantwortungsvolle KI", "Wir sind ehrlich darüber, was KI kann und was nicht."], ["Ständig lernen", "Wir schätzen Neugier, Feedback und stetige Verbesserung."]], "h_roles": "Offene Stellen", "slots": "{n} offen", "apply": "Bewerben", "roles": [["UI/UX-Designer", "Eine einfache, angenehm nutzbare Oberfläche für Bekki AI gestalten.", 2], ["Frontend-Entwickler", "Schnelle, barrierearme Weboberflächen bauen.", 1], ["Backend-Entwickler", "Systeme, Sicherheit und Anbindungen an KI-Anbieter betreuen.", 1], ["Community Manager", "Den Kontakt zu Nutzern und zur Community pflegen.", 1]], "h_form": "Bewerbungsformular", "f": {"nama": "Vollständiger Name", "email": "E-Mail", "wa": "WhatsApp-Nummer (optional)", "posisi": "Gewünschte Stelle", "pilih": "Stelle wählen", "cv": "Lebenslauf: Ausbildung, Erfahrung und Fähigkeiten", "link": "Link zu Portfolio oder Lebenslauf (optional)", "setuju": "Ich stimme zu, dass diese Daten gemäß Datenschutzerklärung für das Bewerbungsverfahren verwendet werden.", "kirim": "Bewerbung senden"}, "err_isi": "Bitte füllen Sie die Pflichtfelder aus.", "err_kirim": "Ihre Bewerbung wurde nicht gesendet. Bitte versuchen Sie es später erneut.", "kirim_msg": "Wird gesendet...", "thanks_h": "Vielen Dank!", "thanks_p": "Wir haben Ihre Bewerbung erhalten. Wir melden uns bei Ihnen.", "know": [["Keine Gebühren", "Wir verlangen im Bewerbungsprozess niemals Geld."], ["Ein offizieller Kanal", "Bewerben Sie sich nur über das Formular auf dieser Seite und seien Sie vorsichtig bei Nachrichten unter dem Namen Bekkilabs aus anderen Quellen."]], "h_know": "Gut zu wissen"}};
     var bahasa = 'id';
     try { bahasa = localStorage.getItem('bahasa') || 'id'; } catch (e) {}
-    var T = DATA[bahasa];
-    if (!T || bahasa === 'id') return;
-    document.documentElement.lang = bahasa === 'zh' ? 'zh-CN' : bahasa;
-    if (bahasa === 'ar') document.documentElement.dir = 'rtl';
-    document.title = T.title + ' - Bekki AI';
-    var peta = { home: T.home, title: T.title, eyebrow: T.eyebrow, h1: T.title, lead: T.lead };
-    document.querySelectorAll('[data-k]').forEach(function (el) { if (peta[el.dataset.k]) el.textContent = peta[el.dataset.k]; });
+    var T = DATA[bahasa] || DATA.id;
+    if (DATA[bahasa]) {
+        document.documentElement.lang = bahasa === 'zh' ? 'zh-CN' : bahasa;
+        if (bahasa === 'ar') document.documentElement.dir = 'rtl';
+        document.title = T.title + ' - Bekki AI';
+        var peta = { home: T.home, title: T.title, eyebrow: T.eyebrow, h1: T.title, lead: T.lead };
+        document.querySelectorAll('[data-k]').forEach(function (el) { if (peta[el.dataset.k]) el.textContent = peta[el.dataset.k]; });
+    }
+    function el(tag, kelas, teks) { var e = document.createElement(tag); if (kelas) e.className = kelas; if (teks != null) e.textContent = teks; return e; }
     var isi = document.getElementById('faq-isi');
-    isi.textContent = '';
-    T.sections.forEach(function (sec) {
-        var h = document.createElement('h2'); h.className = 'faq-h'; h.textContent = sec[0]; isi.appendChild(h);
-        var g = document.createElement('div'); g.className = 'kartu-grid';
-        sec[1].forEach(function (c) {
-            var k = document.createElement('div'); k.className = 'kartu';
-            var t = document.createElement('h3'); t.textContent = c[0];
-            var p = document.createElement('p'); p.textContent = c[1];
-            k.append(t, p); g.appendChild(k);
-        });
-        isi.appendChild(g);
+
+    function bagian(judul, anak) { isi.appendChild(el('h2', 'faq-h', judul)); isi.appendChild(anak); }
+    function grid(kartu) { var g = el('div', 'kartu-grid'); kartu.forEach(function (c) { var k = el('div', 'kartu'); k.append(el('h3', '', c[0]), el('p', '', c[1])); g.appendChild(k); }); return g; }
+
+    // Nilai
+    bagian(T.h_values, grid(T.values));
+
+    // Posisi
+    var daftar = el('div');
+    T.roles.forEach(function (r, i) {
+        var kotak = el('div', 'posisi'), teks = el('div');
+        teks.append(el('h3', '', r[0]), el('p', '', r[1]), el('span', 'sisa', T.slots.replace('{n}', r[2])));
+        var tombol = el('button', '', T.apply); tombol.type = 'button';
+        tombol.addEventListener('click', function () { pilih.value = String(i); document.getElementById('form-lamar').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        kotak.append(teks, tombol); daftar.appendChild(kotak);
     });
-    var m = document.getElementById('cta-mail'); m.textContent = T.cta; m.href = T.mail;
+    bagian(T.h_roles, daftar);
+
+    // Formulir
+    var F = T.f;
+    var form = el('form', 'form-lamar'); form.id = 'form-lamar'; form.noValidate = false;
+    function isian(label, tipe, id, maks, wajib) {
+        var l = el('label'); l.append(el('span', '', label));
+        var i = el(tipe === 'textarea' ? 'textarea' : 'input'); if (tipe !== 'textarea') i.type = tipe; i.id = id; i.maxLength = maks; if (wajib) i.required = true;
+        l.appendChild(i); form.appendChild(l); return i;
+    }
+    var nama = isian(F.nama, 'text', 'lamar-nama', 80, true); nama.autocomplete = 'name';
+    var email = isian(F.email, 'email', 'lamar-email', 120, true); email.autocomplete = 'email';
+    var wa = isian(F.wa, 'text', 'lamar-wa', 30, false); wa.inputMode = 'tel'; wa.autocomplete = 'tel';
+    var lp = el('label'); lp.append(el('span', '', F.posisi));
+    var pilih = el('select'); pilih.required = true;
+    var o0 = el('option', '', F.pilih); o0.value = ''; pilih.appendChild(o0);
+    T.roles.forEach(function (r, i) { var o = el('option', '', r[0]); o.value = String(i); pilih.appendChild(o); });
+    lp.appendChild(pilih); form.appendChild(lp);
+    var cv = isian(F.cv, 'textarea', 'lamar-cv', 3000, true);
+    var tautan = isian(F.link, 'url', 'lamar-link', 300, false);
+    var jebak = el('input', 'jebakan'); jebak.type = 'text'; jebak.tabIndex = -1; jebak.autocomplete = 'off'; jebak.setAttribute('aria-hidden', 'true'); form.appendChild(jebak);
+    var ls = el('label', 'setuju'); var cb = el('input'); cb.type = 'checkbox'; cb.required = true; ls.append(cb, el('span', '', F.setuju)); form.appendChild(ls);
+    var kirim = el('button', 'kirim', F.kirim); kirim.type = 'submit'; form.appendChild(kirim);
+    var pesan = el('p'); pesan.id = 'lamar-pesan'; pesan.setAttribute('role', 'status'); form.appendChild(pesan);
+    isi.appendChild(el('h2', 'faq-h', T.h_form)); isi.appendChild(form);
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (jebak.value) return;
+        var n = nama.value.trim(), em = email.value.trim(), c = cv.value.trim(), lk = tautan.value.trim();
+        if (!n || !em || !c || pilih.value === '' || !cb.checked) { pesan.textContent = T.err_isi; return; }
+        kirim.disabled = true; pesan.textContent = T.kirim_msg;
+        fetch(ALAMAT, {
+            method: 'POST',
+            headers: { apikey: KUNCI, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+            body: JSON.stringify({ nama: n, email: em, whatsapp: wa.value.trim() || null, posisi: DATA.id.roles[Number(pilih.value)][0], cv: c, tautan: lk || null, bahasa: bahasa })
+        }).then(function (r) {
+            if (!r.ok) throw new Error();
+            var t = el('div', 'terima');
+            var ic = el('div', 'centang'); ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.500"/></svg>';
+            t.append(ic, el('h2', '', T.thanks_h), el('p', '', T.thanks_p));
+            t.setAttribute('role', 'status');
+            form.replaceWith(t); t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }).catch(function () { pesan.textContent = T.err_kirim; kirim.disabled = false; });
+    });
+
+    // Perlu diketahui
+    bagian(T.h_know, grid(T.know));
 })();
 </script>
+
 
 <script>
 (function () {
