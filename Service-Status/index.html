@@ -474,6 +474,7 @@
                     <h2>Layanan</h2>
                     <nav>
                         <button type="button" data-go="/Service-Status/">Status Layanan</button>
+                        <button type="button" data-go="/FAQ/">Pertanyaan Umum</button>
                     </nav>
                 </div>
             </div>
@@ -532,11 +533,11 @@
     document.title = T.title + ' - Bekki AI';
     document.querySelectorAll('[data-k]').forEach(function (el) { if (T[el.dataset.k]) el.textContent = T[el.dataset.k]; });
 
-    var FT = { en: ['Terms & Policies', 'Terms and Conditions', 'Privacy Policy', 'Cookie Policy', 'Service', 'Service Status'], zh: ['条款与政策', '条款与条件', '隐私政策', 'Cookie 政策', '服务', '服务状态'], ar: ['الشروط والسياسات', 'الشروط والأحكام', 'سياسة الخصوصية', 'سياسة ملفات الارتباط', 'الخدمة', 'حالة الخدمة'], ru: ['Условия и политики', 'Условия использования', 'Политика конфиденциальности', 'Политика cookie', 'Сервис', 'Статус сервиса'], de: ['Bedingungen & Richtlinien', 'Nutzungsbedingungen', 'Datenschutzerklärung', 'Cookie-Richtlinie', 'Dienst', 'Dienststatus'] };
+    var FT = { en: ['Terms & Policies', 'Terms and Conditions', 'Privacy Policy', 'Cookie Policy', 'Service', 'Service Status', 'FAQ'], zh: ['条款与政策', '条款与条件', '隐私政策', 'Cookie 政策', '服务', '服务状态', '常见问题'], ar: ['الشروط والسياسات', 'الشروط والأحكام', 'سياسة الخصوصية', 'سياسة ملفات الارتباط', 'الخدمة', 'حالة الخدمة', 'الأسئلة الشائعة'], ru: ['Условия и политики', 'Условия использования', 'Политика конфиденциальности', 'Политика cookie', 'Сервис', 'Статус сервиса', 'Частые вопросы'], de: ['Bedingungen & Richtlinien', 'Nutzungsbedingungen', 'Datenschutzerklärung', 'Cookie-Richtlinie', 'Dienst', 'Dienststatus', 'Häufige Fragen'] };
     if (FT[bahasa]) {
         var hs = document.querySelectorAll('.footer h2'), bs = document.querySelectorAll('.footer nav button');
         hs[0].textContent = FT[bahasa][0]; hs[1].textContent = FT[bahasa][4];
-        [1, 2, 3, 5].forEach(function (k, i) { if (bs[i]) bs[i].textContent = FT[bahasa][k]; });
+        [1, 2, 3, 5, 6].forEach(function (k, i) { if (bs[i]) bs[i].textContent = FT[bahasa][k]; });
     }
     function batas(ms) { var k = new AbortController(); setTimeout(function () { k.abort(); }, ms); return k.signal; }
     var CEK = [
