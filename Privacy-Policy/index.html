@@ -239,6 +239,14 @@
             .social { gap: 22px !important; }
         .social a { border: 0 !important; border-radius: 0 !important; width: auto !important; height: auto !important; padding: 6px 0; background: none !important; }
         .social svg { width: 24px !important; height: 24px !important; }
+            @keyframes menuTurun { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes menuItem { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: translateY(0); } }
+        .menu-penuh.active { animation: menuTurun .4s cubic-bezier(.22,1,.36,1); }
+        .menu-penuh.active > button, .menu-penuh.active .menu-bawah { animation: menuItem .45s cubic-bezier(.22,1,.36,1) both; }
+        .menu-penuh.active > button:nth-child(1) { animation-delay: .05s; }
+        .menu-penuh.active > button:nth-child(2) { animation-delay: .1s; }
+        .menu-penuh.active > button:nth-child(3) { animation-delay: .15s; }
+        .menu-penuh.active .menu-bawah { animation-delay: .22s; }
     </style>
 <script>try { if (localStorage.getItem('tema') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
 
