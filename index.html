@@ -1167,6 +1167,11 @@
             .social { gap: 22px !important; }
         .social a { border: 0 !important; border-radius: 0 !important; width: auto !important; height: auto !important; padding: 6px 0; background: none !important; }
         .social svg { width: 24px !important; height: 24px !important; }
+            @keyframes menuTurun { from { opacity: 0; transform: translate(-50%, -22px); } to { opacity: 1; transform: translate(-50%, 0); } }
+        @keyframes menuItem { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: translateY(0); } }
+        .fullscreen-menu.active { animation: menuTurun .4s cubic-bezier(.22,1,.36,1); }
+        .fullscreen-menu.active .menu-list, .fullscreen-menu.active .menu-bawah { animation: menuItem .45s cubic-bezier(.22,1,.36,1) .08s both; }
+        .fullscreen-menu.active .menu-bawah { animation-delay: .2s; }
     </style>
     <style>
         /* Ikon menu garis tiga, berubah jadi X saat menu terbuka */
