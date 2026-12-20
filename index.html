@@ -1240,6 +1240,7 @@
         .hero-chat p.chat-hukum a:hover { color: #ffffff; }
         :root[data-theme="light"] .hero-chat p.chat-hukum a:hover { color: #111111; }
         @media (max-width: 899px) { .hero-chat p.chat-hukum { font-size: calc(11 * var(--u)); margin-top: calc(4 * var(--u)); } }
+        .hero-chat h1 { min-height: 2.5em; display: flex; align-items: center; justify-content: center; }
     </style>
     <style>
         /* Ikon menu garis tiga, berubah jadi X saat menu terbuka */
@@ -1707,13 +1708,17 @@
                 function kunci() {
                     var uji = ul.cloneNode(false); uji.style.cssText = 'visibility:hidden;position:absolute;pointer-events:none;opacity:1;min-height:0;margin:0;width:' + ul.getBoundingClientRect().width + 'px';
                     ul.parentNode.insertBefore(uji, ul);
-                    var tinggi = POOL.map(function (p) {
-                        uji.textContent = ''; var li = document.createElement('li'), b = document.createElement('button');
-                        b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + p[0] + '</svg>'; var sp = document.createElement('span'); sp.textContent = p[1][bhs] || p[1].id; b.appendChild(sp); li.appendChild(b); uji.appendChild(li);
-                        return li.getBoundingClientRect().height;
-                    }).sort(function (a, b) { return b - a; });
+                    var terbesar = 0;
+                    ['id', 'en', 'zh', 'ar', 'ru', 'de'].forEach(function (bahasaUji) {
+                        var tinggi = POOL.map(function (p) {
+                            uji.textContent = ''; var li = document.createElement('li'), b = document.createElement('button');
+                            b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + p[0] + '</svg>'; var sp = document.createElement('span'); sp.textContent = p[1][bahasaUji] || p[1].id; b.appendChild(sp); li.appendChild(b); uji.appendChild(li);
+                            return li.getBoundingClientRect().height;
+                        }).sort(function (a, b) { return b - a; });
+                        terbesar = Math.max(terbesar, tinggi[0] + tinggi[1] + tinggi[2] + tinggi[3]);
+                    });
                     uji.remove();
-                    ul.style.minHeight = Math.ceil(tinggi[0] + tinggi[1] + tinggi[2] + tinggi[3]) + 'px';
+                    ul.style.minHeight = Math.ceil(terbesar) + 'px';
                 }
                 tampil = acak(4, []); gambar(); kunci();
                 window.addEventListener('resize', kunci);
