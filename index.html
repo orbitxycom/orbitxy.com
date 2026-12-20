@@ -1220,6 +1220,7 @@
         /* Hero memenuhi satu layar penuh; Ulasan Pengguna baru terlihat setelah digulir */
         #beranda > .content-area.hero-chat { min-height: 100vh; min-height: 100svh; box-sizing: border-box; }
         #beranda > .content-area.hero-chat { justify-content: center; padding-top: 84px; padding-bottom: 7vh; }
+        #beranda > .content-area.hero-chat { justify-content: flex-start; padding-top: clamp(84px, 20svh, 240px); }
     </style>
     <style>
         /* Ikon menu garis tiga, berubah jadi X saat menu terbuka */
@@ -1668,7 +1669,22 @@
                     ul.style.opacity = '0';
                     setTimeout(function () { tampil = acak(4, tampil); gambar(); ul.style.opacity = '1'; }, 350);
                 }
-                tampil = acak(4, []); gambar();
+                // Kunci tinggi daftar saran (4 baris tertinggi) supaya tidak ada yang bergeser saat saran berganti
+                function kunci() {
+                    var uji = ul.cloneNode(false); uji.style.cssText = 'visibility:hidden;position:absolute;pointer-events:none;opacity:1;min-height:0;margin:0;width:' + ul.getBoundingClientRect().width + 'px';
+                    ul.parentNode.insertBefore(uji, ul);
+                    var tinggi = POOL.map(function (p) {
+                        uji.textContent = ''; var li = document.createElement('li'), b = document.createElement('button');
+                        b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + p[0] + '</svg>'; var sp = document.createElement('span'); sp.textContent = p[1][bhs] || p[1].id; b.appendChild(sp); li.appendChild(b); uji.appendChild(li);
+                        return li.getBoundingClientRect().height;
+                    }).sort(function (a, b) { return b - a; });
+                    uji.remove();
+                    ul.style.minHeight = Math.ceil(tinggi[0] + tinggi[1] + tinggi[2] + tinggi[3]) + 'px';
+                }
+                tampil = acak(4, []); gambar(); kunci();
+                window.addEventListener('resize', kunci);
+                window.addEventListener('load', kunci);
+                if (document.fonts && document.fonts.ready) document.fonts.ready.then(kunci);
                 ul.style.transition = 'opacity .35s ease';
                 timer = setInterval(ganti, 6000);
             })();
