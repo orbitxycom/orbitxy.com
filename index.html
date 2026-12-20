@@ -1221,6 +1221,20 @@
         #beranda > .content-area.hero-chat { min-height: 100vh; min-height: 100svh; box-sizing: border-box; }
         #beranda > .content-area.hero-chat { justify-content: center; padding-top: 84px; padding-bottom: 7vh; }
         #beranda > .content-area.hero-chat { justify-content: flex-start; padding-top: clamp(84px, 20svh, 240px); }
+        /* Ukuran isi beranda ikut lebar layar, jadi di semua HP tampilannya sama proporsinya */
+        @media (max-width: 899px) {
+            #beranda > .content-area.hero-chat { --u: calc(min(100vw, 500px) / 360); margin-left: calc(24 * var(--u) - 24px); margin-right: calc(24 * var(--u) - 24px); }
+            #beranda > .content-area.hero-chat { padding-top: calc(175 * var(--u)); }
+            .hero-chat h1 { font-size: calc(30 * var(--u)); letter-spacing: calc(-0.8 * var(--u)); margin-bottom: calc(20 * var(--u)); }
+            .hero-chat .chat-kotak { padding: calc(16 * var(--u)) calc(16 * var(--u)) calc(12 * var(--u)); border-radius: calc(22 * var(--u)); gap: calc(10 * var(--u)); }
+            .hero-chat .chat-kotak textarea { font-size: calc(16 * var(--u)); min-height: calc(28 * var(--u)); }
+            .hero-chat .chat-plus, .hero-chat .chat-kirim { width: calc(34 * var(--u)); height: calc(34 * var(--u)); }
+            .hero-chat .chat-plus svg, .hero-chat .chat-kirim svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+            .hero-chat .chat-saran { margin-top: calc(8 * var(--u)); }
+            .hero-chat .chat-saran button { font-size: calc(13 * var(--u)); padding: calc(7 * var(--u)) calc(8 * var(--u)); gap: calc(10 * var(--u)); }
+            .hero-chat .chat-saran svg { width: calc(15 * var(--u)); height: calc(15 * var(--u)); }
+            .hero-chat p.chat-catatan { font-size: calc(11 * var(--u)) !important; margin-top: calc(8 * var(--u)) !important; }
+        }
     </style>
     <style>
         /* Ikon menu garis tiga, berubah jadi X saat menu terbuka */
