@@ -376,6 +376,12 @@
         :root[data-theme="light"] .model-pilih .model-tab.on { background: none; color: #111111; box-shadow: none; }
         :root[data-theme="light"] .model-pilih .model-tab { color: #666666; }
         :root[data-theme="light"] .model-pilih .model-tab.on { color: #111111; }
+        .model-jendela { width: 100%; max-width: 420px; margin-top: 32px; overflow: hidden; touch-action: pan-y; transition: height .4s cubic-bezier(.22,1,.36,1); }
+        .model-rel { display: flex; gap: 24px; width: calc(200% + 24px); direction: ltr; transition: transform .45s cubic-bezier(.22,1,.36,1); will-change: transform; }
+        .model-rel .model-isi { flex: 0 0 calc((100% - 24px) / 2); width: calc((100% - 24px) / 2); max-width: none; margin-top: 0; box-sizing: border-box; align-self: flex-start; }
+        [dir="rtl"] .model-rel .model-isi { direction: rtl; }
+        .model-jendela.menyeret .model-rel, .model-jendela.menyeret ~ .x, .model-pilih.menyeret .model-geser { transition: none; }
+        .model-jendela.menyeret { user-select: none; -webkit-user-select: none; }
         @media (min-width: 900px) { #beranda > .model { margin-top: 110px; } }
 
         .secure {
@@ -1220,6 +1226,7 @@
                 <button type="button" role="tab" class="model-tab on" data-p="model" aria-selected="true">Model</button>
                 <button type="button" role="tab" class="model-tab" data-p="fitur" aria-selected="false">Fitur</button>
             </div>
+            <div class="model-jendela" id="model-jendela"><div class="model-rel" id="model-rel">
             <div class="model-isi" id="model-p-model">
                 <div class="model-kartu">
                     <h3 class="model-judul"><span>Starter</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></h3>
@@ -1243,7 +1250,7 @@
                     <button type="button" class="model-aksi" disabled aria-disabled="true">Segera hadir</button>
                 </div>
             </div>
-            <div class="model-isi" id="model-p-fitur" hidden>
+            <div class="model-isi" id="model-p-fitur">
                 <div class="model-kartu fitur-kartu"><svg class="fk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3M15 3v3M7 6h10v5a5 5 0 0 1-10 0zM12 16v5"/></svg><h3 class="fk-judul">Plugin</h3><p class="model-desk">Hubungkan kunci API ChatGPT, Gemini, Claude, DeepSeek, atau Grok milik Anda.</p></div>
                 <div class="model-kartu fitur-kartu"><svg class="fk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3 class="fk-judul">Skills</h3><p class="model-desk">Instruksi siap pakai untuk tugas tertentu. Ketik / di kolom chat untuk memakainya.</p></div>
                 <div class="model-kartu fitur-kartu"><svg class="fk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6c0 2 1 3.5 2 4.5V18h8v-4.5c1-1 2-2.500 2-4.500a6 6 0 0 0-6-6zM9 21h6"/></svg><h3 class="fk-judul">Memori</h3><p class="model-desk">Bekki mengingat hal yang Anda simpan dan memakainya di setiap chat.</p></div>
@@ -1251,6 +1258,7 @@
                 <div class="model-kartu fitur-kartu"><svg class="fk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.500 1.500M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.500-1.500"/></svg><h3 class="fk-judul">Connectors</h3><p class="model-desk">Jadikan catatan, repo GitHub, Wikipedia, atau halaman web sebagai sumber jawaban.</p></div>
                 <div class="model-kartu fitur-kartu"><svg class="fk-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.600 13.500 6.800 4M15.400 6.500l-6.800 4"/></svg><h3 class="fk-judul">Bagikan percakapan</h3><p class="model-desk">Buat tautan publik untuk membagikan percakapan yang Anda pilih.</p></div>
             </div>
+            </div></div>
         </section>
 
         <!-- PERLINDUNGAN AKUN -->
@@ -1557,27 +1565,65 @@
 
         (function () {
             var tabs = document.querySelectorAll('.model-tab'), gs = document.querySelector('.model-geser'), pil = document.querySelector('.model-pilih');
-            function geser() {
-                var on = document.querySelector('.model-tab.on');
-                if (!on || !gs) return;
-                gs.style.width = on.offsetWidth + 'px';
-                gs.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+            var jd = document.getElementById('model-jendela'), rel = document.getElementById('model-rel');
+            var panels = [document.getElementById('model-p-model'), document.getElementById('model-p-fitur')];
+            if (!jd || !rel || !gs) return;
+            var idx = 0;
+            function posisi(p) {
+                var a = tabs[0], b = tabs[1];
+                gs.style.width = (a.offsetWidth + (b.offsetWidth - a.offsetWidth) * p) + 'px';
+                gs.style.transform = 'translateX(' + (a.offsetLeft + (b.offsetLeft - a.offsetLeft) * p) + 'px)';
+                rel.style.transform = 'translateX(' + (-p * ((jd.offsetWidth || 0) + 24)) + 'px)';
             }
+            function tinggi() { jd.style.height = panels[idx].offsetHeight + 'px'; }
+            function set(i) {
+                idx = i;
+                tabs.forEach(function (x, k) { x.classList.toggle('on', k === i); x.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+                panels.forEach(function (x, k) { if (k === i) x.removeAttribute('inert'); else x.setAttribute('inert', ''); });
+                posisi(i); tinggi();
+            }
+            tabs.forEach(function (t, k) { t.addEventListener('click', function () { set(k); }); });
             var coba = document.getElementById('model-coba');
-            if (coba) coba.addEventListener('click', function () { keMasuk(); });
-            geser();
-            window.addEventListener('resize', geser);
-            window.addEventListener('load', geser);
-            if (document.fonts && document.fonts.ready) document.fonts.ready.then(geser);
-            if (window.ResizeObserver && pil) new ResizeObserver(geser).observe(pil);
-            tabs.forEach(function (t) {
-                t.addEventListener('click', function () {
-                    var p = t.getAttribute('data-p');
-                    tabs.forEach(function (x) { var on = x === t; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
-                    ['model', 'fitur'].forEach(function (k) { document.getElementById('model-p-' + k).hidden = (k !== p); });
-                    geser();
-                });
+            if (coba) coba.addEventListener('click', function () { if (!jd._geser) keMasuk(); });
+            // geser dengan jari
+            var x0 = 0, y0 = 0, t0 = 0, mode = 0, p = 0, lebar = 1;
+            jd.addEventListener('pointerdown', function (e) {
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
+                x0 = e.clientX; y0 = e.clientY; t0 = Date.now(); mode = 1; lebar = jd.offsetWidth || 1; jd._geser = false;
             });
+            jd.addEventListener('pointermove', function (e) {
+                if (!mode) return;
+                var dx = e.clientX - x0, dy = e.clientY - y0;
+                if (mode === 1) {
+                    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+                    if (Math.abs(dx) < Math.abs(dy)) { mode = 0; return; }
+                    mode = 2; jd._geser = true;
+                    jd.classList.add('menyeret'); pil.classList.add('menyeret');
+                    try { jd.setPointerCapture(e.pointerId); } catch (_) {}
+                }
+                p = Math.max(0, Math.min(1, idx - dx / lebar));
+                posisi(p);
+                jd.style.height = (panels[0].offsetHeight + (panels[1].offsetHeight - panels[0].offsetHeight) * p) + 'px';
+            });
+            function selesai(e) {
+                if (mode === 2) {
+                    var dx = e.clientX - x0, v = Math.abs(dx) / Math.max(1, Date.now() - t0);
+                    jd.classList.remove('menyeret'); pil.classList.remove('menyeret');
+                    var tujuan = idx;
+                    if (Math.abs(dx) > lebar * 0.25 || v > 0.5) tujuan = dx < 0 ? 1 : 0;
+                    void rel.offsetWidth;
+                    set(tujuan);
+                    setTimeout(function () { jd._geser = false; }, 50);
+                }
+                mode = 0;
+            }
+            jd.addEventListener('pointerup', selesai);
+            jd.addEventListener('pointercancel', selesai);
+            window.addEventListener('resize', function () { posisi(idx); tinggi(); });
+            window.addEventListener('load', function () { posisi(idx); tinggi(); });
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { posisi(idx); tinggi(); });
+            if (window.ResizeObserver) { var ro = new ResizeObserver(function () { posisi(idx); tinggi(); }); ro.observe(pil); panels.forEach(function (x) { ro.observe(x); }); }
+            set(0);
         })();
             function keMasuk() { history.pushState({ halaman: 'masuk' }, ''); tampilkanHalaman(); window.scrollTo(0, 0); }
             function ukur() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 140) + 'px'; kirim.disabled = !input.value.trim(); }
