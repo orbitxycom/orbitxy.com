@@ -360,6 +360,13 @@
         .fk-ic { display: block; width: 24px; height: 24px; margin-bottom: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
         .fk-judul { font-size: 18px; font-weight: 600; margin: 0; }
         .fitur-kartu .model-desk { font-size: 15px; margin-top: 8px; }
+        .model-pilih { position: relative; }
+        .model-geser { position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px; background: #ffffff; transition: transform .45s cubic-bezier(.22,1,.36,1), width .45s cubic-bezier(.22,1,.36,1); pointer-events: none; }
+        .model-pilih .model-tab { position: relative; z-index: 1; transition: color .3s ease; }
+        .model-pilih .model-tab.on { background: none; box-shadow: none; }
+        .model-tab.on { color: #111111; }
+        :root[data-theme="light"] .model-geser { background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+
         @media (min-width: 900px) { #beranda > .model { margin-top: 110px; } }
 
         .secure {
@@ -1200,6 +1207,7 @@
         <!-- MODEL BEKKI -->
         <section class="model">
             <div class="model-pilih" role="tablist" aria-label="Model">
+                <span class="model-geser" aria-hidden="true"></span>
                 <button type="button" role="tab" class="model-tab on" data-p="model" aria-selected="true">Model</button>
                 <button type="button" role="tab" class="model-tab" data-p="fitur" aria-selected="false">Fitur</button>
             </div>
@@ -1539,12 +1547,24 @@
             input.placeholder = PH[bhs] || PH.id;
 
         (function () {
-            var tabs = document.querySelectorAll('.model-tab');
+            var tabs = document.querySelectorAll('.model-tab'), gs = document.querySelector('.model-geser'), pil = document.querySelector('.model-pilih');
+            function geser() {
+                var on = document.querySelector('.model-tab.on');
+                if (!on || !gs) return;
+                gs.style.width = on.offsetWidth + 'px';
+                gs.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+            }
+            geser();
+            window.addEventListener('resize', geser);
+            window.addEventListener('load', geser);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(geser);
+            if (window.ResizeObserver && pil) new ResizeObserver(geser).observe(pil);
             tabs.forEach(function (t) {
                 t.addEventListener('click', function () {
                     var p = t.getAttribute('data-p');
                     tabs.forEach(function (x) { var on = x === t; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
                     ['model', 'fitur'].forEach(function (k) { document.getElementById('model-p-' + k).hidden = (k !== p); });
+                    geser();
                 });
             });
         })();
