@@ -387,10 +387,15 @@
         [dir="rtl"] .model-rel .model-isi { direction: rtl; }
         .model-jendela.menyeret .model-rel, .model-jendela.menyeret ~ .x, .model-pilih.menyeret .model-geser { transition: none; }
         .model.menyeret-semua, .model-jendela.menyeret { user-select: none; -webkit-user-select: none; }
-        body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-            background-image: radial-gradient(circle, rgba(255,255,255,0.16) 1px, transparent 1.6px); background-size: 23px 23px; background-position: 11px 11px;
+        body::before, body::after { content: ""; position: fixed; top: -46px; left: -46px; right: 0; bottom: 0; z-index: -1; pointer-events: none;
             -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 95%); mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 95%); }
+        body::before { background-image: radial-gradient(circle, rgba(255,255,255,0.16) 1px, transparent 1.6px); background-size: 23px 23px; background-position: 11px 11px; animation: bintikGeser 5s linear infinite; will-change: transform; }
+        body::after { background-image: radial-gradient(circle, rgba(255,255,255,0.55) 1.2px, transparent 2px); background-size: 92px 92px; background-position: 34px 57px; animation: bintikKedip 3.2s ease-in-out infinite, bintikGeser2 11s linear infinite; will-change: transform, opacity; }
         :root[data-theme="light"] body::before { background-image: radial-gradient(circle, rgba(0,0,0,0.13) 1px, transparent 1.6px); }
+        :root[data-theme="light"] body::after { background-image: radial-gradient(circle, rgba(0,0,0,0.4) 1.2px, transparent 2px); }
+        @keyframes bintikGeser { from { transform: translate(0, 0); } to { transform: translate(23px, 23px); } }
+        @keyframes bintikGeser2 { from { transform: translate(0, 0); } to { transform: translate(-92px, 92px); } }
+        @keyframes bintikKedip { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
         @media (min-width: 900px) { #beranda > .model { margin-top: 110px; } }
 
         .secure {
