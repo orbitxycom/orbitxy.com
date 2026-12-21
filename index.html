@@ -387,6 +387,10 @@
         [dir="rtl"] .model-rel .model-isi { direction: rtl; }
         .model-jendela.menyeret .model-rel, .model-jendela.menyeret ~ .x, .model-pilih.menyeret .model-geser { transition: none; }
         .model.menyeret-semua, .model-jendela.menyeret { user-select: none; -webkit-user-select: none; }
+        body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.16) 1px, transparent 1.6px); background-size: 23px 23px; background-position: 11px 11px;
+            -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 95%); mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 95%); }
+        :root[data-theme="light"] body::before { background-image: radial-gradient(circle, rgba(0,0,0,0.13) 1px, transparent 1.6px); }
         @media (min-width: 900px) { #beranda > .model { margin-top: 110px; } }
 
         .secure {
