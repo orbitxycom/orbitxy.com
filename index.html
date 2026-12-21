@@ -319,7 +319,7 @@
 
         
 
-        .model { margin-top: 56px; display: flex; flex-direction: column; align-items: center; }
+        .model { margin-top: 56px; display: flex; flex-direction: column; align-items: center; touch-action: pan-y; }
         .model-pilih { display: flex; width: 100%; max-width: 420px; box-sizing: border-box; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.05); }
         .model-tab { flex: 1; border: 0; background: none; color: #9a9a9a; font: inherit; font-size: 15px; font-weight: 600; padding: 11px 6px; border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .25s, color .25s; }
         .model-tab.on { background: #ffffff; color: #111111; }
@@ -381,7 +381,7 @@
         .model-rel .model-isi { flex: 0 0 calc((100% - 24px) / 2); width: calc((100% - 24px) / 2); max-width: none; margin-top: 0; box-sizing: border-box; align-self: flex-start; }
         [dir="rtl"] .model-rel .model-isi { direction: rtl; }
         .model-jendela.menyeret .model-rel, .model-jendela.menyeret ~ .x, .model-pilih.menyeret .model-geser { transition: none; }
-        .model-jendela.menyeret { user-select: none; -webkit-user-select: none; }
+        .model.menyeret-semua, .model-jendela.menyeret { user-select: none; -webkit-user-select: none; }
         @media (min-width: 900px) { #beranda > .model { margin-top: 110px; } }
 
         .secure {
@@ -1568,7 +1568,7 @@
             var jd = document.getElementById('model-jendela'), rel = document.getElementById('model-rel');
             var panels = [document.getElementById('model-p-model'), document.getElementById('model-p-fitur')];
             if (!jd || !rel || !gs) return;
-            var idx = 0;
+            var idx = 0, sc = document.querySelector('.model');
             function posisi(p) {
                 var a = tabs[0], b = tabs[1];
                 gs.style.width = (a.offsetWidth + (b.offsetWidth - a.offsetWidth) * p) + 'px';
@@ -1587,11 +1587,11 @@
             if (coba) coba.addEventListener('click', function () { if (!jd._geser) keMasuk(); });
             // geser dengan jari
             var x0 = 0, y0 = 0, t0 = 0, mode = 0, p = 0, lebar = 1;
-            jd.addEventListener('pointerdown', function (e) {
+            sc.addEventListener('pointerdown', function (e) {
                 if (e.pointerType === 'mouse' && e.button !== 0) return;
                 x0 = e.clientX; y0 = e.clientY; t0 = Date.now(); mode = 1; lebar = jd.offsetWidth || 1; jd._geser = false;
             });
-            jd.addEventListener('pointermove', function (e) {
+            sc.addEventListener('pointermove', function (e) {
                 if (!mode) return;
                 var dx = e.clientX - x0, dy = e.clientY - y0;
                 if (mode === 1) {
@@ -1599,7 +1599,7 @@
                     if (Math.abs(dx) < Math.abs(dy)) { mode = 0; return; }
                     mode = 2; jd._geser = true;
                     jd.classList.add('menyeret'); pil.classList.add('menyeret');
-                    try { jd.setPointerCapture(e.pointerId); } catch (_) {}
+                    try { sc.setPointerCapture(e.pointerId); } catch (_) {}
                 }
                 p = Math.max(0, Math.min(1, idx - dx / lebar));
                 posisi(p);
@@ -1617,8 +1617,8 @@
                 }
                 mode = 0;
             }
-            jd.addEventListener('pointerup', selesai);
-            jd.addEventListener('pointercancel', selesai);
+            sc.addEventListener('pointerup', selesai);
+            sc.addEventListener('pointercancel', selesai);
             window.addEventListener('resize', function () { posisi(idx); tinggi(); });
             window.addEventListener('load', function () { posisi(idx); tinggi(); });
             if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { posisi(idx); tinggi(); });
