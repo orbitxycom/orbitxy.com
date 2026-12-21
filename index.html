@@ -1177,21 +1177,21 @@
         /* --- BERANDA: JUDUL DI TENGAH + KOTAK CHAT --- */
         #beranda > .content-area.hero-chat { text-align: center; max-width: 720px; margin-left: auto; margin-right: auto; }
         .hero-chat h1 { text-align: center; font-size: 30px; line-height: 1.25; letter-spacing: -0.8px; margin-bottom: 28px; }
-        .chat-kotak { display: flex; flex-direction: column; gap: 10px; padding: 16px 16px 12px; border-radius: 22px; background: #161616; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 10px 30px -14px rgba(0,0,0,0.6); text-align: left; transition: border-color .2s, box-shadow .2s; }
-        .chat-kotak:focus-within { border-color: rgba(255,255,255,0.28); }
-        .chat-kotak textarea { width: 100%; min-height: 28px; max-height: 160px; resize: none; background: none; border: 0; outline: 0; color: #ffffff; font: inherit; font-size: 16px; line-height: 1.5; padding: 2px 2px; }
-        .chat-kotak textarea::placeholder { color: #8a8a8a; }
-        .chat-bawah { display: flex; align-items: center; justify-content: space-between; }
-        .chat-plus, .chat-kirim { display: inline-flex; align-items: center; justify-content: center; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .15s ease, opacity .2s; }
-        .chat-plus { width: 34px; height: 34px; border-radius: 10px; background: none; color: #d4d4d4; }
-        .chat-plus:hover { background: rgba(255,255,255,0.08); }
-        .chat-kirim { width: 34px; height: 34px; border-radius: 50%; background: #ffffff; color: #111111; }
+        .chat-kotak { display: flex; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 4px; padding: 8px 10px 8px 12px; border-radius: 14px; background: color-mix(in oklab, #ffffff 6%, #000000); border: 1px solid color-mix(in oklab, #ffffff 14%, transparent); box-shadow: none; text-align: left; transition: border-color .2s; }
+        .chat-kotak:focus-within { border-color: color-mix(in oklab, #ffffff 28%, transparent); }
+        .chat-kotak textarea { order: 2; flex: 1; min-width: 0; width: auto; min-height: 40px; max-height: 140px; resize: none; background: none; border: 0; outline: 0; color: #f0f0f0; font: inherit; font-size: 15px; line-height: 1.4; padding: 10px 6px; box-sizing: border-box; }
+        .chat-kotak textarea::placeholder { color: color-mix(in oklab, #999999 55%, transparent); }
+        .chat-bawah { display: contents; }
+        .chat-plus, .chat-kirim { display: inline-flex; align-items: center; justify-content: center; border: 0; cursor: pointer; flex: none; -webkit-tap-highlight-color: transparent; transition: transform .15s ease, opacity .2s, background .15s, color .15s; }
+        .chat-plus { order: 1; width: 32px; height: 32px; border-radius: 10px; background: none; color: #999999; }
+        .chat-plus:hover { background: rgba(255,255,255,0.08); color: #ffffff; }
+        .chat-kirim { order: 4; width: 32px; height: 32px; border-radius: 12px; background: #ffffff; color: #111111; }
         .chat-kirim:disabled { opacity: .3; cursor: default; }
         .chat-plus:active, .chat-kirim:not(:disabled):active { transform: scale(0.9); }
-        .chat-plus svg, .chat-kirim svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .chat-plus svg, .chat-kirim svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
         .chat-catatan { margin: 12px 0 0 !important; font-size: 12px !important; color: #7a7a7a !important; text-align: center; }
-        :root[data-theme="light"] .chat-kotak { background: #ffffff; border-color: #dcdcdc; box-shadow: 0 10px 30px -16px rgba(0,0,0,0.25); }
-        :root[data-theme="light"] .chat-kotak:focus-within { border-color: #9a9a9a; }
+        :root[data-theme="light"] .chat-kotak { background: color-mix(in oklab, #000000 6%, #ffffff); border-color: color-mix(in oklab, #000000 14%, transparent); box-shadow: none; }
+        :root[data-theme="light"] .chat-kotak:focus-within { border-color: color-mix(in oklab, #000000 28%, transparent); }
         :root[data-theme="light"] .chat-kotak textarea { color: #111111; }
         :root[data-theme="light"] .chat-plus { color: #444444; }
         :root[data-theme="light"] .chat-plus:hover { background: rgba(0,0,0,0.06); }
@@ -1226,10 +1226,10 @@
             #beranda > .content-area.hero-chat { --u: calc(min(100vw, 500px) / 360); margin-left: calc(24 * var(--u) - 24px); margin-right: calc(24 * var(--u) - 24px); }
             #beranda > .content-area.hero-chat { padding-top: calc(125 * var(--u)); }
             .hero-chat h1 { font-size: calc(30 * var(--u)); letter-spacing: calc(-0.8 * var(--u)); margin-bottom: calc(20 * var(--u)); }
-            .hero-chat .chat-kotak { padding: calc(16 * var(--u)) calc(16 * var(--u)) calc(12 * var(--u)); border-radius: calc(22 * var(--u)); gap: calc(10 * var(--u)); }
-            .hero-chat .chat-kotak textarea { font-size: calc(16 * var(--u)); min-height: calc(28 * var(--u)); }
-            .hero-chat .chat-plus, .hero-chat .chat-kirim { width: calc(34 * var(--u)); height: calc(34 * var(--u)); }
-            .hero-chat .chat-plus svg, .hero-chat .chat-kirim svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+            .hero-chat .chat-kotak { padding: calc(8 * var(--u)) calc(10 * var(--u)) calc(8 * var(--u)) calc(12 * var(--u)); border-radius: calc(14 * var(--u)); gap: calc(4 * var(--u)); }
+            .hero-chat .chat-kotak textarea { font-size: 16px; min-height: calc(40 * var(--u)); padding: calc(10 * var(--u)) calc(6 * var(--u)); }
+            .hero-chat .chat-plus, .hero-chat .chat-kirim { width: calc(32 * var(--u)); height: calc(32 * var(--u)); }
+            .hero-chat .chat-plus svg, .hero-chat .chat-kirim svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
             .hero-chat .chat-saran { margin-top: calc(8 * var(--u)); }
             .hero-chat .chat-saran button { font-size: calc(13 * var(--u)); padding: calc(7 * var(--u)) calc(8 * var(--u)); gap: calc(10 * var(--u)); }
             .hero-chat .chat-saran svg { width: calc(15 * var(--u)); height: calc(15 * var(--u)); }
@@ -1663,7 +1663,7 @@
             if (!kotak) return;
             input.placeholder = PH[bhs] || PH.id;
             function keMasuk() { history.pushState({ halaman: 'masuk' }, ''); tampilkanHalaman(); window.scrollTo(0, 0); }
-            function ukur() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 160) + 'px'; kirim.disabled = !input.value.trim(); }
+            function ukur() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 140) + 'px'; kirim.disabled = !input.value.trim(); }
             input.addEventListener('input', ukur);
             input.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (input.value.trim()) keMasuk(); }
