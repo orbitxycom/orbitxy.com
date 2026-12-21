@@ -2379,15 +2379,36 @@
     }
     function gerak(e) { if (tahan) { pusat.x = e.clientX; pusat.y = e.clientY; } }
     function angkat() { if (!tahan) return; var sisa = 450 - (performance.now() - (lepasAt || 0)); tahan = false; lepasAt = performance.now(); tangkap.clear(); }
-    var mulai = 0;
-    window.addEventListener('pointerdown', function (e) { mulai = performance.now(); turun(e); }, true);
-    window.addEventListener('pointermove', gerak, true);
+    var mulai = 0, awal = null, tunda = 0, sentuh = false, jadi = false;
+    function batal() { clearTimeout(tunda); tunda = 0; awal = null; }
+    window.addEventListener('pointerdown', function (e) {
+        mulai = performance.now(); awal = { x: e.clientX, y: e.clientY, e: e }; sentuh = e.pointerType !== 'mouse'; jadi = false;
+        clearTimeout(tunda);
+        if (!sentuh) { jadi = true; turun(e); return; }
+        // di HP: lingkaran baru terbentuk kalau jari diam sebentar (bukan sedang menggulir)
+        tunda = setTimeout(function () { tunda = 0; if (awal) { jadi = true; turun(awal.e); } }, 150);
+    }, true);
+    window.addEventListener('pointermove', function (e) {
+        if (awal && sentuh && !jadi) {
+            if (Math.hypot(e.clientX - awal.x, e.clientY - awal.y) > 8) batal();
+            return;
+        }
+        if (jadi && sentuh && awal && Math.hypot(e.clientX - awal.x, e.clientY - awal.y) > 14) { angkat(); jadi = false; batal(); return; }
+        gerak(e);
+    }, true);
     function selesai() {
+        if (sentuh && !jadi && awal && tunda) {
+            // ketukan singkat tanpa bergerak: tetap tampilkan lingkaran sebentar
+            clearTimeout(tunda); tunda = 0; jadi = true; mulai = performance.now(); turun(awal.e);
+        }
+        awal = null;
+        if (!jadi) return;
         var sisa = 380 - (performance.now() - mulai);
         if (sisa > 0) setTimeout(angkat, sisa); else angkat();
     }
     window.addEventListener('pointerup', selesai, true);
-    window.addEventListener('pointercancel', selesai, true);
+    window.addEventListener('pointercancel', function () { batal(); jadi = false; angkat(); }, true);
+    window.addEventListener('scroll', function () { if (tahan && sentuh) { jadi = false; angkat(); } batal(); }, { passive: true, capture: true });
     window.addEventListener('resize', ukur);
     ukur(); tema();
     function frame(now) {
