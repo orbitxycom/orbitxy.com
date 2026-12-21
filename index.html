@@ -2397,17 +2397,24 @@
         gerak(e);
     }, true);
     function selesai() {
+        if (!awal && !jadi) return;
         if (sentuh && !jadi && awal && tunda) {
             // ketukan singkat tanpa bergerak: tetap tampilkan lingkaran sebentar
             clearTimeout(tunda); tunda = 0; jadi = true; mulai = performance.now(); turun(awal.e);
         }
         awal = null;
         if (!jadi) return;
+        jadi = false;
         var sisa = 380 - (performance.now() - mulai);
         if (sisa > 0) setTimeout(angkat, sisa); else angkat();
     }
     window.addEventListener('pointerup', selesai, true);
-    window.addEventListener('pointercancel', function () { batal(); jadi = false; angkat(); }, true);
+    // di HP, tekan lama bisa memicu pointercancel tanpa jari diangkat: abaikan, lepas hanya saat jari benar-benar diangkat atau menggulir
+    window.addEventListener('pointercancel', function () { if (!sentuh) { batal(); jadi = false; angkat(); } }, true);
+    window.addEventListener('touchend', function () { selesai(); }, { passive: true, capture: true });
+    window.addEventListener('touchcancel', function () { if (jadi) { selesai(); } else { batal(); } }, { passive: true, capture: true });
+    window.addEventListener('contextmenu', function (e) { if (jadi || tahan) e.preventDefault(); }, true);
+    setInterval(function () { if (tahan && performance.now() - mulai > 20000) { jadi = false; angkat(); } }, 2000);
     window.addEventListener('scroll', function () { if (tahan && sentuh) { jadi = false; angkat(); } batal(); }, { passive: true, capture: true });
     window.addEventListener('resize', ukur);
     ukur(); tema();
