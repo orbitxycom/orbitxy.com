@@ -360,7 +360,12 @@
         .fk-ic { display: block; width: 24px; height: 24px; margin-bottom: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
         .fk-judul { font-size: 18px; font-weight: 600; margin: 0; }
         .fitur-kartu .model-desk { font-size: 15px; margin-top: 8px; }
-        .model-pilih { position: relative; }
+        .model-pilih { position: relative; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+        .model-pilih .model-tab { cursor: grab; }
+        .model-pilih.menyeret, .model-pilih.menyeret .model-tab { cursor: grabbing; }
+        .model-jendela { cursor: grab; }
+        .model-jendela.menyeret { cursor: grabbing; }
+        .model-aksi, .model-aksi.ada { cursor: pointer; } .model-aksi:disabled { cursor: default; }
         .model-geser { position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px; background: #ffffff; transition: transform .45s cubic-bezier(.22,1,.36,1), width .45s cubic-bezier(.22,1,.36,1); pointer-events: none; }
         .model-pilih .model-tab { position: relative; z-index: 1; transition: color .3s ease; }
         .model-pilih .model-tab.on { background: none; box-shadow: none; }
@@ -1586,10 +1591,12 @@
             var coba = document.getElementById('model-coba');
             if (coba) coba.addEventListener('click', function () { if (!jd._geser) keMasuk(); });
             // geser dengan jari
-            var x0 = 0, y0 = 0, t0 = 0, mode = 0, p = 0, lebar = 1;
+            var x0 = 0, y0 = 0, t0 = 0, mode = 0, p = 0, lebar = 1, arah = -1;
             sc.addEventListener('pointerdown', function (e) {
                 if (e.pointerType === 'mouse' && e.button !== 0) return;
-                x0 = e.clientX; y0 = e.clientY; t0 = Date.now(); mode = 1; lebar = jd.offsetWidth || 1; jd._geser = false;
+                x0 = e.clientX; y0 = e.clientY; t0 = Date.now(); mode = 1; jd._geser = false;
+                arah = pil.contains(e.target) ? 1 : -1;
+                lebar = pil.contains(e.target) ? Math.max(40, tabs[1].offsetLeft - tabs[0].offsetLeft) : (jd.offsetWidth || 1);
             });
             sc.addEventListener('pointermove', function (e) {
                 if (!mode) return;
@@ -1601,7 +1608,7 @@
                     jd.classList.add('menyeret'); pil.classList.add('menyeret');
                     try { sc.setPointerCapture(e.pointerId); } catch (_) {}
                 }
-                p = Math.max(0, Math.min(1, idx - dx / lebar));
+                p = Math.max(0, Math.min(1, idx + arah * dx / lebar));
                 posisi(p);
                 jd.style.height = (panels[0].offsetHeight + (panels[1].offsetHeight - panels[0].offsetHeight) * p) + 'px';
             });
@@ -1610,7 +1617,7 @@
                     var dx = e.clientX - x0, v = Math.abs(dx) / Math.max(1, Date.now() - t0);
                     jd.classList.remove('menyeret'); pil.classList.remove('menyeret');
                     var tujuan = idx;
-                    if (Math.abs(dx) > lebar * 0.25 || v > 0.5) tujuan = dx < 0 ? 1 : 0;
+                    if (Math.abs(dx) > lebar * 0.25 || v > 0.5) tujuan = (arah * dx > 0) ? 1 : 0;
                     void rel.offsetWidth;
                     set(tujuan);
                     setTimeout(function () { jd._geser = false; }, 50);
