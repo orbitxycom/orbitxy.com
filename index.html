@@ -2360,7 +2360,7 @@
 (function () {
     var cv = document.getElementById('bintik'); if (!cv || !cv.getContext) return;
     var cx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, G = 23, R = 140, RING = 42;
-    var aktif = new Map(), tangkap = new Set(), pusat = null, tahan = false, lepasAt = 0, terang = false, t0 = performance.now(), last = t0;
+    var aktif = new Map(), tangkap = new Map(), bentuk = 0, pusat = null, tahan = false, lepasAt = 0, terang = false, t0 = performance.now(), last = t0;
     function ukur() {
         dpr = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight;
         cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2369,29 +2369,31 @@
     function tema() { terang = document.documentElement.getAttribute('data-theme') === 'light'; }
     function turun(e) {
         pusat = { x: e.clientX, y: e.clientY }; tahan = true; lepasAt = 0; tangkap.clear();
-        var off = ((performance.now() - t0) / 1000) * 4.6;
+        var off = ((performance.now() - t0) / 1000) * 4.6, daftar = [[], []];
         var i0 = Math.floor((pusat.x - R - 11 - off) / G), i1 = Math.ceil((pusat.x + R - 11 - off) / G);
         var j0 = Math.floor((pusat.y - R - 11 - off) / G), j1 = Math.ceil((pusat.y + R - 11 - off) / G);
         for (var i = i0; i <= i1; i++) for (var j = j0; j <= j1; j++) {
-            var hx = 11 + i * G + off, hy = 11 + j * G + off;
-            if (Math.hypot(hx - pusat.x, hy - pusat.y) < R) tangkap.add(i + ',' + j);
+            var hx = 11 + i * G + off, hy = 11 + j * G + off, d = Math.hypot(hx - pusat.x, hy - pusat.y);
+            if (d < R) daftar[0].push({ key: i + ',' + j, ang: Math.atan2(hy - pusat.y, hx - pusat.x) });
         }
+        daftar[0].forEach(function (o) { tangkap.set(o.key, 1); });
+        bentuk = performance.now();
         tema();
     }
     function gerak(e) { if (tahan) { pusat.x = e.clientX; pusat.y = e.clientY; } }
     function angkat() { document.documentElement.classList.remove('tekan'); if (!tahan) return; var sisa = 450 - (performance.now() - (lepasAt || 0)); tahan = false; lepasAt = performance.now(); tangkap.clear(); }
-    var mulai = 0, awal = null, tunda = 0, sentuh = false, jadi = false;
+    var mulai = 0, awal = null, tunda = 0, sentuh = false, jadi = false, ombak = [];
+    function gelombang(x, y) { ombak.push({ x: x, y: y, t: performance.now() }); if (ombak.length > 4) ombak.shift(); }
     function batal() { clearTimeout(tunda); tunda = 0; awal = null; if (!jadi) document.documentElement.classList.remove('tekan'); }
     window.addEventListener('pointerdown', function (e) {
         mulai = performance.now(); awal = { x: e.clientX, y: e.clientY, e: e }; sentuh = e.pointerType !== 'mouse'; jadi = false;
         var tg = e.target && e.target.tagName; if (sentuh && tg !== 'TEXTAREA' && tg !== 'INPUT') document.documentElement.classList.add('tekan');
         clearTimeout(tunda);
-        if (!sentuh) { jadi = true; turun(e); return; }
         // di HP: lingkaran baru terbentuk kalau jari diam sebentar (bukan sedang menggulir)
         tunda = setTimeout(function () { tunda = 0; if (awal) { jadi = true; turun(awal.e); } }, 150);
     }, true);
     window.addEventListener('pointermove', function (e) {
-        if (awal && sentuh && !jadi) {
+        if (awal && !jadi) {
             if (Math.hypot(e.clientX - awal.x, e.clientY - awal.y) > 8) batal();
             return;
         }
@@ -2399,9 +2401,9 @@
     }, true);
     function selesai() {
         if (!awal && !jadi) return;
-        if (sentuh && !jadi && awal && tunda) {
-            // ketukan singkat tanpa bergerak: tetap tampilkan lingkaran sebentar
-            clearTimeout(tunda); tunda = 0; jadi = true; mulai = performance.now(); turun(awal.e);
+        if (!jadi && awal && tunda) {
+            // ketukan singkat: gelombang seperti ombak
+            clearTimeout(tunda); tunda = 0; gelombang(awal.x, awal.y); document.documentElement.classList.remove('tekan'); awal = null; return;
         }
         awal = null;
         if (!jadi) return;
@@ -2427,6 +2429,7 @@
     ukur(); tema();
     function frame(now) {
         var dt = Math.min(0.05, (now - last) / 1000); last = now;
+        while (ombak.length && now - ombak[0].t > 2500) ombak.shift();
         var tt = (now - t0) / 1000, off = tt * 4.6, k = 1 - Math.exp(-dt * 11);
         cx.clearRect(0, 0, W, H);
         var i0 = Math.floor((-11 - off) / G) - 1, i1 = Math.ceil((W - 11 - off) / G) + 1;
@@ -2445,11 +2448,23 @@
                     }
                     st.x += (tx - st.x) * k; st.y += (ty - st.y) * k;
                     x = st.x; y = st.y;
-                    if (cap) { r = 1.25; a = a2; }
-                    else if (Math.hypot(st.x - hx, st.y - hy) < 0.4) aktif.delete(key);
+                    
+                    if (!cap && Math.hypot(st.x - hx, st.y - hy) < 0.4) aktif.delete(key);
                 } else if (((i % 4) + 4) % 4 === 0 && ((j % 4) + 4) % 4 === 0) {
                     r = 1.3; a = a1 + (a2 - a1) * (0.5 + 0.5 * Math.sin(tt * 2 + hash(i, j) * 6.28));
                 }
+                if (!cap && ombak.length) {
+                    for (var w = 0; w < ombak.length; w++) {
+                        var o = ombak[w], ag = (now - o.t) / 1000;
+                        if (ag > 2.4) continue;
+                        var ddx = x - o.x, ddy = y - o.y, dd = Math.hypot(ddx, ddy) || 1, rad = ag * 230, lam = 46, dlt = rad - dd;
+                        var env = dlt >= 0 ? Math.exp(-dlt / (lam * 1.6)) : Math.exp(-(dlt * dlt) / (lam * lam * 0.2));
+                        var gel = Math.sin(dlt / lam * 6.2832) * env * (1 - ag / 2.4) * (dd < 20 ? dd / 20 : 1);
+                        x += ddx / dd * gel * 11; y += ddy / dd * gel * 11;
+                        r += Math.abs(gel) * 1.8; a = Math.min(1, a + Math.abs(gel) * 0.8);
+                    }
+                }
+                if (cap && st) { r = 1.25; a = a2; }
                 cx.fillStyle = 'rgba(' + base + ',' + a + ')';
                 cx.beginPath(); cx.arc(x, y, r, 0, 6.2832); cx.fill();
             }
