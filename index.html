@@ -2061,6 +2061,7 @@
             82% { transform: scale(1.08); }
             100% { opacity: 1; transform: scale(1) translateY(0); }
         }
+        .footer h2 { font-family: 'Pixelify Sans', ui-monospace, 'Courier New', monospace; font-weight: 700; font-size: 16px; letter-spacing: 0.02em; text-shadow: 0.07em 0.07em 0 rgba(128, 128, 128, 0.4); margin-bottom: 10px; }
     </style>
     <script>
         (function () {
@@ -2103,7 +2104,6 @@
                     h.classList.add('pop');
                 });
             }, { rootMargin: '0px 0px -60px 0px' });
-
             pengamat.observe(judul);
             }
         })();
@@ -2498,7 +2498,13 @@
         .faq::before { content: ''; position: absolute; top: -40px; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; background: #000000; border-radius: 0 0 36px 36px; z-index: -1; }
         :root[data-theme="light"] .faq::before { background: #ffffff; }
         .footer { position: relative; z-index: 0; margin-top: -36px !important; padding-top: 80px !important; border-top: 0 !important; }
-        .footer::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; background: #161616; z-index: -1; }
+        .footer::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; background: #ffffff; z-index: -1; }
+        .footer a, .footer nav button { color: #111111; }
+        .footer a:hover, .footer nav button:hover { color: #5c5c5c; }
+        .footer h2 { color: #5c5c5c; }
+        .footer .tanda { color: #55555c; }
+        .footer .bahasa { background: #f0f0f0; color: #111111; }
+        .footer .bahasa-tombol { color: #111111; }
         :root[data-theme="light"] .footer::before { background: #000000; }
         :root[data-theme="light"] .footer a, :root[data-theme="light"] .footer nav button { color: #ffffff; }
         :root[data-theme="light"] .footer a:hover, :root[data-theme="light"] .footer nav button:hover { color: #a1a1a1; }
