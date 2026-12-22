@@ -389,7 +389,7 @@
         .model.menyeret-semua, .model-jendela.menyeret { user-select: none; -webkit-user-select: none; }
         html.tekan, html.tekan *:not(textarea):not(input) { -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none !important; }
         #bintik { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
-            -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 95%); mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 95%); }
+         }
         .navbar:not(.melayang), :root[data-theme="light"] .navbar:not(.melayang) { background-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: transparent; }
         .hero-chat p.chat-catatan, .hero-chat p.chat-hukum { color: rgba(255,255,255,0.62) !important; }
         .hero-chat p.chat-hukum a:hover { color: #ffffff; }
@@ -2494,18 +2494,20 @@
 
     <!-- PANEL FAQ: sudut bawah membulat di atas footer -->
     <style>
-        .faq { position: relative; z-index: 1; padding-bottom: 72px !important; margin-bottom: 0 !important; }
-        .faq::before { content: ''; position: absolute; top: -40px; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; background: #000000; border-radius: 0 0 36px 36px; z-index: -1; }
-        :root[data-theme="light"] .faq::before { background: #ffffff; }
-        .footer { position: relative; z-index: 0; margin-top: -36px !important; padding-top: 80px !important; border-top: 0 !important; }
-        .footer::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; background: #ffffff; z-index: -1; }
+        .faq { position: relative; padding-bottom: 72px !important; margin-bottom: 0 !important; }
+        .footer { position: relative; padding-top: 44px !important; border-top: 0 !important; margin-top: 0 !important; --fw: #ffffff; }
+        :root[data-theme="light"] .footer { --fw: #000000; }
+        .footer::before { content: ''; position: absolute; top: -36px; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; z-index: -2;
+            background:
+                radial-gradient(circle at 100% 0, transparent 35.5px, var(--fw) 36px) left top / 36px 36px no-repeat,
+                radial-gradient(circle at 0 0, transparent 35.5px, var(--fw) 36px) right top / 36px 36px no-repeat,
+                linear-gradient(var(--fw), var(--fw)) left 36px / 100% calc(100% - 36px) no-repeat; }
         .footer a, .footer nav button { color: #111111; }
         .footer a:hover, .footer nav button:hover { color: #5c5c5c; }
         .footer h2 { color: #5c5c5c; }
         .footer .tanda { color: #55555c; }
         .footer .bahasa { background: #f0f0f0; color: #111111; }
         .footer .bahasa-tombol { color: #111111; }
-        :root[data-theme="light"] .footer::before { background: #000000; }
         :root[data-theme="light"] .footer a, :root[data-theme="light"] .footer nav button { color: #ffffff; }
         :root[data-theme="light"] .footer a:hover, :root[data-theme="light"] .footer nav button:hover { color: #a1a1a1; }
         :root[data-theme="light"] .footer h2 { color: #a1a1a1; }
