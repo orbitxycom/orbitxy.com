@@ -1166,7 +1166,7 @@
         :root[data-theme="light"] .anonim input:checked + .saklar { background: #30a46c; }
         :root[data-theme="light"] .anonim-teks small { color: #6b6b6b; }
     </style>
-    <link href="https://fonts.googleapis.com/css2?family=Doto:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Doto:wght@500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
     <style>
         .tanda { grid-column: 1 / -1; margin: 40px 0 28px; font-family: 'Doto', ui-monospace, monospace; font-size: 15px; font-weight: 700; line-height: 1.8; letter-spacing: 0.08em; text-transform: uppercase; text-align: start; color: #a1a1a8; }
         .tanda p { margin: 0; font: inherit; color: inherit; }
@@ -2049,15 +2049,17 @@
     <!-- ANIMASI TEKS ACAK PADA JUDUL -->
     <style>
 
-        .acak .kata { display: inline-block; }
-        .acak .huruf { position: relative; }
-        .acak .huruf.acakan { color: transparent; }
-        .acak .huruf.acakan::after {
-            content: attr(data-r);
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            color: #777777;
+        .acak { font-family: 'Pixelify Sans', ui-monospace, 'Courier New', monospace; font-weight: 700; letter-spacing: 0.02em; }
+        .acak .kata { display: inline-block; white-space: nowrap; }
+        .acak .huruf { display: inline-block; font-size: 1.12em; text-shadow: 0.07em 0.07em 0 rgba(128, 128, 128, 0.45); transform-origin: 50% 80%; }
+        .acak .huruf.siap { opacity: 0; transform: scale(0); }
+        .acak .huruf.pop { animation: pegas .6s both; }
+        @keyframes pegas {
+            0% { opacity: 0; transform: scale(0) translateY(0.3em); }
+            45% { opacity: 1; transform: scale(1.35) translateY(-0.12em); }
+            65% { transform: scale(0.88) translateY(0); }
+            82% { transform: scale(1.08); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
         }
     </style>
     <script>
@@ -2072,8 +2074,6 @@
             judul.classList.add('acak');
 
             const teks = judul.textContent;
-            const simbol = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdeghkmnopqrsuvxyz0123456789#%&*?';
-            const LAMA = Math.min(1800, 500 + teks.length * 30); // Lama animasi (milidetik)
             const huruf = [];
 
             // Huruf asli tetap memegang tempat, jadi judul tidak loncat-loncat
@@ -2086,7 +2086,7 @@
                 bungkus.setAttribute('aria-hidden', 'true');
                 Array.from(kata).forEach(function (h) {
                     const span = document.createElement('span');
-                    span.className = 'huruf acakan';
+                    span.className = 'huruf siap';
                     span.textContent = h;
                     bungkus.append(span);
                     huruf.push(span);
@@ -2094,28 +2094,13 @@
                 judul.append(bungkus);
             });
 
-            function acakHuruf() {
-                return simbol[Math.floor(Math.random() * simbol.length)];
-            }
-            huruf.forEach(function (h) { h.dataset.r = acakHuruf(); });
-
             const pengamat = new IntersectionObserver(function (daftar) {
                 if (!daftar[0].isIntersecting) return;
                 pengamat.disconnect();
-                const mulai = performance.now();
-                let ganti = 0;
-
-                requestAnimationFrame(function jalan(sekarang) {
-                    const selesai = Math.floor(Math.max(0, sekarang - mulai) / LAMA * huruf.length);
-                    const perluGanti = sekarang - ganti > 60;
-                    if (perluGanti) ganti = sekarang;
-
-                    huruf.forEach(function (h, i) {
-                        if (i < selesai) h.classList.remove('acakan');
-                        else if (perluGanti) h.dataset.r = acakHuruf();
-                    });
-
-                    if (selesai < huruf.length) requestAnimationFrame(jalan);
+                huruf.forEach(function (h, i) {
+                    h.style.animationDelay = (i * 38) + 'ms';
+                    h.classList.remove('siap');
+                    h.classList.add('pop');
                 });
             }, { rootMargin: '0px 0px -60px 0px' });
 
@@ -2506,5 +2491,21 @@
     requestAnimationFrame(frame);
 })();
 </script>
+
+    <!-- PANEL FAQ: sudut bawah membulat di atas footer -->
+    <style>
+        .faq { position: relative; z-index: 1; padding-bottom: 72px !important; margin-bottom: 0 !important; }
+        .faq::before { content: ''; position: absolute; top: -40px; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; background: #000000; border-radius: 0 0 36px 36px; z-index: -1; }
+        :root[data-theme="light"] .faq::before { background: #ffffff; }
+        .footer { position: relative; z-index: 0; margin-top: -36px !important; padding-top: 80px !important; border-top: 0 !important; }
+        .footer::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; background: #161616; z-index: -1; }
+        :root[data-theme="light"] .footer::before { background: #000000; }
+        :root[data-theme="light"] .footer a, :root[data-theme="light"] .footer nav button { color: #ffffff; }
+        :root[data-theme="light"] .footer a:hover, :root[data-theme="light"] .footer nav button:hover { color: #a1a1a1; }
+        :root[data-theme="light"] .footer h2 { color: #a1a1a1; }
+        :root[data-theme="light"] .footer .tanda { color: #a1a1a8; }
+        :root[data-theme="light"] .footer .bahasa { background: #1c1c1c; color: #ffffff; }
+        :root[data-theme="light"] .footer .bahasa-tombol { color: #ffffff; }
+    </style>
 </body>
 </html>
