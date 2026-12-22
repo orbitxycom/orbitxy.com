@@ -394,8 +394,8 @@
         .hero-chat p.chat-catatan, .hero-chat p.chat-hukum { color: rgba(255,255,255,0.62) !important; }
         .hero-chat p.chat-hukum a:hover { color: #ffffff; }
         :root[data-theme="light"] .hero-chat p.chat-catatan, :root[data-theme="light"] .hero-chat p.chat-hukum { color: #5a5a5a !important; }
-        body::before { content: ""; display: none; position: absolute; z-index: -2; pointer-events: none; top: 0; left: 0; right: 0; height: calc(100vh + 70px); height: calc(100svh + 70px);
-            background: linear-gradient(to bottom, #1b1996 0%, #1235b8 30%, #0a58dc 58%, #0a7cff 78%, rgba(10,124,255,0) 100%); }
+        body::before { content: ""; display: none; position: absolute; z-index: -2; pointer-events: none; top: 0; left: 0; right: 0; height: calc(100vh + 50px); height: calc(100svh + 50px);
+            background: linear-gradient(to bottom, #1b1996 0%, #1235b8 34%, #0b49cc 64%, #0a5ad8 84%, rgba(10,90,216,0) 100%); }
         html:has(#beranda:not([hidden]):not(.mode-plugin):not(.mode-ulasan)) body::before { display: block; }
         :root[data-theme="light"]:has(#beranda:not([hidden]):not(.mode-plugin):not(.mode-ulasan)) .navbar:not(.melayang) .navbar-brand { color: #ffffff; }
         :root[data-theme="light"]:has(#beranda:not([hidden]):not(.mode-plugin):not(.mode-ulasan)) .navbar:not(.melayang) .navbar-icons svg { stroke: #ffffff; }
@@ -2453,7 +2453,7 @@
         var tt = (now - t0) / 1000, off = tt * 4.6, k = 1 - Math.exp(-dt * 11);
         cx.clearRect(0, 0, W, H);
         var bb = -1;
-        if (berandaEl && !berandaEl.hidden && !berandaEl.classList.contains('mode-plugin') && !berandaEl.classList.contains('mode-ulasan')) { var hr = heroEl && heroEl.getBoundingClientRect(); bb = hr ? hr.bottom + 70 : -1; }
+        if (berandaEl && !berandaEl.hidden && !berandaEl.classList.contains('mode-plugin') && !berandaEl.classList.contains('mode-ulasan')) { var hr = heroEl && heroEl.getBoundingClientRect(); bb = hr ? hr.bottom + 50 : -1; }
         var i0 = Math.floor((-11 - off) / G) - 1, i1 = Math.ceil((W - 11 - off) / G) + 1;
         var j0 = Math.floor((-11 - off) / G) - 1, j1 = Math.ceil((H - 11 - off) / G) + 1;
         var base = terang ? '0,0,0' : '255,255,255', a1 = terang ? 0.13 : 0.16, a2 = terang ? 0.42 : 0.55;
