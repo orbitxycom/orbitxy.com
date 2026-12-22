@@ -390,6 +390,14 @@
         html.tekan, html.tekan *:not(textarea):not(input) { -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none !important; }
         #bintik { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
             -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 95%); mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 95%); }
+        #beranda > .content-area.hero-chat { position: relative; }
+        #beranda > .content-area.hero-chat::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: 50%; width: 100vw; margin-left: -50vw; top: -140px; bottom: -70px;
+            background: linear-gradient(to bottom, #1b1996 0%, #1235b8 30%, #0a58dc 58%, #0a7cff 78%, rgba(10,124,255,0) 100%); }
+        :root[data-theme="light"] #beranda > .content-area.hero-chat::before { opacity: 0.38; }
+        .navbar:not(.melayang), :root[data-theme="light"] .navbar:not(.melayang) { background-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: transparent; }
+        .hero-chat p.chat-catatan, .hero-chat p.chat-hukum { color: rgba(255,255,255,0.62) !important; }
+        .hero-chat p.chat-hukum a:hover { color: #ffffff; }
+        :root[data-theme="light"] .hero-chat p.chat-catatan, :root[data-theme="light"] .hero-chat p.chat-hukum { color: #5a5a5a !important; }
         @media (min-width: 900px) { #beranda > .model { margin-top: 110px; } }
 
         .secure {
