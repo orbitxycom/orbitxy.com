@@ -870,5 +870,63 @@
 })();
 </script>
 
+
+<!-- TOOLTIP NAVBAR -->
+<style>
+    .tip-nav { position: fixed; z-index: 100000; left: 0; top: 0; padding: 7px 14px; border-radius: 0; background: #0b0b0b; color: #ffffff; font: 500 14px/1.2 Inter, system-ui, sans-serif; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .12s ease; }
+    .tip-nav.on { opacity: 1; }
+</style>
+<script>
+(function () {
+    var T = {
+        menu: { id: 'Menu', en: 'Menu', zh: '菜单', ar: 'القائمة', ru: 'Меню', de: 'Menü' },
+        tema: { id: 'Tema', en: 'Theme', zh: '主题', ar: 'السمة', ru: 'Тема', de: 'Design' },
+        logo: { id: 'BekkiLabs', en: 'BekkiLabs', zh: 'BekkiLabs', ar: 'BekkiLabs', ru: 'BekkiLabs', de: 'BekkiLabs' }
+    };
+    var kotak = document.createElement('div');
+    kotak.className = 'tip-nav'; kotak.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(kotak);
+    var timer = 0, tahan = 0, sasaran = null, baruTahan = false;
+    function jenis(el) {
+        if (el.closest('.theme-btn')) return 'tema';
+        if (el.closest('#menu-btn, .menu-tombol')) return 'menu';
+        if (el.closest('.navbar-brand, .navbar .brand')) return 'logo';
+        return '';
+    }
+    function bahasa() { var b = 'id'; try { b = localStorage.getItem('bahasa') || 'id'; } catch (e) {} return T.menu[b] ? b : 'id'; }
+    function menuTerbuka(el) { return el.classList.contains('buka') || el.getAttribute('aria-expanded') === 'true' || !!el.querySelector('.buka'); }
+    function tampil(el, k) {
+        sasaran = el;
+        kotak.textContent = T[k][bahasa()];
+        var r = el.getBoundingClientRect(), w = kotak.offsetWidth;
+        var x = r.left + r.width / 2 - w / 2;
+        x = Math.max(8, Math.min(x, document.documentElement.clientWidth - w - 8));
+        kotak.style.left = x + 'px'; kotak.style.top = (r.bottom + 10) + 'px';
+        kotak.classList.add('on');
+    }
+    function sembunyi() { clearTimeout(timer); clearTimeout(tahan); sasaran = null; kotak.classList.remove('on'); }
+    // Kotak hanya muncul kalau tombol ditekan lama
+    document.addEventListener('pointerdown', function (e) {
+        sembunyi();
+        if (!e.target.closest) return;
+        var k = jenis(e.target); if (!k) return;
+        var el = e.target.closest('button, #menu-btn');
+        if (k === 'menu' && menuTerbuka(el)) return;
+        tahan = setTimeout(function () {
+            tampil(el, k); baruTahan = true;
+            timer = setTimeout(sembunyi, 2000);
+        }, 450);
+    }, true);
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) {
+        document.addEventListener(n, function () { clearTimeout(tahan); }, true);
+    });
+    // Tekan lama tidak ikut membuka menu / ganti tema
+    document.addEventListener('click', function (e) {
+        if (baruTahan) { baruTahan = false; e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    document.addEventListener('contextmenu', function (e) { if (e.target.closest && jenis(e.target)) e.preventDefault(); });
+    window.addEventListener('scroll', sembunyi, { passive: true });
+})();
+</script>
 </body>
 </html>
