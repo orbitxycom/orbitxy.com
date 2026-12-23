@@ -444,48 +444,24 @@
         :root[data-theme="light"]:has(#beranda:not([hidden]):not(.mode-plugin):not(.mode-ulasan)) .chat-saran button:hover { background: rgba(255,255,255,0.22); }
         @media (min-width: 900px) { #beranda > .model { margin-top: 110px; } }
 
-        .secure {
-            margin-top: 56px;
-        }
-
-        .secure h2 {
-            font-size: 22px;
-            font-weight: 600;
-            line-height: 1.3;
-            letter-spacing: -0.4px;
-            margin-bottom: 20px;
-        }
-
-        .secure-card {
-            border: 1px solid #262626;
-            border-radius: 20px;
-            padding: 28px 24px;
-            margin-top: 16px;
-        }
-
-        .secure-card svg {
-            display: block;
-            width: 24px;
-            height: 24px;
-            margin-bottom: 28px;
-            fill: none;
-            stroke: #ffffff;
-            stroke-width: 1.5;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .secure-card h3 {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-
-        .secure-card p {
-            font-size: 15px;
-            line-height: 1.7;
-            color: #e0e0e0;
-        }
+        .vid { margin-top: 56px; }
+        .vid-kotak { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 1px solid #262626; border-radius: 20px; overflow: hidden; background: #0b0b0b; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .vid-kotak video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+        .vid-putar { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(255,255,255,0.92); display: grid; place-items: center; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+        .vid-putar svg { width: 26px; height: 26px; margin-left: 3px; fill: #000; }
+        .vid-kotak:hover .vid-putar { transform: scale(1.1); }
+        .vid-kotak:active .vid-putar { transform: scale(.94); }
+        :root[data-theme="light"] .vid-kotak { border-color: #e5e5e5; }
+        @media (min-width: 900px) { #beranda > .vid { margin-top: 110px; max-width: 900px; width: 100%; justify-self: center; } }
+        .vid-lapis { position: fixed; inset: 0; z-index: 100001; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,0.55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: vid-masuk .2s ease both; }
+        .vid-lapis[hidden] { display: none; }
+        .vid-pemain { position: relative; width: min(100%, 960px); aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #000; animation: vid-pop .35s cubic-bezier(.34,1.3,.64,1) both; }
+        .vid-pemain video { width: 100%; height: 100%; display: block; background: #000; }
+        .vid-tutup { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(90,90,90,0.85); display: grid; place-items: center; cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent; }
+        .vid-tutup svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+        html.vid-kunci, html.vid-kunci body { overflow: hidden; }
+        @keyframes vid-masuk { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes vid-pop { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
 
         
         .fullscreen-menu {
@@ -588,18 +564,7 @@
                 align-self: start;
             }
 
-            #beranda > .secure {
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                column-gap: 20px;
-                margin-top: 110px;
-            }
-
-            .secure h2 {
-                grid-column: 1 / -1;
-                font-size: 30px;
-                margin-bottom: 12px;
-            } .faq {
+.faq {
                 margin-top: 96px;
                 padding-bottom: 0;
             } .faq h2 {
@@ -659,8 +624,8 @@
         :root[data-theme="light"] body, :root[data-theme="light"] .fullscreen-menu { background-color: #ffffff; color: #111111; }
         :root[data-theme="light"] .navbar { background-color: rgba(255, 255, 255, 0.55); border-bottom-color: rgba(0, 0, 0, 0.08); }
         :root[data-theme="light"] .navbar-brand, :root[data-theme="light"] .content-area h1, :root[data-theme="light"] .footer a, :root[data-theme="light"] .menu-list button:hover{ color: #111111; }
-        :root[data-theme="light"] .navbar-icons svg, :root[data-theme="light"] .secure-card svg { stroke: #111111; }
-        :root[data-theme="light"] .content-area p, :root[data-theme="light"] .faq details p, :root[data-theme="light"] .faq summary::after, :root[data-theme="light"] .login p, :root[data-theme="light"] .footer h2, :root[data-theme="light"] .footer a:hover { color: #5c5c5c; } :root[data-theme="light"] .secure-card p, :root[data-theme="light"] .menu-list button { color: #222222; } :root[data-theme="light"] .faq details, :root[data-theme="light"] .footer, :root[data-theme="light"] .secure-card, :root[data-theme="light"] .login-btn { border-color: #e3e3e3; } :root[data-theme="light"] .login-btn { background-color: #f4f4f4; }
+        :root[data-theme="light"] .navbar-icons svg { stroke: #111111; }
+        :root[data-theme="light"] .content-area p, :root[data-theme="light"] .faq details p, :root[data-theme="light"] .faq summary::after, :root[data-theme="light"] .login p, :root[data-theme="light"] .footer h2, :root[data-theme="light"] .footer a:hover { color: #5c5c5c; } :root[data-theme="light"] .secure-card p, :root[data-theme="light"] .menu-list button { color: #222222; } :root[data-theme="light"] .faq details, :root[data-theme="light"] .footer, :root[data-theme="light"] .login-btn { border-color: #e3e3e3; } :root[data-theme="light"] .login-btn { background-color: #f4f4f4; }
         :root[data-theme="light"] .login-btn { color: #111111; }
         :root[data-theme="light"] .login-btn:hover { background-color: #e9e9e9; }
         :root[data-theme="light"] .cta-masuk { background-color: #111111; color: #ffffff; }
@@ -1079,7 +1044,7 @@
         :root[data-theme="light"] .bahasa option { background: #ffffff; color: #111111; }
         @media (min-width: 900px) { .footer > .bahasa { grid-column: 1 / -1; justify-self: center; } } [dir="rtl"] .cta-ikon svg { scale: -1 1; }
         [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { letter-spacing: 0; }
-        [dir="rtl"] .content-area, [dir="rtl"] .plugin, [dir="rtl"] .faq, [dir="rtl"] .secure { text-align: right; }
+        [dir="rtl"] .content-area, [dir="rtl"] .plugin, [dir="rtl"] .faq { text-align: right; }
         [dir="rtl"] .ai-info { text-align: center; }
             @media (min-width: 700px) { .footer-top { flex-wrap: wrap; gap: 40px 72px !important; justify-content: flex-start !important; } .footer nav { flex-direction: column !important; } .footer nav button { white-space: nowrap; } }
             .social { gap: 22px !important; }
@@ -1325,25 +1290,20 @@
             </div></div>
         </section>
 
-        <!-- PERLINDUNGAN AKUN -->
-        <section class="secure">
-            <h2>Perlindungan untuk akun Anda</h2>
-            <div class="secure-card">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M14 9l2 2"/></svg>
-                <h3>Masuk tanpa kata sandi baru</h3>
-                <p>Gunakan akun Google, GitHub, atau Discord Anda. Tidak perlu membuat atau mengingat kata sandi baru untuk Bekki AI.</p>
-            </div>
-            <div class="secure-card">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg>
-                <h3>Perlindungan dari akun Anda</h3>
-                <p>Verifikasi dua langkah yang Anda aktifkan di Google, GitHub, atau Discord ikut melindungi proses masuk.</p>
-            </div>
-            <div class="secure-card">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v5c0 5-3.5 8.500-8 10-4.500-1.500-8-5-8-10V6z"/></svg>
-                <h3>Anda memegang kendali</h3>
-                <p>Akses Bekki AI bisa Anda cabut kapan saja lewat pengaturan akun Google, GitHub, atau Discord.</p>
-            </div>
+        <!-- VIDEO BEKKILABS -->
+        <section class="vid">
+            <button type="button" class="vid-kotak" id="vid-buka" aria-label="Putar video BekkiLabs">
+                <video id="vid-cuplikan" src="https://orbitxy.com/bekkilabs_video.mp4#t=0.1" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video>
+                <span class="vid-putar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
+            </button>
         </section>
+
+        <div class="vid-lapis" id="vid-lapis" hidden role="dialog" aria-modal="true" aria-label="Video BekkiLabs">
+            <div class="vid-pemain" id="vid-pemain">
+                <video id="vid-utama" controls playsinline preload="none" controlslist="nodownload"></video>
+                <button type="button" class="vid-tutup" id="vid-tutup" aria-label="Tutup video"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+        </div>
 
         <!-- RUANG TENANG -->
         <section class="reviews">
@@ -1911,7 +1871,7 @@
                 });
             }, { rootMargin: '0px 0px -30px 0px' });
 
-            document.querySelectorAll('.content-area > *, .cta-masuk, .model-pilih, .model-isi .model-kartu, .secure h2, .secure-card, .faq h2, .faq details, .plugin > h2, .plugin > h3, .plugin > p, .plugin ul, .ulasan-judul, .buat-ulasan, .review-write > h2, .daftar-ulasan, #form-ulasan, .footer-top, .footer-bottom, #masuk > h1, #masuk > p, .login-btn').forEach(function (el) {
+            document.querySelectorAll('.content-area > *, .cta-masuk, .model-pilih, .model-isi .model-kartu, .vid-kotak, .faq h2, .faq details, .plugin > h2, .plugin > h3, .plugin > p, .plugin ul, .ulasan-judul, .buat-ulasan, .review-write > h2, .daftar-ulasan, #form-ulasan, .footer-top, .footer-bottom, #masuk > h1, #masuk > p, .login-btn').forEach(function (el) {
                 el.classList.add('reveal');
                 pengamat.observe(el);
             });
@@ -2104,7 +2064,7 @@
             if (['ar', 'zh'].includes(document.documentElement.lang)) return;
 
             // Semua judul yang memakai animasi teks acak
-            document.querySelectorAll('h2.acak, .secure h2, .faq h2, .plugin h2, .plugin h3, .reviews h2, .review-write h2').forEach(pasang);
+            document.querySelectorAll('h2.acak, .faq h2, .plugin h2, .plugin h3, .reviews h2, .review-write h2').forEach(pasang);
 
             function pasang(judul) {
             judul.classList.add('acak');
@@ -2665,6 +2625,32 @@
         ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { el.addEventListener(n, lepas); });
         window.addEventListener('blur', lepas);
     });
+})();
+</script>
+
+<script>
+(function () {
+    var buka = document.getElementById('vid-buka'), lapis = document.getElementById('vid-lapis'),
+        tutup = document.getElementById('vid-tutup'), v = document.getElementById('vid-utama');
+    if (!buka || !lapis || !v) return;
+    var SUMBER = 'https://orbitxy.com/bekkilabs_video.mp4';
+    function bukaVideo() {
+        v.src = SUMBER;
+        lapis.hidden = false;
+        document.documentElement.classList.add('vid-kunci');
+        var m = v.play(); if (m && m.catch) m.catch(function () {});
+        tutup.focus({ preventScroll: true });
+    }
+    function tutupVideo() {
+        v.pause(); v.removeAttribute('src'); v.load();
+        lapis.hidden = true;
+        document.documentElement.classList.remove('vid-kunci');
+        buka.focus({ preventScroll: true });
+    }
+    buka.addEventListener('click', bukaVideo);
+    tutup.addEventListener('click', tutupVideo);
+    lapis.addEventListener('click', function (e) { if (e.target === lapis) tutupVideo(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lapis.hidden) tutupVideo(); });
 })();
 </script>
 </body>
