@@ -448,7 +448,7 @@
         .vid-kotak { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 1px solid #262626; border-radius: 20px; overflow: hidden; background: #0b0b0b; cursor: pointer; -webkit-tap-highlight-color: transparent; }
         .vid-kotak video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
         .vid-putar { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(70,70,70,0.5); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35), 0 4px 18px rgba(0,0,0,0.18); display: grid; place-items: center; transition: transform .25s cubic-bezier(.34,1.56,.64,1), background .2s ease; }
-        .vid-putar svg { width: 26px; height: 26px; margin-left: 3px; fill: #ffffff; }
+        .vid-putar svg { display: block; width: 28px; height: 28px; fill: #000000; transform: translateX(-1.3px); }
         .vid-kotak:hover .vid-putar { transform: scale(1.1); background: rgba(70,70,70,0.62); }
         .vid-kotak:active .vid-putar { transform: scale(.94); }
         :root[data-theme="light"] .vid-kotak { border-color: #e5e5e5; }
@@ -460,6 +460,10 @@
         .vid-tutup { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(90,90,90,0.85); display: grid; place-items: center; cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent; }
         .vid-tutup svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
         html.vid-kunci, html.vid-kunci body { overflow: hidden; }
+        .vid-menu { position: fixed; z-index: 100002; min-width: 220px; padding: 6px; border-radius: 20px; background: #353740; box-shadow: 0 10px 30px rgba(0,0,0,0.4); animation: vid-pop .18s ease both; }
+        .vid-menu[hidden] { display: none; }
+        .vid-menu button { display: block; width: 100%; padding: 14px 18px; border: 0; border-radius: 14px; background: transparent; color: #f1f1f4; font: 500 17px/1.3 Inter, system-ui, sans-serif; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+        .vid-menu button:active, .vid-menu button:hover { background: rgba(255,255,255,0.1); }
         @keyframes vid-masuk { from { opacity: 0; } to { opacity: 1; } }
         @keyframes vid-pop { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
 
@@ -1303,6 +1307,7 @@
                 <video id="vid-utama" controls playsinline preload="none" controlslist="nodownload"></video>
                 <button type="button" class="vid-tutup" id="vid-tutup" aria-label="Tutup video"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
             </div>
+            <div class="vid-menu" id="vid-menu" hidden><button type="button" id="vid-pip">Picture-in-Picture</button></div>
         </div>
 
         <!-- RUANG TENANG -->
@@ -2631,9 +2636,14 @@
 <script>
 (function () {
     var buka = document.getElementById('vid-buka'), lapis = document.getElementById('vid-lapis'),
-        tutup = document.getElementById('vid-tutup'), v = document.getElementById('vid-utama');
+        tutup = document.getElementById('vid-tutup'), v = document.getElementById('vid-utama'),
+        menu = document.getElementById('vid-menu'), pip = document.getElementById('vid-pip');
     if (!buka || !lapis || !v) return;
     var SUMBER = 'https://orbitxy.com/bekkilabs_video.mp4';
+    function pipAktif() { return document.pictureInPictureElement === v || v.webkitPresentationMode === 'picture-in-picture'; }
+    function pipBisa() { return !!(document.pictureInPictureEnabled || (v.webkitSupportsPresentationMode && v.webkitSupportsPresentationMode('picture-in-picture'))); }
+    function tutupMenu() { menu.hidden = true; }
+    function sembunyiLapis() { lapis.hidden = true; tutupMenu(); document.documentElement.classList.remove('vid-kunci'); }
     function bukaVideo() {
         v.src = SUMBER;
         lapis.hidden = false;
@@ -2641,16 +2651,36 @@
         var m = v.play(); if (m && m.catch) m.catch(function () {});
         tutup.focus({ preventScroll: true });
     }
+    function bongkar() { v.pause(); v.removeAttribute('src'); v.load(); }
     function tutupVideo() {
-        v.pause(); v.removeAttribute('src'); v.load();
-        lapis.hidden = true;
-        document.documentElement.classList.remove('vid-kunci');
+        sembunyiLapis();
+        if (!pipAktif()) bongkar();
         buka.focus({ preventScroll: true });
     }
     buka.addEventListener('click', bukaVideo);
     tutup.addEventListener('click', tutupVideo);
-    lapis.addEventListener('click', function (e) { if (e.target === lapis) tutupVideo(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lapis.hidden) tutupVideo(); });
+    lapis.addEventListener('click', function (e) { if (!menu.hidden) { tutupMenu(); return; } if (e.target === lapis) tutupVideo(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lapis.hidden) { if (!menu.hidden) tutupMenu(); else tutupVideo(); } });
+    // Tekan lama: menu bawaan browser (Download dll) diganti menu yang hanya berisi Picture-in-Picture
+    buka.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    v.addEventListener('contextmenu', function (e) {
+        e.preventDefault();
+        if (!pipBisa()) return;
+        var r = lapis.getBoundingClientRect(), w = 240, h = 64;
+        menu.hidden = false;
+        menu.style.left = Math.max(12, Math.min(e.clientX - w / 2, r.width - w - 12)) + 'px';
+        menu.style.top = Math.max(12, Math.min(e.clientY - h, r.height - h - 12)) + 'px';
+    });
+    pip.addEventListener('click', function (e) {
+        e.stopPropagation(); tutupMenu();
+        try {
+            if (v.requestPictureInPicture) { var m = v.requestPictureInPicture(); if (m && m.catch) m.catch(function () {}); }
+            else if (v.webkitSetPresentationMode) v.webkitSetPresentationMode('picture-in-picture');
+        } catch (x) {}
+    });
+    v.addEventListener('enterpictureinpicture', sembunyiLapis);
+    v.addEventListener('leavepictureinpicture', function () { if (lapis.hidden) bongkar(); });
+    v.setAttribute('controlslist', 'nodownload noremoteplayback');
 })();
 </script>
 </body>
