@@ -362,7 +362,8 @@
         @media (min-width: 900px) { #beranda > .logo-baris { margin-top: 90px; } }
         .logo-jalur { display: flex; width: max-content; will-change: transform; animation: marq-kiri 42s linear infinite; }
         .logo-jalur.balik { animation-name: marq-kanan; animation-duration: 50s; }
-        .logo-baris:hover .logo-jalur { animation-play-state: paused; }
+        .logo-jalur.jeda { animation-play-state: paused; }
+        @media (hover: hover) { .logo-jalur:hover { animation-play-state: paused; } }
         @keyframes marq-kiri { from { transform: translateX(0); } to { transform: translateX(-50%); } }
         @keyframes marq-kanan { from { transform: translateX(-50%); } to { transform: translateX(0); } }
         .logo-item { display: flex; align-items: center; gap: 12px; margin-right: 44px; flex: none; color: inherit; }
@@ -2647,6 +2648,14 @@
     }
     isi(document.getElementById('logo-atas'), BARIS_ATAS, 0);
     isi(document.getElementById('logo-bawah'), BARIS_BAWAH, 3);
+    // Tekan satu baris: hanya baris itu yang berhenti, baris lainnya tetap jalan
+    ['logo-atas', 'logo-bawah'].forEach(function (id) {
+        var el = document.getElementById(id);
+        function lepas() { el.classList.remove('jeda'); }
+        el.addEventListener('pointerdown', function () { el.classList.add('jeda'); });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { el.addEventListener(n, lepas); });
+        window.addEventListener('blur', lepas);
+    });
 })();
 </script>
 </body>
