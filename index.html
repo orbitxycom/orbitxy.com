@@ -1231,22 +1231,19 @@
         .hero-chat .mk-btn svg { width: 24px; height: 24px; flex: none; }
         .hero-chat .mk-btn:active, .hero-chat .mk-btn.pressed { transform: scale(0.97); }
         .hero-chat .mk-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-        .hero-chat .masuk-tiga ~ p.chat-hukum { margin-top: 30px; }
+        .hero-chat .masuk-tiga ~ p.chat-hukum { margin-top: auto; padding-top: 30px; }
         .hero-chat .mk-pesan { margin: 10px 0 0; min-height: 0; font-size: 14px; text-align: center; color: #ffb4b4; }
         .hero-chat .mk-pesan:empty { display: none; }
         .hero-chat .mk-btn[disabled] { opacity: .6; pointer-events: none; }
         .hero-chat .mk-google { color: #fff; background: linear-gradient(180deg, #262626, #1b1b1b); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2); }
-        .hero-chat .mk-apple { color: #0a0a0a; background: #ffffff; }
-        .hero-chat .mk-email { color: #fff; background: #1f1f1f; }
+        .hero-chat .mk-apple, .hero-chat .mk-email { color: #fff; background: linear-gradient(180deg, #262626, #1b1b1b); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2); }
         /* tombol mengikuti tema: terang = dibalik */
-        :root[data-theme="light"] .hero-chat .mk-google { color: #0a0a0a; background: #ffffff; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.14); }
-        :root[data-theme="light"] .hero-chat .mk-apple { color: #ffffff; background: #0a0a0a; }
-        :root[data-theme="light"] .hero-chat .mk-email { color: #0a0a0a; background: #ececec; }
+        :root[data-theme="light"] .hero-chat .mk-google, :root[data-theme="light"] .hero-chat .mk-apple, :root[data-theme="light"] .hero-chat .mk-email { color: #0a0a0a; background: #ffffff; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.14); }
         :root[data-theme="light"] .hero-chat .mk-btn:focus-visible { outline-color: #0a0a0a; }
-        @media (hover: hover) { .hero-chat .mk-btn:hover { filter: brightness(1.12); } .hero-chat .mk-apple:hover { filter: brightness(.94); } }
+        @media (hover: hover) { .hero-chat .mk-btn:hover { filter: brightness(1.12); } }
         @media (max-width: 899px) {
             .hero-chat .masuk-tiga { max-width: none; gap: calc(13 * var(--u)); }
-            .hero-chat .masuk-tiga ~ p.chat-hukum { margin-top: calc(30 * var(--u)); }
+            .hero-chat .masuk-tiga ~ p.chat-hukum { margin-top: auto; padding-top: calc(30 * var(--u)); }
             .hero-chat .mk-btn { min-height: calc(55 * var(--u)); font-size: calc(18 * var(--u)); gap: calc(12 * var(--u)); }
             .hero-chat .mk-btn svg { width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
         }
