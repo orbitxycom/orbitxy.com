@@ -2713,5 +2713,28 @@
             :root { --kaca: rgba(40,40,46,0.92); } :root[data-theme="light"] { --kaca: rgba(255,255,255,0.96); }
         }
     </style>
+    <style id="datar">
+        /* tanpa kaca, tanpa latar berwarna: hanya kartu paket yang berwarna */
+        #bg-kaca { display: none !important; }
+        :root { --kaca: #1a1a1a; --kaca-tepi: rgba(255,255,255,0.10); --kaca-atas: transparent; --kaca-bayang: none; }
+        :root[data-theme="light"] { --kaca: #f4f4f4; --kaca-tepi: #e3e3e3; --kaca-atas: transparent; --kaca-bayang: none; }
+        .model-kartu, .cd-jendela, .ulasan-kartu, .ulasan-kosong, #form-ulasan, .faq details, .faq details:last-child, .vid-kotak, .mk-btn, .sk-kartu {
+            -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important;
+        }
+        .faq details[open] { background: #222222 !important; }
+        :root[data-theme="light"] .faq details, :root[data-theme="light"] .faq details[open] { background: #f4f4f4 !important; border-color: #e3e3e3 !important; }
+        :root[data-theme="light"] .faq details[open] { background: #ececec !important; }
+        .cd-user { background: rgba(255,255,255,0.10); }
+        :root[data-theme="light"] .cd-user { background: rgba(0,0,0,0.07); }
+        :root[data-theme="light"] .cd-jendela { background: #f4f4f4 !important; }
+
+        /* hanya tiga paket yang berwarna */
+        #model-p-model .model-kartu:nth-child(1) { background: #2b2210 !important; border-color: #6b5420 !important; }
+        #model-p-model .model-kartu:nth-child(2) { background: #131c33 !important; border-color: #2f4380 !important; }
+        #model-p-model .model-kartu:nth-child(3) { background: #1f1436 !important; border-color: #5a3a96 !important; }
+        :root[data-theme="light"] #model-p-model .model-kartu:nth-child(1) { background: #fdeec8 !important; border-color: #f0d28a !important; }
+        :root[data-theme="light"] #model-p-model .model-kartu:nth-child(2) { background: #dfe8ff !important; border-color: #b6c8f5 !important; }
+        :root[data-theme="light"] #model-p-model .model-kartu:nth-child(3) { background: #ece0ff !important; border-color: #cfb8f5 !important; }
+    </style>
 </body>
 </html>
