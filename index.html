@@ -120,9 +120,9 @@ h1 span + span{color:var(--text-3)}
 <main>
   <h1><span>Sign up to</span><span>generate for free</span></h1>
   <div class="providers">
-    <button class="btn primary" type="button"><span class="logo" data-fallback="G" aria-hidden="true"><img src="https://chat.orbitxy.com/Google.png" alt="" draggable="false"></span><span class="label">Continue with Google</span></button>
-    <button class="btn" type="button"><span class="logo" data-fallback="GH" aria-hidden="true"><img src="https://chat.orbitxy.com/github.png" alt="" draggable="false"></span><span class="label">Continue with GitHub</span></button>
-    <button class="btn" type="button"><span class="logo" data-fallback="D" aria-hidden="true"><img src="https://chat.orbitxy.com/Discord.png" alt="" draggable="false"></span><span class="label">Continue with Discord</span></button>
+    <button class="btn primary" type="button" data-provider="google"><span class="logo" data-fallback="G" aria-hidden="true"><img src="https://chat.orbitxy.com/Google.png" alt="" draggable="false"></span><span class="label">Continue with Google</span></button>
+    <button class="btn" type="button" data-provider="github"><span class="logo" data-fallback="GH" aria-hidden="true"><img src="https://chat.orbitxy.com/github.png" alt="" draggable="false"></span><span class="label">Continue with GitHub</span></button>
+    <button class="btn" type="button" data-provider="discord"><span class="logo" data-fallback="D" aria-hidden="true"><img src="https://chat.orbitxy.com/Discord.png" alt="" draggable="false"></span><span class="label">Continue with Discord</span></button>
   </div>
   <div class="or">or</div>
   <form>
@@ -150,6 +150,29 @@ const check=()=>{submit.disabled=!input.validity.valid;status.textContent=''};
 input.addEventListener('input',check);
 input.addEventListener('change',check);
 form.addEventListener('submit',e=>{e.preventDefault();status.textContent='Demo only, nothing was sent'});
+</script>
+<!-- Login Supabase: pengaturannya sama dengan halaman beranda -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+(function(){
+  const SUPABASE_URL='https://adxyijyerblmosdzsbyp.supabase.co';
+  const SUPABASE_KEY='sb_publishable_bCG2DJjBfLAMp2ME9Pe3cQ_jbPmlnnX'; // Publishable key (aman di browser)
+  const NEXT='https://chat.orbitxy.com/'; // Tujuan setelah berhasil login
+  const db=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}}):null;
+  const msg=document.querySelector('.status'),btns=document.querySelectorAll('[data-provider]');
+  const lock=v=>btns.forEach(b=>b.disabled=v);
+  // Buka kunci tombol kalau pengguna kembali dengan tombol Back
+  window.addEventListener('pageshow',()=>lock(false));
+  btns.forEach(b=>b.addEventListener('click',async()=>{
+    if(!db){msg.textContent='Login is not ready. Please reload.';return}
+    msg.textContent='';lock(true);
+    const fail=()=>{msg.textContent='Login failed. Please try again.';lock(false)};
+    try{
+      const r=await db.auth.signInWithOAuth({provider:b.dataset.provider,options:{redirectTo:NEXT}});
+      if(r.error)fail();
+    }catch(e){fail()}
+  }));
+})();
 </script>
 </body>
 </html>
