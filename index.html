@@ -37,9 +37,13 @@ h1{font-size:30px;line-height:33px;font-weight:600;letter-spacing:-.02em;font-fa
 .primary.btn:hover{background:#f0f0f2}
 .icon{width:20px;height:20px;flex:none}
 /* Kotak logo: sudut sedikit melengkung, latar putih agar logo gelap terlihat */
-.logo{width:28px;height:28px;flex:none;border-radius:8px;background:#fff;color:#000;overflow:hidden;display:grid;place-items:center;font-size:12px;font-weight:600}
+.logo{width:32px;height:32px;flex:none;border-radius:8px;background:#fff;color:#000;overflow:hidden;display:grid;place-items:center;font-size:12px;font-weight:600}
 .primary .logo{background:#f2f2f4}
-.logo img{width:24px;height:24px;object-fit:contain}
+.logo img{width:100%;height:100%;object-fit:cover}
+/* Perbesar isi tiap logo untuk memotong ruang kosong di file PNG */
+.logo img[src$="Google.png"]{transform:scale(1.2)}
+.logo img[src$="github.png"]{transform:scale(1.05)}
+.logo img[src$="Discord.png"]{transform:scale(1.08)}
 .or{display:flex;align-items:center;gap:16px;margin:16px 0;font-size:12px;letter-spacing:.08em;color:var(--text-3)}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .field{
