@@ -149,7 +149,7 @@ const form=document.querySelector('form'),input=form.querySelector('input'),subm
 const check=()=>{submit.disabled=!input.validity.valid;status.textContent=''};
 input.addEventListener('input',check);
 input.addEventListener('change',check);
-form.addEventListener('submit',e=>{e.preventDefault();status.textContent='Demo only, nothing was sent'});
+form.addEventListener('submit',e=>{e.preventDefault();status.textContent='Email sign-up is under maintenance'});
 </script>
 <!-- Login Supabase: pengaturannya sama dengan halaman beranda -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
