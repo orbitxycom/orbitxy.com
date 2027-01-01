@@ -111,15 +111,18 @@ h1{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:c
 }
 /* Baris kedua judul abu-abu */
 h1 span + span{color:var(--text-3)}
+/* Logo dan tombol tidak bisa ditekan lama, diseret, atau diseleksi */
+.btn,.logo{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.logo img{pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
 <main>
   <h1><span>Sign up to</span><span>generate for free</span></h1>
   <div class="providers">
-    <button class="btn primary" type="button"><span class="logo" data-fallback="G" aria-hidden="true"><img src="https://chat.orbitxy.com/Google.png" alt=""></span><span class="label">Continue with Google</span></button>
-    <button class="btn" type="button"><span class="logo" data-fallback="GH" aria-hidden="true"><img src="https://chat.orbitxy.com/github.png" alt=""></span><span class="label">Continue with GitHub</span></button>
-    <button class="btn" type="button"><span class="logo" data-fallback="D" aria-hidden="true"><img src="https://chat.orbitxy.com/Discord.png" alt=""></span><span class="label">Continue with Discord</span></button>
+    <button class="btn primary" type="button"><span class="logo" data-fallback="G" aria-hidden="true"><img src="https://chat.orbitxy.com/Google.png" alt="" draggable="false"></span><span class="label">Continue with Google</span></button>
+    <button class="btn" type="button"><span class="logo" data-fallback="GH" aria-hidden="true"><img src="https://chat.orbitxy.com/github.png" alt="" draggable="false"></span><span class="label">Continue with GitHub</span></button>
+    <button class="btn" type="button"><span class="logo" data-fallback="D" aria-hidden="true"><img src="https://chat.orbitxy.com/Discord.png" alt="" draggable="false"></span><span class="label">Continue with Discord</span></button>
   </div>
   <div class="or">or</div>
   <form>
@@ -138,6 +141,8 @@ document.querySelectorAll('.logo img').forEach(img=>{
   const fail=()=>img.parentElement.textContent=img.parentElement.dataset.fallback;
   img.complete&&!img.naturalWidth?fail():img.addEventListener('error',fail);
 });
+// Matikan menu tekan lama di tombol
+document.querySelectorAll('.btn').forEach(b=>b.addEventListener('contextmenu',e=>e.preventDefault()));
 // Agar efek tekan juga muncul di Safari iPhone
 document.addEventListener('touchstart',()=>{},{passive:true});
 const form=document.querySelector('form'),input=form.querySelector('input'),submit=form.querySelector('.submit'),status=document.querySelector('.status');
