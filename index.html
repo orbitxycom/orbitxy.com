@@ -36,9 +36,10 @@ h1{font-size:30px;line-height:33px;font-weight:600;letter-spacing:-.02em;font-fa
 .primary{background:#fff;color:#000;border:0}
 .primary.btn:hover{background:#f0f0f2}
 .icon{width:20px;height:20px;flex:none}
-img.icon{object-fit:contain}
-/* Logo GitHub dijadikan putih agar terlihat di latar gelap */
-.invert{filter:brightness(0) invert(1)}
+/* Kotak logo: sudut sedikit melengkung, latar putih agar logo gelap terlihat */
+.logo{width:28px;height:28px;flex:none;border-radius:8px;background:#fff;color:#000;overflow:hidden;display:grid;place-items:center;font-size:12px;font-weight:600}
+.primary .logo{background:#f2f2f4}
+.logo img{width:20px;height:20px;object-fit:contain}
 .or{display:flex;align-items:center;gap:16px;margin:16px 0;font-size:12px;letter-spacing:.08em;color:var(--text-3)}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .field{
@@ -65,9 +66,9 @@ a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
   <h1>Sign up to<br>generate for free</h1>
   <p class="sub">Free to start · No credit card required</p>
   <div class="providers">
-    <button class="btn primary" type="button"><img class="icon" src="https://chat.orbitxy.com/Google.png" alt="" width="20" height="20">Continue with Google</button>
-    <button class="btn" type="button"><img class="icon invert" src="https://chat.orbitxy.com/github.png" alt="" width="20" height="20">Continue with GitHub</button>
-    <button class="btn" type="button"><img class="icon" src="https://chat.orbitxy.com/Discord.png" alt="" width="20" height="20">Continue with Discord</button>
+    <button class="btn primary" type="button"><span class="logo" data-fallback="G" aria-hidden="true"><img src="https://chat.orbitxy.com/Google.png" alt=""></span>Continue with Google</button>
+    <button class="btn" type="button"><span class="logo" data-fallback="GH" aria-hidden="true"><img src="https://chat.orbitxy.com/github.png" alt=""></span>Continue with GitHub</button>
+    <button class="btn" type="button"><span class="logo" data-fallback="D" aria-hidden="true"><img src="https://chat.orbitxy.com/Discord.png" alt=""></span>Continue with Discord</button>
   </div>
   <div class="or">OR</div>
   <form>
@@ -81,6 +82,11 @@ a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
   <p class="legal">By continuing, you agree to Lumen's<br><a href="#">Terms of Use</a> &amp; <a href="#">Privacy Policy</a>.</p>
 </main>
 <script>
+// Tampilkan huruf kalau gambar logo gagal dimuat
+document.querySelectorAll('.logo img').forEach(img=>{
+  const fail=()=>img.parentElement.textContent=img.parentElement.dataset.fallback;
+  img.complete&&!img.naturalWidth?fail():img.addEventListener('error',fail);
+});
 const form=document.querySelector('form'),input=form.querySelector('input'),submit=form.querySelector('.submit'),status=document.querySelector('.status');
 input.addEventListener('input',()=>{submit.disabled=!input.validity.valid;status.textContent=''});
 form.addEventListener('submit',e=>{e.preventDefault();status.textContent='Demo only, nothing was sent'});
