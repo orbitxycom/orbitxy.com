@@ -3,96 +3,138 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
 <title>BekkLabs</title>
 <style>
 :root{
   color-scheme:dark;
-  --bg:#111214; --surface:#222326; --surface-hover:#292a2e; --line:rgb(255 255 255/.09);
-  --text:#f5f5f7; --text-2:#a1a1a6; --text-3:#86868b;
-  --ease:cubic-bezier(.25,.1,.25,1);
+  --bg:#000; --field:#1c1c1e; --surface:#1c1c1e; --surface-hover:#2c2c2e; --line:rgb(84 84 88/.65);
+  --text:#f5f5f7; --text-2:#a1a1a6; --text-3:#8e8e93;
+  /* Semua ukuran mengikuti tinggi layar supaya tidak perlu digulir */
+  --control:clamp(44px,8vh,50px);
+  --gap:clamp(8px,1.6vh,12px);
+  --section:clamp(12px,3.6vh,32px);
+  --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-  -webkit-tap-highlight-color:transparent;
-  min-height:100dvh;background:var(--bg);color:var(--text);
+  background:var(--bg);color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
 }
 main{
-  position:relative;max-width:408px;margin:0 auto;text-align:center;
-  min-height:100dvh;display:flex;flex-direction:column;justify-content:center;
-  padding:calc(16px + env(safe-area-inset-top)) 24px calc(16px + env(safe-area-inset-bottom));
+  max-width:408px;margin:0 auto;min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;justify-content:center;text-align:center;
+  padding:calc(12px + env(safe-area-inset-top)) 24px calc(12px + env(safe-area-inset-bottom));
+  animation:enter .45s var(--ease) both;
 }
-h1{font-size:30px;line-height:33px;font-weight:600;letter-spacing:-.02em;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif}
-.providers{display:grid;gap:12px;margin-top:32px}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}}
+h1{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;
+  font-size:clamp(24px,5vh,32px);line-height:1.12;font-weight:600;letter-spacing:-.022em;
+}
+.providers{display:grid;gap:var(--gap);margin-top:var(--section)}
 .btn{
-  position:relative;width:100%;height:48px;display:flex;align-items:center;justify-content:center;gap:12px;
-  font-family:inherit;font-size:15px;font-weight:500;line-height:20px;color:var(--text);background:var(--surface);
-  border:1px solid var(--line);border-radius:14px;cursor:pointer;
-  transition:background-color .2s var(--ease),color .2s var(--ease),transform .12s var(--ease);
+  width:100%;height:var(--control);display:flex;align-items:center;justify-content:center;gap:12px;
+  font-family:inherit;font-size:16px;font-weight:500;line-height:20px;color:var(--text);
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;cursor:pointer;touch-action:manipulation;
+  transition:transform .4s var(--ease),filter .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease);
 }
 .btn:hover:not(:disabled){background:var(--surface-hover)}
-.btn:active:not(:disabled){transform:scale(.98)}
-.primary{background:#fff;color:#000;border:0}
-.primary.btn:hover{background:#f0f0f2}
-.icon{width:20px;height:20px;flex:none}
+.btn:active:not(:disabled){transform:scale(.97);transition-duration:.08s}
+.btn.primary{background:#fff;color:#000;border:0}
+.btn.primary:hover{background:#ececee}
+/* Lebar label sama, jadi logo dan teks sejajar dalam satu kolom */
+.label{width:11em;text-align:left;white-space:nowrap}
 /* Kotak logo: sudut sedikit melengkung, latar putih agar logo gelap terlihat */
-.logo{width:32px;height:32px;flex:none;border-radius:8px;background:#fff;color:#000;overflow:hidden;display:grid;place-items:center;font-size:12px;font-weight:600}
-.primary .logo{background:#f2f2f4}
+.logo{width:28px;height:28px;flex:none;border-radius:8px;background:#fff;color:#000;overflow:hidden;display:grid;place-items:center;font-size:12px;font-weight:600}
 .logo img{width:100%;height:100%;object-fit:cover}
-/* Perbesar isi tiap logo untuk memotong ruang kosong di file PNG */
 .logo img[src$="Google.png"]{transform:scale(1.2)}
 .logo img[src$="github.png"]{transform:scale(1.05)}
 .logo img[src$="Discord.png"]{transform:scale(1.08)}
-.or{display:flex;align-items:center;gap:16px;margin:16px 0;font-size:12px;letter-spacing:.08em;color:var(--text-3)}
+.or{display:flex;align-items:center;gap:16px;margin:clamp(8px,2.4vh,20px) 0;font-size:13px;line-height:16px;color:var(--text-3)}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .field{
-  display:flex;align-items:center;gap:12px;height:48px;padding:0 16px;background:#1b1c1f;
-  border:1px solid var(--line);border-radius:14px;color:var(--text-3);transition:border-color .2s var(--ease);
+  display:flex;align-items:center;gap:12px;height:var(--control);padding:0 16px;overflow:hidden;background:var(--field);
+  border:1px solid var(--line);border-radius:14px;color:var(--text-3);cursor:text;transition:border-color .2s var(--ease);
 }
 .field:focus-within{border-color:var(--text-2)}
-.field input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;color:var(--text);font-family:inherit;font-size:17px}
+.field svg{width:20px;height:20px;flex:none}
+.field input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;color:var(--text);caret-color:var(--text);font-family:inherit;font-size:17px}
 .field input::placeholder{color:var(--text-3)}
-.submit{margin-top:12px}
-.submit:not(:disabled){background:var(--text);color:#000}
-.submit.btn:not(:disabled):hover{background:#e5e5ea}
-.submit:disabled{background:#1b1c1f;color:#6e6e73;cursor:default}
-.status{margin-top:8px;font-size:13px;line-height:20px;color:var(--text-2)}
-.status:empty{margin:0}
-.legal{margin-top:32px;font-size:13px;line-height:18px;color:var(--text-2)}
-a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
-:focus-visible:not(input){outline:3px solid var(--text);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-/* Layar pendek: rapatkan supaya semua muat tanpa digulir */
-@media (max-height:600px){
-  h1{font-size:26px;line-height:29px}
-  .providers{gap:8px;margin-top:20px}
-  .btn,.field{height:44px}
-  .logo{width:28px;height:28px}
-  .or{margin:10px 0}
-  .submit{margin-top:8px}
-  .legal{margin-top:16px}
+/* Hilangkan blok biru saat email diisi otomatis */
+.field input:-webkit-autofill{-webkit-text-fill-color:var(--text);box-shadow:0 0 0 60px var(--field) inset}
+.submit{margin-top:var(--gap)}
+.btn.submit:not(:disabled){background:var(--text);color:#000}
+.btn.submit:disabled{background:var(--field);color:var(--text-3);cursor:default}
+.status{height:20px;margin:4px 0;font-size:13px;line-height:20px;color:var(--text-2)}
+.legal{font-size:13px;line-height:18px;color:var(--text-2)}
+a{color:var(--text);text-decoration:underline;text-decoration-color:rgb(245 245 247/.4);text-underline-offset:3px}
+a:active{opacity:.6}
+:focus-visible:not(input){outline:3px solid var(--text-2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  main{animation:none}
+  .btn:active:not(:disabled){transform:none;opacity:.75}
+}
+@media (prefers-contrast:more){:root{--line:rgb(255 255 255/.4);--text-2:#d1d1d6;--text-3:#c7c7cc}}
+
+/* Gaya iOS: judul di ruang atas, tombol dekat ibu jari, bentuk kapsul */
+main{padding-left:20px;padding-right:20px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+h1{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:clamp(64px,14vh,120px);font-size:clamp(26px,5.6vh,34px);line-height:1.15;font-weight:700;letter-spacing:-.022em}
+.providers{margin-top:0}
+.btn{border:0;border-radius:999px;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.field{border:1px solid transparent;border-radius:999px;padding:0 18px}
+.field:focus-within{border-color:var(--line);background:var(--surface-hover)}
+.field:focus-within input:-webkit-autofill{box-shadow:0 0 0 60px var(--surface-hover) inset}
+.btn:active:not(:disabled){filter:brightness(.82)}
+.btn.primary:hover{background:#fff}
+@media (hover:none){.btn:not(.primary):not(.submit):hover{background:var(--surface)}}
+@media (prefers-contrast:more){.btn:not(.primary),.field{border:1px solid var(--line)}}
+
+/* Efek kaca ala Liquid Glass. Cahaya abu-abu di belakang agar kacanya terlihat */
+body{background:
+  radial-gradient(70% 34% at 8% 30%,rgb(255 255 255/.20),transparent 70%),
+  radial-gradient(75% 36% at 96% 56%,rgb(255 255 255/.15),transparent 70%),
+  radial-gradient(80% 32% at 14% 86%,rgb(255 255 255/.12),transparent 70%),
+  #050506;min-height:100dvh}
+.btn:not(.primary),.field,.btn.submit:disabled,.btn.primary{
+  border:1px solid rgb(255 255 255/.14);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.28),inset 0 -1px 0 rgb(255 255 255/.07),0 6px 18px rgb(0 0 0/.28);
+}
+.btn:not(.primary),.field,.btn.submit:disabled{background:linear-gradient(180deg,rgb(255 255 255/.14),rgb(255 255 255/.06))}
+.btn:not(.primary):not(.submit):hover{background:linear-gradient(180deg,rgb(255 255 255/.18),rgb(255 255 255/.09))}
+.btn.primary,.btn.primary:hover,.btn.submit:not(:disabled){background:linear-gradient(180deg,rgb(255 255 255/.97),rgb(255 255 255/.84));color:#000}
+.btn.submit:disabled{color:#a1a1a6}
+.field:focus-within{background:rgb(255 255 255/.16);border-color:rgb(255 255 255/.45)}
+.field input:-webkit-autofill,.field:focus-within input:-webkit-autofill{box-shadow:none;transition:background-color 9999s}
+.primary .logo{background:transparent}
+.logo{box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 2px 6px rgb(0 0 0/.25)}
+.primary .logo{box-shadow:none}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  body{background:#000}
+  .btn:not(.primary),.field,.btn.submit:disabled{background:#1c1c1e;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgb(255 255 255/.4)}
 }
 </style>
 </head>
 <body>
 <main>
-  <h1>Sign up to<br>generate for free</h1>
+  <h1><span>Sign up to</span><span>generate for free</span></h1>
   <div class="providers">
-    <button class="btn primary" type="button"><span class="logo" data-fallback="G" aria-hidden="true"><img src="https://chat.orbitxy.com/Google.png" alt=""></span>Continue with Google</button>
-    <button class="btn" type="button"><span class="logo" data-fallback="GH" aria-hidden="true"><img src="https://chat.orbitxy.com/github.png" alt=""></span>Continue with GitHub</button>
-    <button class="btn" type="button"><span class="logo" data-fallback="D" aria-hidden="true"><img src="https://chat.orbitxy.com/Discord.png" alt=""></span>Continue with Discord</button>
+    <button class="btn primary" type="button"><span class="logo" data-fallback="G" aria-hidden="true"><img src="https://chat.orbitxy.com/Google.png" alt=""></span><span class="label">Continue with Google</span></button>
+    <button class="btn" type="button"><span class="logo" data-fallback="GH" aria-hidden="true"><img src="https://chat.orbitxy.com/github.png" alt=""></span><span class="label">Continue with GitHub</span></button>
+    <button class="btn" type="button"><span class="logo" data-fallback="D" aria-hidden="true"><img src="https://chat.orbitxy.com/Discord.png" alt=""></span><span class="label">Continue with Discord</span></button>
   </div>
-  <div class="or">OR</div>
+  <div class="or">or</div>
   <form>
     <label class="field">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-      <input type="email" required autocomplete="email" placeholder="Enter your email" aria-label="Email">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      <input type="email" required autocomplete="email" enterkeyhint="go" placeholder="Enter your email" aria-label="Email">
     </label>
     <button class="btn submit" type="submit" disabled>Continue</button>
   </form>
   <p class="status" role="status"></p>
-  <p class="legal">By continuing, you agree to BekkLabs'<br><a href="#">Terms of Use</a> &amp; <a href="#">Privacy Policy</a>.</p>
+  <p class="legal">By continuing, you agree to BekkLabs'<br><a href="#">Terms of Use</a> &amp; <a href="#">Privacy Policy</a></p>
 </main>
 <script>
 // Tampilkan huruf kalau gambar logo gagal dimuat
@@ -100,8 +142,12 @@ document.querySelectorAll('.logo img').forEach(img=>{
   const fail=()=>img.parentElement.textContent=img.parentElement.dataset.fallback;
   img.complete&&!img.naturalWidth?fail():img.addEventListener('error',fail);
 });
+// Agar efek tekan juga muncul di Safari iPhone
+document.addEventListener('touchstart',()=>{},{passive:true});
 const form=document.querySelector('form'),input=form.querySelector('input'),submit=form.querySelector('.submit'),status=document.querySelector('.status');
-input.addEventListener('input',()=>{submit.disabled=!input.validity.valid;status.textContent=''});
+const check=()=>{submit.disabled=!input.validity.valid;status.textContent=''};
+input.addEventListener('input',check);
+input.addEventListener('change',check);
 form.addEventListener('submit',e=>{e.preventDefault();status.textContent='Demo only, nothing was sent'});
 </script>
 </body>
